@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using DungeonEater.Session;
 
 namespace DungeonEater.Tavern
 {
@@ -35,6 +36,12 @@ namespace DungeonEater.Tavern
             var cfg = RestaurantDatabase.Wallet;
             gold = cfg.startingGold;
             reputation = cfg.startingReputation;
+
+            if (GameSessionManager.Instance != null)
+            {
+                gold = GameSessionManager.Instance.Data.gold;
+                reputation = GameSessionManager.Instance.Data.reputation;
+            }
         }
 
         private void OnDestroy()
@@ -55,6 +62,7 @@ namespace DungeonEater.Tavern
         {
             if (amount <= 0) return;
             gold += amount;
+            if (GameSessionManager.Instance != null) GameSessionManager.Instance.SetWallet(gold, reputation);
             OnChanged?.Invoke();
         }
 
@@ -62,6 +70,7 @@ namespace DungeonEater.Tavern
         {
             if (amount < 0 || gold < amount) return false;
             gold -= amount;
+            if (GameSessionManager.Instance != null) GameSessionManager.Instance.SetWallet(gold, reputation);
             OnChanged?.Invoke();
             return true;
         }
@@ -71,6 +80,7 @@ namespace DungeonEater.Tavern
         {
             if (delta == 0) return;
             reputation = Mathf.Max(0, reputation + delta);
+            if (GameSessionManager.Instance != null) GameSessionManager.Instance.SetWallet(gold, reputation);
             OnChanged?.Invoke();
         }
     }

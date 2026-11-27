@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using DungeonEater.Shared;
 
 namespace DungeonEater.Tavern
 {
@@ -22,6 +23,10 @@ namespace DungeonEater.Tavern
         [SerializeField] private float facingCheckRadius = 0.35f;
         [SerializeField] private Sprite goldIcon;
         [SerializeField] private Sprite reputationIcon;
+
+        [Header("--- Kho Icon dùng chung 3 Scene ---")]
+        [Tooltip("Kéo file SharedItemIconCatalog.asset vào đây (1 ô duy nhất). Ô nào để trống trong catalog sẽ giữ nguyên icon .asset cũ của Hiến.")]
+        [SerializeField] private SharedItemIconCatalog iconCatalog;
 
         private RectTransform root;
         private TavernHUD hud;
@@ -48,6 +53,7 @@ namespace DungeonEater.Tavern
         private void Awake()
         {
             Instance = this;
+            ApplyInspectorIconOverrides();
             interactableMask = LayerMask.GetMask("Interactable");
             BuildCanvas();
             EnsureEventSystem();
@@ -70,6 +76,14 @@ namespace DungeonEater.Tavern
         private void OnDestroy()
         {
             if (Instance == this) Instance = null;
+        }
+
+        private void ApplyInspectorIconOverrides()
+        {
+            if (iconCatalog == null) return;
+            if (goldIcon == null && iconCatalog.goldIcon != null) goldIcon = iconCatalog.goldIcon;
+            if (reputationIcon == null && iconCatalog.reputationIcon != null) reputationIcon = iconCatalog.reputationIcon;
+            iconCatalog.ForEachAssignedIcon(RestaurantDatabase.SetItemIconOverride);
         }
 
         private void Update()

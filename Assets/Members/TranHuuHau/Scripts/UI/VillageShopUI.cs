@@ -2,43 +2,55 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using DungeonEater.TranHuuHau.Common;
+using DungeonEater.Shared;
+using DungeonEater.Tavern;
 using DungeonEater.TranHuuHau.Data;
 using DungeonEater.TranHuuHau.Inventory;
 
 namespace DungeonEater.TranHuuHau.UI
 {
     /// <summary>
-    /// Giao diện Màn hình Mua Đồ tại Nhà Trưởng Làng theo yêu cầu người dùng:
-    /// - Cột bên trái: Cửa hàng Trưởng làng (Bình máu, Lựu đạn nổ/băng/độc, Nguyên liệu).
-    /// - Cột bên phải: Hòm đồ (Giỏ đồ) người chơi: Vàng (10,000), Danh tiếng (1,000), 10 ô hành trang, 4 ô quick item.
-    /// - Cơ chế: Mua đồ (trừ tiền, cộng đồ nếu còn chỗ), Bán đồ (trừ đồ, cộng tiền), gán Quick item.
+    /// Giao diện Mua & Bán đồ tại Nhà Trưởng Làng — thiết kế lại hoàn toàn theo chuẩn UIKit & HudSlotView của Hiến:
+    /// - Header: Chân dung Trưởng Làng (NPC_Elder_Portrait) + Tiêu đề + Nút đóng X.
+    /// - Cột Trái: Danh sách vật phẩm Trưởng Làng bán (có ScrollRect, icon PNG thật, giá vàng, nút MUA tự mờ khi thiếu tiền/đầy túi).
+    /// - Cột Phải: Hành trang người chơi (Vàng + Danh tiếng, lưới 10 ô + 4 ô Quick Item dùng HudSlotView, khung chi tiết, nút GÁN QUICK và BÁN).
+    /// - Toàn bộ hình ảnh & icon lấy từ 1 file SharedItemIconCatalog duy nhất kéo vào Inspector.
     /// </summary>
     public class VillageShopUI : MonoBehaviour
     {
         public static VillageShopUI Instance { get; private set; }
 
+        [Header("--- Kho Icon dùng chung 3 Scene ---")]
+        [Tooltip("Kéo file SharedItemIconCatalog.asset vào đây (1 ô duy nhất)")]
+        [SerializeField] private SharedItemIconCatalog iconCatalog;
+
+        private Sprite ElderPortrait => iconCatalog != null ? iconCatalog.elderPortrait : null;
+        private Sprite GoldIcon => iconCatalog != null ? iconCatalog.goldIcon : null;
+        private Sprite ReputationIcon => iconCatalog != null ? iconCatalog.reputationIcon : null;
+
         private RectTransform rootPanel;
         private RectTransform window;
 
-        // Cột trái (Shop)
-        private RectTransform shopListContainer;
+        // Cột trái (Danh sách Shop)
+        private readonly List<ShopRowView> shopRows = new List<ShopRowView>();
 
-        // Cột phải (Inventory)
+        // Cột phải (Hành trang + Quick + Chi tiết)
         private Text walletGoldText;
         private Text walletRepText;
         private Text capacityText;
-        private readonly List<InventorySlotUI> inventorySlotUIs = new List<InventorySlotUI>();
-        private readonly List<QuickSlotUI> quickSlotUIs = new List<QuickSlotUI>();
+        private readonly List<HudSlotView> bagSlotViews = new List<HudSlotView>();
+        private readonly List<HudSlotView> quickSlotViews = new List<HudSlotView>();
 
-        // Khung chi tiết & Bán đồ bên phải
-        private RectTransform detailPanel;
         private Image detailIcon;
+        private Text detailIconFallback;
         private Text detailNameText;
         private Text detailDescText;
         private Text detailSellPriceText;
         private Button sellButton;
+        private Text sellButtonText;
         private Button assignQuickButton;
+
+        private RectTransform toastBanner;
         private Text toastMessageText;
         private float toastTimer = 0f;
 
@@ -47,23 +59,12 @@ namespace DungeonEater.TranHuuHau.UI
         public bool IsOpen => rootPanel != null && rootPanel.gameObject.activeSelf;
         public event Action OnShopClosed;
 
-        private class InventorySlotUI
+        private class ShopRowView
         {
-            public int index;
-            public Image slotFrame;
-            public Image slotIcon;
-            public Text countText;
-            public Button button;
-        }
-
-        private class QuickSlotUI
-        {
-            public int quickIndex;
-            public Image slotFrame;
-            public Image slotIcon;
-            public Text numberText;
-            public Text countText;
-            public Button button;
+            public VillageItemData item;
+            public Image iconImg;
+            public Text iconFallback;
+            public Button buyButton;
         }
 
         private void Awake()
@@ -75,12 +76,21 @@ namespace DungeonEater.TranHuuHau.UI
             }
             Instance = this;
 
+            ApplyInspectorIconsToCatalog();
             BuildUI();
             CloseShop();
         }
 
         private void OnDestroy()
         {
+            if (VillageWallet.Instance != null)
+            {
+                VillageWallet.Instance.OnChanged -= RefreshAll;
+            }
+            if (VillageInventory.Instance != null)
+            {
+                VillageInventory.Instance.OnInventoryChanged -= RefreshAll;
+            }
             if (Instance == this) Instance = null;
         }
 
@@ -88,12 +98,15 @@ namespace DungeonEater.TranHuuHau.UI
         {
             if (VillageWallet.Instance != null)
             {
-                VillageWallet.Instance.OnChanged += RefreshRightPanel;
+                VillageWallet.Instance.OnChanged += RefreshAll;
             }
             if (VillageInventory.Instance != null)
             {
-                VillageInventory.Instance.OnInventoryChanged += RefreshRightPanel;
+                VillageInventory.Instance.OnInventoryChanged += RefreshAll;
             }
+
+            // Đồng bộ lại HUD QuickBar nếu VillageHUD khởi tạo trước
+            if (VillageHUD.Instance != null) VillageHUD.Instance.RefreshQuickBar();
         }
 
         private void Update()
@@ -108,272 +121,334 @@ namespace DungeonEater.TranHuuHau.UI
             if (toastTimer > 0f)
             {
                 toastTimer -= Time.unscaledDeltaTime;
-                if (toastTimer <= 0f && toastMessageText != null)
+                if (toastTimer <= 0f && toastBanner != null)
                 {
-                    toastMessageText.text = "";
+                    toastBanner.gameObject.SetActive(false);
                 }
             }
         }
 
-        // ========================== DỰNG GIAO DIỆN UGUI ==========================
+        private void ApplyInspectorIconsToCatalog()
+        {
+            if (iconCatalog == null) return;
+            iconCatalog.ForEachAssignedIcon(VillageItemData.SetItemIcon);
+        }
+
+        // ========================== DỰNG GIAO DIỆN CHUẨN UIKIT HIẾN ==========================
 
         private void BuildUI()
         {
-            var canvas = GetComponentInParent<Canvas>();
-            if (canvas == null)
+            RectTransform canvasParent;
+            var existingCanvas = GetComponentInParent<Canvas>();
+            if (existingCanvas != null)
             {
-                var cGo = new GameObject("VillageShopCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-                canvas = cGo.GetComponent<Canvas>();
-                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-                var scaler = cGo.GetComponent<CanvasScaler>();
-                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-                scaler.referenceResolution = new Vector2(1920, 1080);
-                scaler.matchWidthOrHeight = 0.5f;
-                transform.SetParent(canvas.transform, false);
+                var scaler = existingCanvas.GetComponent<CanvasScaler>();
+                if (scaler != null)
+                {
+                    scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                    scaler.referenceResolution = new Vector2(1920f, 1080f);
+                    scaler.matchWidthOrHeight = 0.5f;
+                }
+                canvasParent = UIKit.Rect("VillageShopRoot", transform);
+                UIKit.Stretch(canvasParent, 0, 0, 0, 0);
+            }
+            else
+            {
+                canvasParent = UIKit.Canvas(transform, "Village_Shop_Canvas", 120);
             }
 
-            // Nền tối mờ toàn màn hình
-            rootPanel = HauUITheme.CreateBox(transform, "ShopOverlay", new Color(0, 0, 0, 0.72f), true).rectTransform;
-            HauUITheme.FillParent(rootPanel);
+            // 1. Nền tối mờ chặn click ra ngoài
+            var overlay = UIKit.Box(canvasParent, "ShopOverlay", new Color(0f, 0f, 0f, 0.62f));
+            overlay.raycastTarget = true;
+            rootPanel = overlay.rectTransform;
+            UIKit.Stretch(rootPanel, 0, 0, 0, 0);
 
-            // Cửa sổ chính
-            float winW = 1240f;
-            float winH = 720f;
-            window = HauUITheme.CreatePanel(rootPanel, "ShopWindow", HauUITheme.WoodDarkest, true).rectTransform;
-            HauUITheme.Anchor(window, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(winW, winH));
+            // 2. Cửa sổ chính nâu gỗ (1280 x 760)
+            const float winW = 1280f;
+            const float winH = 760f;
+            var winImg = UIKit.Panel(rootPanel, "ShopWindow", UIKit.Wood);
+            winImg.raycastTarget = true;
+            window = winImg.rectTransform;
+            UIKit.Place(window, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(winW, winH));
 
-            // Thanh tiêu đề
-            var header = HauUITheme.CreatePanel(window, "Header", HauUITheme.WoodNormal, false);
-            HauUITheme.Anchor(header.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -6), new Vector2(-12, 64));
+            // 3. Header với chân dung Trưởng Làng
+            BuildHeader(window, winW);
 
-            var titleLbl = HauUITheme.CreateLabel(header.transform, "Title", "🏪 TIỆM TIẾP TẾ TRƯỞNG LÀNG GODWIN", 28, HauUITheme.GoldYellow, TextAnchor.MiddleLeft, FontStyle.Bold);
-            HauUITheme.Anchor(titleLbl.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(25, 0), new Vector2(700, 40));
+            // Đường phân cách dọc giữa 2 cột
+            var divider = UIKit.Box(window, "ColumnDivider", UIKit.WoodDark);
+            divider.raycastTarget = false;
+            UIKit.Place(divider.rectTransform, new Vector2(0f, 1f), new Vector2(656f, -104f), new Vector2(4f, winH - 128f));
 
-            // Nút đóng [X]
-            var closeBtn = HauUITheme.CreateButton(header.transform, "CloseBtn", "✕ ĐÓNG [ESC]", 18, HauUITheme.BtnRed, CloseShop);
-            HauUITheme.Anchor(closeBtn.image.rectTransform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-15, 0), new Vector2(150, 42));
+            // 4. Cột trái: Gian hàng Trưởng Làng (Mua đồ)
+            BuildLeftShopColumn(window, winH);
 
-            // Đường phân cách dọc chia đôi 2 cột (Trái: Shop, Phải: Inventory)
-            var colSplit = HauUITheme.CreateBox(window, "ColSplit", HauUITheme.WoodBorder, false);
-            HauUITheme.Anchor(colSplit.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0, -38), new Vector2(3, -90));
+            // 5. Cột phải: Hành trang người chơi (Bán đồ & Gán Quick)
+            BuildRightInventoryColumn(window, winW, winH);
 
-            // ================== CỘT BÊN TRÁI: CỬA HÀNG ==================
-            BuildLeftShopColumn(window);
-
-            // ================== CỘT BÊN PHẢI: GIỎ ĐỒ / HÀNH TRANG ==================
-            BuildRightInventoryColumn(window);
-
-            // Thông báo Toast feedback ở cạnh đáy
-            toastMessageText = HauUITheme.CreateLabel(window, "ToastText", "", 20, HauUITheme.GoldYellow, TextAnchor.MiddleCenter, FontStyle.Bold);
-            HauUITheme.Anchor(toastMessageText.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 18), new Vector2(800, 30));
+            // 6. Thanh Toast phản hồi ở mép dưới cửa sổ
+            toastBanner = UIKit.Panel(rootPanel, "ShopToast", UIKit.WoodDark).rectTransform;
+            toastBanner.GetComponent<Image>().raycastTarget = false;
+            UIKit.Place(toastBanner, new Vector2(0.5f, 0.5f), new Vector2(0f, -(winH * 0.5f + 34f)), new Vector2(720f, 44f));
+            toastMessageText = UIKit.Label(toastBanner, "ToastText", "", 20, UIKit.Text, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIKit.Stretch(toastMessageText.rectTransform, 14, 4, 14, 4);
+            toastBanner.gameObject.SetActive(false);
         }
 
-        private void BuildLeftShopColumn(RectTransform parent)
+        private void BuildHeader(RectTransform parent, float winW)
         {
-            var colLeft = HauUITheme.CreateRect("ShopColumn", parent);
-            HauUITheme.Anchor(colLeft, new Vector2(0f, 0f), new Vector2(0.5f, 1f), new Vector2(0f, 1f), new Vector2(20, -78), new Vector2(-30, -96));
+            var header = UIKit.Panel(parent, "Header", UIKit.WoodDark);
+            header.raycastTarget = false;
+            UIKit.Place(header.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -16f), new Vector2(winW - 32f, 80f));
 
-            // Tiêu đề cột Shop
-            var subHeader = HauUITheme.CreateLabel(colLeft, "ShopSubHeader", "DANH MỤC MUA VẬT PHẨM (TRƯỞNG LÀNG BÁN)", 20, HauUITheme.TextCream, TextAnchor.MiddleLeft, FontStyle.Bold);
-            HauUITheme.Anchor(subHeader.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, 1f), new Vector2(8, 0), new Vector2(-16, 30));
+            // Chân dung Trưởng Làng
+            var portraitSlot = UIKit.Panel(header.transform, "ElderPortraitSlot", UIKit.Slot);
+            portraitSlot.raycastTarget = false;
+            UIKit.Place(portraitSlot.rectTransform, new Vector2(0f, 0.5f), new Vector2(14f, 0f), new Vector2(64f, 64f));
 
-            // Container chứa danh sách vật phẩm
-            var scrollArea = HauUITheme.CreatePanel(colLeft, "ScrollArea", HauUITheme.WoodDark, false);
-            HauUITheme.Anchor(scrollArea.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0, -18), new Vector2(0, -36));
+            var portraitImg = UIKit.Icon(portraitSlot.transform, "Portrait", ElderPortrait);
+            UIKit.Stretch(portraitImg.rectTransform, 4, 4, 4, 4);
+            if (ElderPortrait == null)
+            {
+                var fb = UIKit.Label(portraitSlot.transform, "Fb", "NPC", 16, UIKit.TextDim, TextAnchor.MiddleCenter, FontStyle.Bold);
+                UIKit.Stretch(fb.rectTransform, 2, 2, 2, 2);
+            }
 
-            shopListContainer = HauUITheme.CreateRect("ListContainer", scrollArea.transform);
-            HauUITheme.FillParent(shopListContainer, 8, 8, 8, 8);
+            var titleLbl = UIKit.Label(header.transform, "Title", "TIỆM TIẾP TẾ TRƯỞNG LÀNG", 30, UIKit.Highlight, TextAnchor.UpperLeft, FontStyle.Bold);
+            UIKit.Place(titleLbl.rectTransform, new Vector2(0f, 1f), new Vector2(92f, -10f), new Vector2(700f, 36f));
 
-            // Sinh các hàng vật phẩm shop
-            PopulateShopItems();
+            var subLbl = UIKit.Label(header.transform, "Subtitle", "Mua trang bị chuẩn bị xuống hầm ngục hoặc bán lại nguyên liệu thu thập được", 18, UIKit.TextDim, TextAnchor.UpperLeft);
+            UIKit.Place(subLbl.rectTransform, new Vector2(0f, 1f), new Vector2(92f, -46f), new Vector2(820f, 24f));
+
+            var closeBtn = UIKit.Button(header.transform, "CloseBtn", "X", 26, UIKit.ButtonRed, CloseShop);
+            UIKit.Place((RectTransform)closeBtn.transform, new Vector2(1f, 0.5f), new Vector2(-14f, 0f), new Vector2(52f, 52f));
         }
 
-        private void PopulateShopItems()
+        private void BuildLeftShopColumn(RectTransform parent, float winH)
         {
+            const float colX = 24f;
+            const float colW = 620f;
+            const float topY = -108f;
+
+            var colTitle = UIKit.Label(parent, "ShopColTitle", "GIAN HÀNG TRƯỞNG LÀNG", 21, UIKit.Text, TextAnchor.UpperLeft, FontStyle.Bold);
+            UIKit.Place(colTitle.rectTransform, new Vector2(0f, 1f), new Vector2(colX, topY), new Vector2(colW, 28f));
+
+            float scrollH = winH - 160f;
+            var scrollBg = UIKit.Panel(parent, "ShopScrollArea", UIKit.WoodDark);
+            UIKit.Place(scrollBg.rectTransform, new Vector2(0f, 1f), new Vector2(colX, topY - 32f), new Vector2(colW, scrollH));
+
+            // Viewport có RectMask2D để cuộn mượt không tràn khung
+            var viewport = UIKit.Rect("Viewport", scrollBg.transform);
+            UIKit.Stretch(viewport, 10, 10, 10, 10);
+            viewport.gameObject.AddComponent<RectMask2D>();
+
+            var content = UIKit.Rect("Content", viewport);
+            content.anchorMin = new Vector2(0f, 1f);
+            content.anchorMax = new Vector2(1f, 1f);
+            content.pivot = new Vector2(0.5f, 1f);
+            content.anchoredPosition = Vector2.zero;
+
+            var scroll = scrollBg.gameObject.AddComponent<ScrollRect>();
+            scroll.viewport = viewport;
+            scroll.content = content;
+            scroll.horizontal = false;
+            scroll.vertical = true;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 32f;
+
+            // Sinh từng dòng vật phẩm
+            shopRows.Clear();
             var catalog = VillageItemData.GetShopCatalog();
-            float itemH = 82f;
-            float gap = 8f;
+            const float rowH = 96f;
+            const float rowGap = 10f;
 
             for (int i = 0; i < catalog.Count; i++)
             {
                 var item = catalog[i];
-                float topY = -i * (itemH + gap);
+                float y = -i * (rowH + rowGap);
 
-                var row = HauUITheme.CreatePanel(shopListContainer, $"ShopRow_{item.id}", HauUITheme.SlotBg, true);
-                HauUITheme.Anchor(row.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0, topY), new Vector2(0, itemH));
+                var rowImg = UIKit.Panel(content, $"ShopRow_{item.id}", UIKit.Slot);
+                UIKit.Place(rowImg.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, y), new Vector2(colW - 24f, rowH));
+                rowImg.rectTransform.anchorMin = new Vector2(0f, 1f);
+                rowImg.rectTransform.anchorMax = new Vector2(1f, 1f);
+                rowImg.rectTransform.pivot = new Vector2(0.5f, 1f);
+                rowImg.rectTransform.offsetMin = new Vector2(0f, y - rowH);
+                rowImg.rectTransform.offsetMax = new Vector2(0f, y);
 
-                // Icon
-                var iconBox = HauUITheme.CreatePanel(row.transform, "IconBox", HauUITheme.WoodNormal, false);
-                HauUITheme.Anchor(iconBox.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(40, 0), new Vector2(64, 64));
+                // Khung Icon 68x68
+                var iconBox = UIKit.Panel(rowImg.transform, "IconBox", UIKit.Wood);
+                iconBox.raycastTarget = false;
+                UIKit.Place(iconBox.rectTransform, new Vector2(0f, 0.5f), new Vector2(12f, 0f), new Vector2(68f, 68f));
 
-                var iconImg = HauUITheme.CreateIcon(iconBox.transform, "Icon", item.icon);
-                HauUITheme.FillParent(iconImg.rectTransform, 6, 6, 6, 6);
+                var iconImg = UIKit.Icon(iconBox.transform, "Icon", item.icon);
+                UIKit.Stretch(iconImg.rectTransform, 8, 8, 8, 8);
 
-                // Tên & Nhãn loại
-                var nameLbl = HauUITheme.CreateLabel(row.transform, "Name", $"<b>{item.displayName}</b> <color=#94a3b8>[{item.category}]</color>", 19, HauUITheme.TextWhite, TextAnchor.MiddleLeft);
-                HauUITheme.Anchor(nameLbl.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, 1f), new Vector2(85, -8), new Vector2(-200, 26));
+                var iconFb = UIKit.Label(iconBox.transform, "Fallback", item.icon == null ? item.displayName : "", 12, UIKit.TextDim, TextAnchor.MiddleCenter);
+                UIKit.Stretch(iconFb.rectTransform, 4, 4, 4, 4);
+
+                // Tên & loại vật phẩm
+                var nameLbl = UIKit.Label(rowImg.transform, "Name",
+                    $"<b>{item.displayName}</b>  <color=#{UIKit.Hex(UIKit.Rep)}>[{item.category}]</color>",
+                    19, UIKit.Text, TextAnchor.UpperLeft);
+                UIKit.Place(nameLbl.rectTransform, new Vector2(0f, 1f), new Vector2(92f, -10f), new Vector2(360f, 26f));
 
                 // Mô tả
-                var descLbl = HauUITheme.CreateLabel(row.transform, "Desc", item.description, 14, HauUITheme.TextDim, TextAnchor.UpperLeft);
-                HauUITheme.Anchor(descLbl.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0f, 1f), new Vector2(85, 8), new Vector2(-200, -36));
+                var descLbl = UIKit.Label(rowImg.transform, "Desc", item.description, 15, UIKit.TextDim, TextAnchor.UpperLeft);
+                UIKit.Place(descLbl.rectTransform, new Vector2(0f, 1f), new Vector2(92f, -38f), new Vector2(356f, 48f));
 
-                // Giá tiền
-                var priceLbl = HauUITheme.CreateLabel(row.transform, "Price", $"💰 {item.buyPrice}", 19, HauUITheme.GoldYellow, TextAnchor.MiddleRight, FontStyle.Bold);
-                HauUITheme.Anchor(priceLbl.rectTransform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-115, 0), new Vector2(90, 36));
+                // Giá tiền + icon vàng
+                var gIcon = UIKit.Icon(rowImg.transform, "GoldIcon", GoldIcon);
+                UIKit.Place(gIcon.rectTransform, new Vector2(1f, 1f), new Vector2(-114f, -12f), new Vector2(24f, 24f));
 
-                // Nút Mua
-                var buyBtn = HauUITheme.CreateButton(row.transform, "BuyBtn", "MUA", 17, HauUITheme.BtnGreen, () => BuyItem(item));
-                HauUITheme.Anchor(buyBtn.image.rectTransform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-12, 0), new Vector2(90, 44));
+                var priceLbl = UIKit.Label(rowImg.transform, "Price", UIKit.FormatNumber(item.buyPrice), 21, UIKit.Gold, TextAnchor.MiddleRight, FontStyle.Bold);
+                UIKit.Place(priceLbl.rectTransform, new Vector2(1f, 1f), new Vector2(-14f, -10f), new Vector2(96f, 28f));
+
+                // Nút MUA chuẩn UIKit (không bị nhân đôi màu)
+                var captured = item;
+                var buyBtn = UIKit.Button(rowImg.transform, "BuyBtn", "MUA", 18, UIKit.ButtonGreen, () => BuyItem(captured));
+                UIKit.Place((RectTransform)buyBtn.transform, new Vector2(1f, 0f), new Vector2(-14f, 12f), new Vector2(106f, 40f));
+
+                shopRows.Add(new ShopRowView
+                {
+                    item = item,
+                    iconImg = iconImg,
+                    iconFallback = iconFb,
+                    buyButton = buyBtn
+                });
             }
+
+            float totalHeight = catalog.Count * rowH + Mathf.Max(0, catalog.Count - 1) * rowGap;
+            content.sizeDelta = new Vector2(0f, totalHeight);
         }
 
-        private void BuildRightInventoryColumn(RectTransform parent)
+        private void BuildRightInventoryColumn(RectTransform parent, float winW, float winH)
         {
-            var colRight = HauUITheme.CreateRect("InventoryColumn", parent);
-            HauUITheme.Anchor(colRight, new Vector2(0.5f, 0f), new Vector2(1f, 1f), new Vector2(0f, 1f), new Vector2(20, -78), new Vector2(-20, -96));
+            const float colX = 676f;
+            float colW = winW - colX - 24f; // 580px
+            const float topY = -108f;
 
-            // Thanh thông tin Vàng + Danh tiếng của người chơi (Mock 10,000 vàng, 1,000 rep)
-            var statsBar = HauUITheme.CreatePanel(colRight, "StatsBar", HauUITheme.WoodDark, false);
-            HauUITheme.Anchor(statsBar.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0, 0), new Vector2(0, 52));
+            // 1. Thanh Vàng + Danh tiếng + Sức chứa
+            var statsBar = UIKit.Panel(parent, "WalletBar", UIKit.WoodDark);
+            statsBar.raycastTarget = false;
+            UIKit.Place(statsBar.rectTransform, new Vector2(0f, 1f), new Vector2(colX, topY), new Vector2(colW, 52f));
 
-            walletGoldText = HauUITheme.CreateLabel(statsBar.transform, "GoldText", "💰 VÀNG: 10,000", 21, HauUITheme.GoldYellow, TextAnchor.MiddleLeft, FontStyle.Bold);
-            HauUITheme.Anchor(walletGoldText.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(16, 0), new Vector2(230, 36));
+            var gImg = UIKit.Icon(statsBar.transform, "GoldIcon", GoldIcon);
+            UIKit.Place(gImg.rectTransform, new Vector2(0f, 0.5f), new Vector2(14f, 0f), new Vector2(32f, 32f));
+            walletGoldText = UIKit.Label(statsBar.transform, "GoldVal", "0", 24, UIKit.Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
+            UIKit.Place(walletGoldText.rectTransform, new Vector2(0f, 0.5f), new Vector2(54f, 0f), new Vector2(165f, 36f));
 
-            walletRepText = HauUITheme.CreateLabel(statsBar.transform, "RepText", "⭐ DANH TIẾNG: 1,000", 19, HauUITheme.RepCyan, TextAnchor.MiddleLeft, FontStyle.Bold);
-            HauUITheme.Anchor(walletRepText.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(250, 0), new Vector2(230, 36));
+            var rImg = UIKit.Icon(statsBar.transform, "RepIcon", ReputationIcon);
+            UIKit.Place(rImg.rectTransform, new Vector2(0f, 0.5f), new Vector2(226f, 0f), new Vector2(32f, 32f));
+            walletRepText = UIKit.Label(statsBar.transform, "RepVal", "0", 24, UIKit.Rep, TextAnchor.MiddleLeft, FontStyle.Bold);
+            UIKit.Place(walletRepText.rectTransform, new Vector2(0f, 0.5f), new Vector2(266f, 0f), new Vector2(150f, 36f));
 
-            capacityText = HauUITheme.CreateLabel(statsBar.transform, "CapText", "🎒 4/10 Ô", 18, HauUITheme.TextDim, TextAnchor.MiddleRight, FontStyle.Bold);
-            HauUITheme.Anchor(capacityText.rectTransform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-16, 0), new Vector2(120, 36));
+            capacityText = UIKit.Label(statsBar.transform, "CapVal", "0/10 Ô", 18, UIKit.TextDim, TextAnchor.MiddleRight, FontStyle.Bold);
+            UIKit.Place(capacityText.rectTransform, new Vector2(1f, 0.5f), new Vector2(-16f, 0f), new Vector2(130f, 34f));
 
-            // Tiêu đề Lưới 10 ô hòm đồ
-            var bpTitle = HauUITheme.CreateLabel(colRight, "BpTitle", "HÀNH TRANG (10 Ô - TỐI ĐA 5 STACK/Ô):", 17, HauUITheme.TextCream, TextAnchor.MiddleLeft, FontStyle.Bold);
-            HauUITheme.Anchor(bpTitle.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, 1f), new Vector2(4, -60), new Vector2(-8, 24));
+            // 2. Lưới 10 ô Hành trang (5x2) dùng HudSlotView
+            var bagLabel = UIKit.Label(parent, "BagLabel", "TÚI ĐỒ (Bấm ô để xem chi tiết / bán / gán Quick)", 18, UIKit.Text, TextAnchor.UpperLeft, FontStyle.Bold);
+            UIKit.Place(bagLabel.rectTransform, new Vector2(0f, 1f), new Vector2(colX, topY - 62f), new Vector2(colW, 24f));
 
-            // Lưới 10 ô hành trang (2 hàng x 5 cột)
-            var gridBox = HauUITheme.CreatePanel(colRight, "BackpackGrid", HauUITheme.WoodDark, false);
-            HauUITheme.Anchor(gridBox.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -88), new Vector2(0, 180));
+            const float slotSize = 86f;
+            const float slotGap = 10f;
+            float gridW = 5 * slotSize + 4 * slotGap; // 470
+            float gridH = 2 * slotSize + slotGap;     // 182
 
-            float slotSize = 78f;
-            float padX = 20f;
-            float padY = 12f;
-            float stepX = (570f - padX * 2 - slotSize) / 4f;
-            float stepY = slotSize + 10f;
+            var bagGridBg = UIKit.Panel(parent, "BagGridBg", UIKit.WoodDark);
+            bagGridBg.raycastTarget = false;
+            UIKit.Place(bagGridBg.rectTransform, new Vector2(0f, 1f), new Vector2(colX, topY - 90f), new Vector2(colW, gridH + 24f));
 
-            inventorySlotUIs.Clear();
+            var bagGrid = UIKit.Rect("BagGrid", bagGridBg.transform);
+            UIKit.Place(bagGrid, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(gridW, gridH));
+            var bagLayout = bagGrid.gameObject.AddComponent<GridLayoutGroup>();
+            bagLayout.cellSize = new Vector2(slotSize, slotSize);
+            bagLayout.spacing = new Vector2(slotGap, slotGap);
+            bagLayout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            bagLayout.constraintCount = 5;
+
+            bagSlotViews.Clear();
             for (int i = 0; i < VillageInventory.DefaultSlotCount; i++)
             {
-                int col = i % 5;
-                int row = i / 5;
-                int slotIndex = i;
-
-                float xPos = padX + col * stepX;
-                float yPos = -padY - row * stepY;
-
-                var slotFrame = HauUITheme.CreatePanel(gridBox.transform, $"Slot_{i}", HauUITheme.SlotBg, true);
-                HauUITheme.Anchor(slotFrame.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(xPos, yPos), new Vector2(slotSize, slotSize));
-
-                var iconImg = HauUITheme.CreateIcon(slotFrame.transform, "Icon", null);
-                HauUITheme.FillParent(iconImg.rectTransform, 8, 8, 8, 8);
-                iconImg.enabled = false;
-
-                var countLbl = HauUITheme.CreateLabel(slotFrame.transform, "Count", "", 16, HauUITheme.TextWhite, TextAnchor.LowerRight, FontStyle.Bold);
-                HauUITheme.Anchor(countLbl.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-4, 4), new Vector2(40, 20));
-
-                var btn = slotFrame.gameObject.AddComponent<Button>();
-                btn.onClick.AddListener(() => OnSelectBackpackSlot(slotIndex));
-
-                inventorySlotUIs.Add(new InventorySlotUI
-                {
-                    index = i,
-                    slotFrame = slotFrame,
-                    slotIcon = iconImg,
-                    countText = countLbl,
-                    button = btn
-                });
+                int capturedIdx = i;
+                var rt = UIKit.Rect("BagSlot_" + i, bagGrid);
+                bagSlotViews.Add(HudSlotView.Create(rt, UIKit.Slot, null, 5f, 9f, 20, () => OnSelectBackpackSlot(capturedIdx)));
             }
 
-            // Thanh 4 ô Quick Item
-            var qTitle = HauUITheme.CreateLabel(colRight, "QTitle", "THANH QUICK ITEM (4 Ô):", 17, HauUITheme.TextCream, TextAnchor.MiddleLeft, FontStyle.Bold);
-            HauUITheme.Anchor(qTitle.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, 1f), new Vector2(4, -276), new Vector2(-8, 24));
+            // 3. Hàng 4 ô Quick Item dùng HudSlotView
+            float quickLabelY = topY - 90f - (gridH + 24f) - 12f;
+            var quickLabel = UIKit.Label(parent, "QuickLabel",
+                $"QUICK ITEM  <color=#{UIKit.Hex(UIKit.TextDim)}>· Bấm ô Quick để tháo nhanh</color>",
+                18, UIKit.Text, TextAnchor.UpperLeft, FontStyle.Bold);
+            UIKit.Place(quickLabel.rectTransform, new Vector2(0f, 1f), new Vector2(colX, quickLabelY), new Vector2(colW, 24f));
 
-            var quickBox = HauUITheme.CreatePanel(colRight, "QuickBox", HauUITheme.WoodDark, false);
-            HauUITheme.Anchor(quickBox.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -304), new Vector2(0, 80));
+            const float qSize = 76f;
+            float qGridW = 4 * qSize + 3 * 14f;
+            var quickBg = UIKit.Panel(parent, "QuickBg", UIKit.WoodDark);
+            quickBg.raycastTarget = false;
+            UIKit.Place(quickBg.rectTransform, new Vector2(0f, 1f), new Vector2(colX, quickLabelY - 28f), new Vector2(colW, qSize + 20f));
 
-            quickSlotUIs.Clear();
-            float qSize = 62f;
-            float qPadX = 35f;
-            float qStepX = (570f - qPadX * 2 - qSize) / 3f;
+            var quickGrid = UIKit.Rect("QuickGrid", quickBg.transform);
+            UIKit.Place(quickGrid, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(qGridW, qSize));
+            var qLayout = quickGrid.gameObject.AddComponent<GridLayoutGroup>();
+            qLayout.cellSize = new Vector2(qSize, qSize);
+            qLayout.spacing = new Vector2(14f, 0f);
+            qLayout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            qLayout.constraintCount = 4;
 
+            quickSlotViews.Clear();
             for (int q = 0; q < VillageInventory.QuickSlotCount; q++)
             {
-                int qIndex = q;
-                float x = qPadX + q * qStepX;
-
-                var qFrame = HauUITheme.CreatePanel(quickBox.transform, $"QuickSlot_{q}", HauUITheme.SlotBg, true);
-                HauUITheme.Anchor(qFrame.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(x, 0), new Vector2(qSize, qSize));
-
-                var numLbl = HauUITheme.CreateLabel(qFrame.transform, "Number", $"[{q + 1}]", 14, HauUITheme.GoldYellow, TextAnchor.UpperLeft, FontStyle.Bold);
-                HauUITheme.Anchor(numLbl.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(4, -2), new Vector2(30, 20));
-
-                var qIcon = HauUITheme.CreateIcon(qFrame.transform, "Icon", null);
-                HauUITheme.FillParent(qIcon.rectTransform, 6, 6, 6, 6);
-                qIcon.enabled = false;
-
-                var qCount = HauUITheme.CreateLabel(qFrame.transform, "Count", "", 14, HauUITheme.TextWhite, TextAnchor.LowerRight, FontStyle.Bold);
-                HauUITheme.Anchor(qCount.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-3, 3), new Vector2(30, 16));
-
-                var qBtn = qFrame.gameObject.AddComponent<Button>();
-                qBtn.onClick.AddListener(() => OnClickQuickSlot(qIndex));
-
-                quickSlotUIs.Add(new QuickSlotUI
-                {
-                    quickIndex = q,
-                    slotFrame = qFrame,
-                    slotIcon = qIcon,
-                    numberText = numLbl,
-                    countText = qCount,
-                    button = qBtn
-                });
+                int capturedQ = q;
+                var rt = UIKit.Rect("QuickSlot_" + q, quickGrid);
+                quickSlotViews.Add(HudSlotView.Create(rt, UIKit.WoodLight, (q + 1).ToString(), 5f, 8f, 19, () => OnClickQuickSlot(capturedQ)));
             }
 
-            // Khung Chi Tiết & Bán đồ bên dưới
-            detailPanel = HauUITheme.CreatePanel(colRight, "DetailPanel", HauUITheme.WoodDarkest, false).rectTransform;
-            HauUITheme.Anchor(detailPanel, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0f), new Vector2(0, 0), new Vector2(0, -394));
+            // 4. Khung Chi tiết & Nút Bán / Gán Quick ở đáy cột phải
+            float detailY = quickLabelY - 28f - (qSize + 20f) - 12f;
+            float detailH = winH + detailY - 20f; // lấp khít tới đáy cửa sổ
+            var detailBox = UIKit.Panel(parent, "DetailPanel", UIKit.WoodDark);
+            detailBox.raycastTarget = false;
+            UIKit.Place(detailBox.rectTransform, new Vector2(0f, 1f), new Vector2(colX, detailY), new Vector2(colW, Mathf.Max(148f, detailH)));
 
-            detailIcon = HauUITheme.CreateIcon(detailPanel.transform, "DetailIcon", null);
-            HauUITheme.Anchor(detailIcon.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(42, 0), new Vector2(60, 60));
+            var dIconSlot = UIKit.Panel(detailBox.transform, "DetailIconSlot", UIKit.Slot);
+            dIconSlot.raycastTarget = false;
+            UIKit.Place(dIconSlot.rectTransform, new Vector2(0f, 1f), new Vector2(14f, -14f), new Vector2(68f, 68f));
 
-            detailNameText = HauUITheme.CreateLabel(detailPanel.transform, "DetailName", "Chọn 1 ô hành trang để xem / bán đồ", 18, HauUITheme.GoldYellow, TextAnchor.MiddleLeft, FontStyle.Bold);
-            HauUITheme.Anchor(detailNameText.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, 1f), new Vector2(85, -10), new Vector2(-95, 26));
+            detailIcon = UIKit.Icon(dIconSlot.transform, "Icon", null);
+            UIKit.Stretch(detailIcon.rectTransform, 8, 8, 8, 8);
+            detailIconFallback = UIKit.Label(dIconSlot.transform, "Fallback", "", 12, UIKit.TextDim, TextAnchor.MiddleCenter);
+            UIKit.Stretch(detailIconFallback.rectTransform, 4, 4, 4, 4);
 
-            detailDescText = HauUITheme.CreateLabel(detailPanel.transform, "DetailDesc", "Bấm vào các ô hành trang ở trên để thao tác.", 14, HauUITheme.TextDim, TextAnchor.UpperLeft);
-            HauUITheme.Anchor(detailDescText.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0f, 1f), new Vector2(85, 45), new Vector2(-95, -42));
+            detailNameText = UIKit.Label(detailBox.transform, "DetailName", "Chọn 1 ô trong túi đồ", 20, UIKit.Highlight, TextAnchor.UpperLeft, FontStyle.Bold);
+            UIKit.Place(detailNameText.rectTransform, new Vector2(0f, 1f), new Vector2(94f, -12f), new Vector2(colW - 108f, 26f));
 
-            detailSellPriceText = HauUITheme.CreateLabel(detailPanel.transform, "DetailSellPrice", "", 16, HauUITheme.GoldYellow, TextAnchor.MiddleLeft, FontStyle.Bold);
-            HauUITheme.Anchor(detailSellPriceText.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(85, 12), new Vector2(180, 28));
+            detailDescText = UIKit.Label(detailBox.transform, "DetailDesc", "Bấm vào vật phẩm bất kỳ trong Túi đồ để bán hoặc gán vào thanh Quick Item.", 16, UIKit.Text, TextAnchor.UpperLeft);
+            UIKit.Place(detailDescText.rectTransform, new Vector2(0f, 1f), new Vector2(94f, -40f), new Vector2(colW - 108f, 54f));
 
-            sellButton = HauUITheme.CreateButton(detailPanel.transform, "SellBtn", "BÁN 1 CÁI", 16, HauUITheme.BtnGreen, OnSellSelectedSlot);
-            HauUITheme.Anchor(sellButton.image.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-12, 10), new Vector2(130, 38));
-            sellButton.gameObject.SetActive(false);
+            detailSellPriceText = UIKit.Label(detailBox.transform, "SellPrice", "", 18, UIKit.Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
+            UIKit.Place(detailSellPriceText.rectTransform, new Vector2(0f, 0f), new Vector2(16f, 14f), new Vector2(240f, 38f));
 
-            assignQuickButton = HauUITheme.CreateButton(detailPanel.transform, "AssignQuickBtn", "GÁN QUICK [1]", 15, HauUITheme.BtnBlue, OnAssignToQuick);
-            HauUITheme.Anchor(assignQuickButton.image.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-152, 10), new Vector2(140, 38));
+            assignQuickButton = UIKit.Button(detailBox.transform, "AssignQuickBtn", "GÁN QUICK", 17, UIKit.ButtonBlue, OnAssignToQuick);
+            UIKit.Place((RectTransform)assignQuickButton.transform, new Vector2(1f, 0f), new Vector2(-176f, 12f), new Vector2(146f, 40f));
             assignQuickButton.gameObject.SetActive(false);
+
+            sellButton = UIKit.Button(detailBox.transform, "SellBtn", "BÁN 1 CÁI", 17, UIKit.ButtonBrown, OnSellSelectedSlot, out sellButtonText);
+            UIKit.Place((RectTransform)sellButton.transform, new Vector2(1f, 0f), new Vector2(-14f, 12f), new Vector2(150f, 40f));
+            sellButton.gameObject.SetActive(false);
         }
 
-        // ========================== CÁC HÀM XỬ LÝ LOGIC MUA / BÁN ==========================
+        // ========================== LOGIC GIAO DỊCH MUA / BÁN ==========================
 
         public void OpenShop()
         {
             if (rootPanel != null) rootPanel.gameObject.SetActive(true);
             selectedBackpackIndex = -1;
-            RefreshRightPanel();
-            UpdateDetailPanel();
+            RefreshAll();
         }
 
         public void CloseShop()
         {
             if (rootPanel != null) rootPanel.gameObject.SetActive(false);
+            if (toastBanner != null) toastBanner.gameObject.SetActive(false);
             OnShopClosed?.Invoke();
         }
 
@@ -381,30 +456,29 @@ namespace DungeonEater.TranHuuHau.UI
         {
             var wallet = VillageWallet.Instance;
             var inv = VillageInventory.Instance;
-
-            if (wallet == null || inv == null) return;
+            if (wallet == null || inv == null || item == null) return;
 
             if (wallet.Gold < item.buyPrice)
             {
-                ShowToast($"<color=#ef4444>Không đủ vàng! Cần {item.buyPrice} vàng (hiện có: {wallet.Gold})</color>");
+                ShowToast($"Không đủ vàng! Cần {UIKit.FormatNumber(item.buyPrice)} vàng (hiện có {UIKit.FormatNumber(wallet.Gold)}).", UIKit.Bad);
                 return;
             }
 
             if (!inv.CanAddItem(item, 1))
             {
-                ShowToast("<color=#ef4444>Hành trang đã đầy (10 ô, tối đa 5 stack/ô)!</color>");
+                ShowToast("Hành trang đã đầy (10 ô, tối đa 5 stack mỗi ô)!", UIKit.Bad);
                 return;
             }
 
             wallet.SpendGold(item.buyPrice);
             inv.AddItem(item, 1);
-            ShowToast($"<color=#86efac>Đã mua thành công 1x {item.displayName}! (-{item.buyPrice} Vàng)</color>");
-            RefreshRightPanel();
+            ShowToast($"Đã mua 1x {item.displayName} (-{UIKit.FormatNumber(item.buyPrice)} Vàng).", UIKit.Good);
+            RefreshAll();
         }
 
         private void OnSelectBackpackSlot(int index)
         {
-            selectedBackpackIndex = index;
+            selectedBackpackIndex = (selectedBackpackIndex == index) ? -1 : index;
             RefreshRightPanel();
             UpdateDetailPanel();
         }
@@ -413,30 +487,28 @@ namespace DungeonEater.TranHuuHau.UI
         {
             var inv = VillageInventory.Instance;
             var wallet = VillageWallet.Instance;
-
-            if (inv == null || wallet == null || selectedBackpackIndex < 0 || selectedBackpackIndex >= inv.Slots.Count)
-                return;
+            if (inv == null || wallet == null || selectedBackpackIndex < 0 || selectedBackpackIndex >= inv.Slots.Count) return;
 
             var slot = inv.Slots[selectedBackpackIndex];
             if (slot.IsEmpty) return;
 
             int price = slot.item.sellPrice;
-            string name = slot.item.displayName;
+            string itemName = slot.item.displayName;
 
             inv.RemoveItem(selectedBackpackIndex, 1);
             wallet.AddGold(price);
 
-            ShowToast($"<color=#86efac>Đã bán 1x {name} nhận lại +{price} Vàng!</color>");
-            RefreshRightPanel();
-            UpdateDetailPanel();
+            ShowToast($"Đã bán 1x {itemName} (+{UIKit.FormatNumber(price)} Vàng).", UIKit.Good);
+            RefreshAll();
         }
 
         private void OnAssignToQuick()
         {
             var inv = VillageInventory.Instance;
-            if (inv == null || selectedBackpackIndex < 0) return;
+            if (inv == null || selectedBackpackIndex < 0 || selectedBackpackIndex >= inv.Slots.Count) return;
+            var slot = inv.Slots[selectedBackpackIndex];
+            if (slot.IsEmpty) return;
 
-            // Tìm quick slot trống đầu tiên, hoặc gán vào slot 0
             int targetQuick = 0;
             for (int q = 0; q < VillageInventory.QuickSlotCount; q++)
             {
@@ -448,7 +520,7 @@ namespace DungeonEater.TranHuuHau.UI
             }
 
             inv.SetQuickSlot(targetQuick, selectedBackpackIndex);
-            ShowToast($"<color=#38bdf8>Đã gán {inv.Slots[selectedBackpackIndex].item.displayName} vào Quick Item [{targetQuick + 1}]!</color>");
+            ShowToast($"Đã gán {slot.item.displayName} vào Quick Item [{targetQuick + 1}].", UIKit.Rep);
             RefreshRightPanel();
         }
 
@@ -460,8 +532,43 @@ namespace DungeonEater.TranHuuHau.UI
             if (inv.QuickSlotIndices[quickIndex] != -1)
             {
                 inv.ClearQuickSlot(quickIndex);
-                ShowToast($"<color=#fca5a5>Đã tháo vật phẩm khỏi Quick Item [{quickIndex + 1}]</color>");
+                ShowToast($"Đã tháo vật phẩm khỏi Quick Item [{quickIndex + 1}].", UIKit.Text);
                 RefreshRightPanel();
+            }
+        }
+
+        private void RefreshAll()
+        {
+            RefreshShopRows();
+            RefreshRightPanel();
+            UpdateDetailPanel();
+        }
+
+        private void RefreshShopRows()
+        {
+            var wallet = VillageWallet.Instance;
+            var inv = VillageInventory.Instance;
+
+            for (int i = 0; i < shopRows.Count; i++)
+            {
+                var r = shopRows[i];
+                if (r.iconImg != null)
+                {
+                    r.iconImg.sprite = r.item.icon;
+                    r.iconImg.enabled = r.item.icon != null;
+                }
+                if (r.iconFallback != null)
+                {
+                    r.iconFallback.text = r.item.icon == null ? r.item.displayName : "";
+                }
+
+                if (r.buyButton != null)
+                {
+                    bool canBuy = wallet != null && inv != null
+                        && wallet.Gold >= r.item.buyPrice
+                        && inv.CanAddItem(r.item, 1);
+                    r.buyButton.interactable = canBuy;
+                }
             }
         }
 
@@ -472,102 +579,85 @@ namespace DungeonEater.TranHuuHau.UI
 
             if (wallet != null)
             {
-                if (walletGoldText != null) walletGoldText.text = $"💰 VÀNG: {wallet.Gold:N0}";
-                if (walletRepText != null) walletRepText.text = $"⭐ DANH TIẾNG: {wallet.Reputation:N0}";
+                if (walletGoldText != null) walletGoldText.text = UIKit.FormatNumber(wallet.Gold);
+                if (walletRepText != null) walletRepText.text = UIKit.FormatNumber(wallet.Reputation);
             }
 
-            if (inv != null)
+            if (inv == null) return;
+
+            if (capacityText != null)
             {
-                if (capacityText != null)
-                    capacityText.text = $"🎒 {inv.GetUsedSlotCount()}/{VillageInventory.DefaultSlotCount} Ô";
+                capacityText.text = $"{inv.GetUsedSlotCount()}/{VillageInventory.DefaultSlotCount} Ô";
+            }
 
-                // Cập nhật 10 ô hòm đồ
-                for (int i = 0; i < inventorySlotUIs.Count; i++)
-                {
-                    var ui = inventorySlotUIs[i];
-                    var slot = inv.Slots[i];
+            for (int i = 0; i < bagSlotViews.Count; i++)
+            {
+                var slot = inv.Slots[i];
+                var view = bagSlotViews[i];
 
-                    bool isSelected = (i == selectedBackpackIndex);
-                    ui.slotFrame.color = isSelected ? HauUITheme.SlotSelect : HauUITheme.SlotBg;
+                if (slot.IsEmpty)
+                    view.SetContent(null, 0, null);
+                else
+                    view.SetContent(slot.item.icon, slot.count, slot.item.displayName);
 
-                    if (!slot.IsEmpty)
-                    {
-                        ui.slotIcon.sprite = slot.item.icon != null ? slot.item.icon : HauUITheme.White;
-                        ui.slotIcon.enabled = true;
-                        ui.countText.text = $"{slot.count}/5";
-                    }
-                    else
-                    {
-                        ui.slotIcon.enabled = false;
-                        ui.countText.text = "";
-                    }
-                }
+                view.SetFrameColor(UIKit.Slot, slot.IsEmpty ? 0.6f : 1f);
+                view.SetHighlight(i == selectedBackpackIndex && !slot.IsEmpty, UIKit.Highlight);
+            }
 
-                // Cập nhật 4 ô quick item
-                for (int q = 0; q < quickSlotUIs.Count; q++)
-                {
-                    var qUI = quickSlotUIs[q];
-                    var itemSlot = inv.GetQuickSlotItem(q);
+            for (int q = 0; q < quickSlotViews.Count; q++)
+            {
+                var qSlot = inv.GetQuickSlotItem(q);
+                var view = quickSlotViews[q];
 
-                    if (itemSlot != null && !itemSlot.IsEmpty)
-                    {
-                        qUI.slotIcon.sprite = itemSlot.item.icon != null ? itemSlot.item.icon : HauUITheme.White;
-                        qUI.slotIcon.enabled = true;
-                        qUI.countText.text = $"{itemSlot.count}";
-                    }
-                    else
-                    {
-                        qUI.slotIcon.enabled = false;
-                        qUI.countText.text = "";
-                    }
-                }
+                bool isEmpty = qSlot == null || qSlot.IsEmpty;
+                if (isEmpty)
+                    view.SetContent(null, 0, null);
+                else
+                    view.SetContent(qSlot.item.icon, qSlot.count, qSlot.item.displayName);
+
+                view.SetFrameColor(UIKit.WoodLight, isEmpty ? 0.55f : 1f);
+                view.SetHighlight(false, UIKit.Highlight);
             }
         }
 
         private void UpdateDetailPanel()
         {
             var inv = VillageInventory.Instance;
-            if (inv == null || selectedBackpackIndex < 0 || selectedBackpackIndex >= inv.Slots.Count)
+            if (inv == null || selectedBackpackIndex < 0 || selectedBackpackIndex >= inv.Slots.Count || inv.Slots[selectedBackpackIndex].IsEmpty)
             {
-                detailNameText.text = "Chọn 1 ô hành trang để xem / bán đồ";
-                detailDescText.text = "Bấm vào các ô hành trang ở trên để thao tác.";
+                detailNameText.text = "Chọn 1 ô trong túi đồ";
+                detailDescText.text = "Bấm vào vật phẩm bất kỳ trong Túi đồ để xem thông tin, bán lại lấy vàng hoặc gán vào thanh Quick Item.";
                 detailSellPriceText.text = "";
                 detailIcon.enabled = false;
+                detailIconFallback.text = "";
                 sellButton.gameObject.SetActive(false);
                 assignQuickButton.gameObject.SetActive(false);
                 return;
             }
 
             var slot = inv.Slots[selectedBackpackIndex];
-            if (slot.IsEmpty)
-            {
-                detailNameText.text = "Ô hành trang trống";
-                detailDescText.text = "Hãy mua thêm vật phẩm hoặc thu thập nguyên liệu từ hầm ngục.";
-                detailSellPriceText.text = "";
-                detailIcon.enabled = false;
-                sellButton.gameObject.SetActive(false);
-                assignQuickButton.gameObject.SetActive(false);
-            }
-            else
-            {
-                var it = slot.item;
-                detailNameText.text = $"{it.displayName} <color=#94a3b8>[{it.category}]</color>";
-                detailDescText.text = $"{it.description}\nSố lượng đang có: {slot.count} / {it.maxStack} stack.";
-                detailSellPriceText.text = $"Giá bán lại: 💰 {it.sellPrice} Vàng";
-                detailIcon.sprite = it.icon != null ? it.icon : HauUITheme.White;
-                detailIcon.enabled = true;
-                sellButton.gameObject.SetActive(true);
-                assignQuickButton.gameObject.SetActive(true);
-            }
+            var it = slot.item;
+
+            detailNameText.text = $"{it.displayName}  <color=#{UIKit.Hex(UIKit.Rep)}>[{it.category}]</color>";
+            detailDescText.text = $"{it.description}\nĐang có: <b>{slot.count}/{it.maxStack}</b> trong ô này.";
+            detailSellPriceText.text = $"Giá bán: +{UIKit.FormatNumber(it.sellPrice)} Vàng";
+
+            detailIcon.sprite = it.icon;
+            detailIcon.enabled = it.icon != null;
+            detailIconFallback.text = it.icon == null ? it.displayName : "";
+
+            if (sellButtonText != null) sellButtonText.text = $"BÁN (+{UIKit.FormatNumber(it.sellPrice)})";
+            sellButton.gameObject.SetActive(true);
+            assignQuickButton.gameObject.SetActive(true);
         }
 
-        private void ShowToast(string message)
+        private void ShowToast(string message, Color color)
         {
-            if (toastMessageText != null)
-            {
-                toastMessageText.text = message;
-                toastTimer = 2.8f;
-            }
+            if (toastBanner == null || toastMessageText == null) return;
+            toastMessageText.text = message;
+            toastMessageText.color = color;
+            toastBanner.gameObject.SetActive(true);
+            toastTimer = 2.6f;
         }
     }
 }

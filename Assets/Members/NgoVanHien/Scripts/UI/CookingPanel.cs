@@ -19,6 +19,7 @@ namespace DungeonEater.Tavern
 
         private TavernUI owner;
         private RectTransform window;
+        private CookingMinigameUI minigame;
         private readonly List<RecipeRow> rows = new List<RecipeRow>();
         private readonly List<IngredientRow> ingredientRows = new List<IngredientRow>();
 
@@ -117,6 +118,9 @@ namespace DungeonEater.Tavern
             cookButton = UIKit.Button(detail, "Cook", "NẤU", 28, UIKit.ButtonGreen, CookSelected, out cookLabel);
             UIKit.Place((RectTransform)cookButton.transform, new Vector2(0f, 0f), new Vector2(18f, 18f), new Vector2(Width - 480f, 60f));
 
+            minigame = gameObject.AddComponent<CookingMinigameUI>();
+            minigame.Build(transform);
+
             window.gameObject.SetActive(false);
         }
 
@@ -172,6 +176,7 @@ namespace DungeonEater.Tavern
 
         public void Close()
         {
+            if (minigame != null && minigame.IsActive) minigame.Cancel();
             window.gameObject.SetActive(false);
             owner.NotifyModalChanged();
         }
@@ -213,6 +218,7 @@ namespace DungeonEater.Tavern
         {
             var kitchen = Kitchen.Instance;
             if (selected == null || kitchen == null) return;
+            if (minigame != null && minigame.IsActive) return;
 
             var check = kitchen.Check(selected, quantity);
             if (check != CookCheck.Ok)
@@ -220,10 +226,30 @@ namespace DungeonEater.Tavern
                 owner.ShowToast(Kitchen.Describe(check), UIKit.Bad);
                 return;
             }
-            if (kitchen.Cook(selected, quantity))
+
+            var targetRecipe = selected;
+            int targetQty = quantity;
+
+            if (minigame != null)
             {
-                int made = selected.outputAmount * quantity;
-                owner.ShowToast($"Đã nấu {made} phần {selected.DisplayName} — đã cho vào hòm đồ.", UIKit.Good);
+                minigame.StartMinigame(targetRecipe, targetQty, quality => CompleteCookWithQuality(targetRecipe, targetQty, quality));
+            }
+            else
+            {
+                CompleteCookWithQuality(targetRecipe, targetQty, DishQuality.Good);
+            }
+        }
+
+        private void CompleteCookWithQuality(RecipeData recipe, int qty, DishQuality quality)
+        {
+            var kitchen = Kitchen.Instance;
+            if (recipe == null || kitchen == null) return;
+
+            if (kitchen.Cook(recipe, qty, quality))
+            {
+                int made = recipe.outputAmount * qty;
+                string qLabel = DishQualityHelper.Label(quality);
+                owner.ShowToast($"Đã nấu {made} phần {recipe.DisplayName} [{qLabel}] — đã cho vào hòm đồ.", DishQualityHelper.Color(quality));
                 quantity = 1;
                 Refresh();
             }

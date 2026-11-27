@@ -4,11 +4,43 @@ using UnityEngine;
 
 namespace DungeonEater.Tavern
 {
+    /// <summary>3 nấc chất lượng món ăn theo GDD Mục 3.2.2 (kết quả từ Minigame QTE nấu ăn).</summary>
+    public enum DishQuality
+    {
+        Worst = 0,
+        Good = 1,
+        Perfect = 2
+    }
+
+    public static class DishQualityHelper
+    {
+        public static string Label(DishQuality q)
+        {
+            switch (q)
+            {
+                case DishQuality.Perfect: return "Hoàn hảo";
+                case DishQuality.Worst: return "Tệ";
+                default: return "Tốt";
+            }
+        }
+
+        public static Color Color(DishQuality q)
+        {
+            switch (q)
+            {
+                case DishQuality.Perfect: return UIKit.Highlight;
+                case DishQuality.Worst: return UIKit.Bad;
+                default: return UIKit.Good;
+            }
+        }
+    }
+
     [Serializable]
     public class InventorySlot
     {
         public ItemData item;
         public int count;
+        public DishQuality quality = DishQuality.Good;
 
         public bool IsEmpty => item == null || count <= 0;
 
@@ -16,6 +48,7 @@ namespace DungeonEater.Tavern
         {
             item = null;
             count = 0;
+            quality = DishQuality.Good;
         }
     }
 
@@ -170,9 +203,10 @@ namespace DungeonEater.Tavern
             {
                 b.item = a.item;
                 b.count = a.count;
+                b.quality = a.quality;
                 a.Clear();
             }
-            else if (b.item == a.item)
+            else if (b.item == a.item && (!a.item.IsDish || b.quality == a.quality))
             {
                 int put = Mathf.Min(a.count, a.item.maxStack - b.count);
                 if (put <= 0) return false;
@@ -184,10 +218,13 @@ namespace DungeonEater.Tavern
             {
                 var item = a.item;
                 int count = a.count;
+                var qual = a.quality;
                 a.item = b.item;
                 a.count = b.count;
+                a.quality = b.quality;
                 b.item = item;
                 b.count = count;
+                b.quality = qual;
             }
             OnChanged?.Invoke();
             return true;
@@ -197,27 +234,28 @@ namespace DungeonEater.Tavern
         /// Kiểm tra đổi đồ (vd nấu ăn: trừ nguyên liệu, thêm món). Tính trên bản sao vì nguyên liệu
         /// dùng hết có thể giải phóng ô cho món mới.
         /// </summary>
-        public bool CanExchange(IList<ItemAmount> remove, ItemAmount add)
+        public bool CanExchange(IList<ItemAmount> remove, ItemAmount add, DishQuality quality = DishQuality.Good)
         {
-            return Simulate(remove, add) != null;
+            return Simulate(remove, add, quality) != null;
         }
 
-        public bool TryExchange(IList<ItemAmount> remove, ItemAmount add)
+        public bool TryExchange(IList<ItemAmount> remove, ItemAmount add, DishQuality quality = DishQuality.Good)
         {
-            var result = Simulate(remove, add);
+            var result = Simulate(remove, add, quality);
             if (result == null) return false;
             slots = result;
             OnChanged?.Invoke();
             return true;
         }
 
-        private InventorySlot[] Simulate(IList<ItemAmount> remove, ItemAmount add)
+        private InventorySlot[] Simulate(IList<ItemAmount> remove, ItemAmount add, DishQuality addQuality)
         {
             var copy = CreateSlots(slots.Length);
             for (int i = 0; i < slots.Length; i++)
             {
                 copy[i].item = slots[i].item;
                 copy[i].count = slots[i].count;
+                copy[i].quality = slots[i].quality;
             }
 
             foreach (var r in remove)
@@ -231,8 +269,8 @@ namespace DungeonEater.Tavern
 
             if (add.item != null && add.amount > 0)
             {
-                if (SpaceFor(copy, add.item) < add.amount) return null;
-                Add(copy, add.item, add.amount, bagSlotCount);
+                if (SpaceFor(copy, add.item, addQuality) < add.amount) return null;
+                Add(copy, add.item, add.amount, bagSlotCount, addQuality);
             }
             return copy;
         }
@@ -244,25 +282,26 @@ namespace DungeonEater.Tavern
             return result;
         }
 
-        private static int SpaceFor(InventorySlot[] target, ItemData item)
+        private static int SpaceFor(InventorySlot[] target, ItemData item, DishQuality quality = DishQuality.Good)
         {
             if (item == null) return 0;
             int space = 0;
             foreach (var s in target)
             {
                 if (s.IsEmpty) space += item.maxStack;
-                else if (s.item == item) space += Mathf.Max(0, item.maxStack - s.count);
+                else if (s.item == item && (!item.IsDish || s.quality == quality)) space += Mathf.Max(0, item.maxStack - s.count);
             }
             return space;
         }
 
-        private static void Add(InventorySlot[] target, ItemData item, int amount, int bagCount)
+        private static void Add(InventorySlot[] target, ItemData item, int amount, int bagCount, DishQuality quality = DishQuality.Good)
         {
-            // Lấp các ô đang chứa cùng loại trước, sau đó mới mở ô trống
+            // Lấp các ô đang chứa cùng loại (và cùng chất lượng nếu là món ăn) trước, sau đó mới mở ô trống
             foreach (var s in target)
             {
                 if (amount <= 0) return;
                 if (s.IsEmpty || s.item != item) continue;
+                if (item.IsDish && s.quality != quality) continue;
                 int put = Mathf.Min(amount, item.maxStack - s.count);
                 s.count += put;
                 amount -= put;
@@ -276,6 +315,7 @@ namespace DungeonEater.Tavern
                 int put = Mathf.Min(amount, item.maxStack);
                 s.item = item;
                 s.count = put;
+                s.quality = item.IsDish ? quality : DishQuality.Good;
                 amount -= put;
             }
         }

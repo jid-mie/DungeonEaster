@@ -118,7 +118,10 @@ namespace DungeonEater.Tavern
             if (slot != null && !slot.IsEmpty)
             {
                 var item = slot.item;
-                return $"<b>{item.displayName}</b>  <color=#{UIKit.Hex(UIKit.TextDim)}>· {item.CategoryLabel} · có {inv.Count(item)}</color>\n" +
+                string qualBadge = item.IsDish
+                    ? $"  <color=#{UIKit.Hex(DishQualityHelper.Color(slot.quality))}>[{DishQualityHelper.Label(slot.quality)}]</color>"
+                    : "";
+                return $"<b>{item.displayName}</b>{qualBadge}  <color=#{UIKit.Hex(UIKit.TextDim)}>· {item.CategoryLabel} · có {inv.Count(item)}</color>\n" +
                        $"{item.description}\n<color=#{UIKit.Hex(UIKit.Highlight)}>Bấm ô khác để chuyển / đổi chỗ.</color>";
             }
             if (serving) return "Chọn đúng món khách gọi. Các ô mờ là nguyên liệu/món khác, khách không nhận.";

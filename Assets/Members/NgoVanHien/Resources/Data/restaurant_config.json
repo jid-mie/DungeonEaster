@@ -19,7 +19,7 @@
     ]
   },
   "shift": {
-    "startOnPlay": true,
+    "startOnPlay": false,
     "durationSeconds": 600.0,
     "maxCustomers": 20,
     "spawnIntervalMin": 6.0,
@@ -107,6 +107,182 @@
       "maxStack": 5,
       "sellPrice": 0,
       "description": "Sườn Boss hoàng kim cùng nấm và thịt quái — món đỉnh cao của làng Dun."
+    },
+    {
+      "id": "slime_gel",
+      "displayName": "Chất nhầy dẻo",
+      "category": "CommonIngredient",
+      "maxStack": 5,
+      "sellPrice": 12,
+      "description": "Rơi từ Slime Tầng 1. Dai, đàn hồi, dùng làm chất tạo đông cho món ăn."
+    },
+    {
+      "id": "bone_fragment",
+      "displayName": "Mẩu xương vụn",
+      "category": "CommonIngredient",
+      "maxStack": 5,
+      "sellPrice": 10,
+      "description": "Rơi từ Bọ Tầng 1, 2. Đập dập ninh lấy tủy hầm xúp."
+    },
+    {
+      "id": "snake_meat",
+      "displayName": "Thịt nạc Rắn khổng lồ",
+      "category": "BossMaterial",
+      "maxStack": 5,
+      "sellPrice": 50,
+      "description": "Rơi từ Boss Rắn Tầng 1. Thớ thịt dày, chắc, thơm nồng."
+    },
+    {
+      "id": "dried_meat",
+      "displayName": "Thớ thịt khô",
+      "category": "CommonIngredient",
+      "maxStack": 5,
+      "sellPrice": 15,
+      "description": "Rơi từ Bọ Tầng 2, 4. Thịt sấy tự nhiên trong ngục tối, mằn mặn."
+    },
+    {
+      "id": "poison_moss",
+      "displayName": "Củ rêu lọc độc",
+      "category": "CommonIngredient",
+      "maxStack": 5,
+      "sellPrice": 15,
+      "description": "Rơi từ Slime Tầng 2. Rễ thảo mộc đầm lầy, trung hòa ám khí độc hại."
+    },
+    {
+      "id": "boar_shoulder",
+      "displayName": "Nạc vai heo rừng",
+      "category": "BossMaterial",
+      "maxStack": 5,
+      "sellPrice": 70,
+      "description": "Rơi từ Boss Lợn Rừng Tầng 2. Tỷ lệ mỡ nạc đan xen béo ngậy."
+    },
+    {
+      "id": "snow_crystal",
+      "displayName": "Tinh thể tuyết vụn",
+      "category": "CommonIngredient",
+      "maxStack": 5,
+      "sellPrice": 22,
+      "description": "Rơi từ Nấm Tầng 3. Bụi băng vĩnh cửu, giữ nhiệt lạnh cực lâu."
+    },
+    {
+      "id": "frozen_slime",
+      "displayName": "Dịch Slime đông lạnh",
+      "category": "CommonIngredient",
+      "maxStack": 5,
+      "sellPrice": 22,
+      "description": "Rơi từ Slime Tầng 3. Sền sệt, mát lạnh như kem tuyết."
+    },
+    {
+      "id": "golem_core",
+      "displayName": "Tủy đá nguyên khối",
+      "category": "BossMaterial",
+      "maxStack": 5,
+      "sellPrice": 95,
+      "description": "Rơi từ Boss Người Đá Tầng 3. Khoáng thạch mềm như bơ nằm trong ngực quái đá."
+    },
+    {
+      "id": "fire_shard",
+      "displayName": "Hỏa thạch vụn",
+      "category": "CommonIngredient",
+      "maxStack": 5,
+      "sellPrice": 30,
+      "description": "Rơi từ quái rực lửa Tầng 4. Tỏa nhiệt lượng cao, dùng áp chảo tái món ăn."
+    },
+    {
+      "id": "knight_egg",
+      "displayName": "Trứng thiết giáp quái",
+      "category": "BossMaterial",
+      "maxStack": 5,
+      "sellPrice": 140,
+      "description": "Rơi từ Boss Đôi Hiệp Sĩ Tầng 4. Vỏ cứng ánh kim, lòng đỏ bùi béo."
+    },
+    {
+      "id": "life_core",
+      "displayName": "Hạt nhân Sinh Mệnh",
+      "category": "BossMaterial",
+      "maxStack": 1,
+      "sellPrice": 400,
+      "description": "Rơi từ Boss Cuối Gwyn Tầng 5. Nguồn năng lượng tạo nên dungeon."
+    },
+    {
+      "id": "dish_mushroom_soup",
+      "displayName": "Xúp Nấm Dạ Quang",
+      "category": "Dish",
+      "maxStack": 5,
+      "sellPrice": 0,
+      "description": "Món Tầng 1 từ nấm hang phát quang và mẩu xương vụn."
+    },
+    {
+      "id": "dish_slime_jelly",
+      "displayName": "Thạch Slime Mềm",
+      "category": "Dish",
+      "maxStack": 5,
+      "sellPrice": 0,
+      "description": "Món Tầng 1 thanh mát, dai giòn từ chất nhầy dẻo."
+    },
+    {
+      "id": "dish_snake_grill",
+      "displayName": "Thịt Nướng Độc Mãng Xà",
+      "category": "Dish",
+      "maxStack": 5,
+      "sellPrice": 0,
+      "description": "Món Boss Tầng 1 thơm nồng từ thịt nạc Rắn khổng lồ."
+    },
+    {
+      "id": "dish_smoked_meat",
+      "displayName": "Thịt Xông Khói Tro Tàn",
+      "category": "Dish",
+      "maxStack": 5,
+      "sellPrice": 0,
+      "description": "Món Tầng 2 đậm vị từ thớ thịt khô và mẩu xương vụn."
+    },
+    {
+      "id": "dish_boar_stew",
+      "displayName": "Thịt Heo Rừng Hầm Đầm Lầy",
+      "category": "Dish",
+      "maxStack": 5,
+      "sellPrice": 0,
+      "description": "Món Boss Tầng 2 béo ngậy từ nạc vai heo rừng và củ rêu lọc độc."
+    },
+    {
+      "id": "dish_ice_cream",
+      "displayName": "Kem Đá Pha Lê Băng",
+      "category": "Dish",
+      "maxStack": 5,
+      "sellPrice": 0,
+      "description": "Món Tầng 3 mát lạnh từ tinh thể tuyết vụn và dịch Slime đông lạnh."
+    },
+    {
+      "id": "dish_golem_marrow",
+      "displayName": "Tủy Đá Hấp Rêu Cổ",
+      "category": "Dish",
+      "maxStack": 5,
+      "sellPrice": 0,
+      "description": "Món Boss Tầng 3 béo mịn từ tủy đá nguyên khối."
+    },
+    {
+      "id": "dish_flame_steak",
+      "displayName": "Thịt Tái Bốc Lửa",
+      "category": "Dish",
+      "maxStack": 5,
+      "sellPrice": 0,
+      "description": "Món Tầng 4 áp chảo tái bằng hỏa thạch vụn."
+    },
+    {
+      "id": "dish_royal_feast",
+      "displayName": "Bữa Tiệc Thiết Kỵ Hoàng Gia",
+      "category": "Dish",
+      "maxStack": 5,
+      "sellPrice": 0,
+      "description": "Món Boss Tầng 4 cao cấp từ trứng thiết giáp quái và hỏa thạch vụn."
+    },
+    {
+      "id": "dish_origin_soup",
+      "displayName": "Canh Khởi Nguyên",
+      "category": "Dish",
+      "maxStack": 5,
+      "sellPrice": 0,
+      "description": "Mỹ vị cuối Tầng 5 hội tụ Hạt nhân Sinh Mệnh và tinh hoa 4 tầng ngục."
     }
   ],
   "recipes": [
@@ -155,6 +331,128 @@
         { "itemId": "boss_rib", "amount": 1 },
         { "itemId": "cave_mushroom", "amount": 2 },
         { "itemId": "monster_meat", "amount": 2 }
+      ]
+    },
+    {
+      "id": "recipe_mushroom_soup",
+      "dishId": "dish_mushroom_soup",
+      "goldPrice": 30,
+      "reputation": 5,
+      "outputAmount": 1,
+      "unlocked": true,
+      "ingredients": [
+        { "itemId": "cave_mushroom", "amount": 2 },
+        { "itemId": "bone_fragment", "amount": 1 }
+      ]
+    },
+    {
+      "id": "recipe_slime_jelly",
+      "dishId": "dish_slime_jelly",
+      "goldPrice": 45,
+      "reputation": 6,
+      "outputAmount": 1,
+      "unlocked": true,
+      "ingredients": [
+        { "itemId": "slime_gel", "amount": 3 }
+      ]
+    },
+    {
+      "id": "recipe_snake_grill",
+      "dishId": "dish_snake_grill",
+      "goldPrice": 130,
+      "reputation": 18,
+      "outputAmount": 1,
+      "unlocked": true,
+      "ingredients": [
+        { "itemId": "snake_meat", "amount": 1 },
+        { "itemId": "cave_mushroom", "amount": 2 }
+      ]
+    },
+    {
+      "id": "recipe_smoked_meat",
+      "dishId": "dish_smoked_meat",
+      "goldPrice": 60,
+      "reputation": 10,
+      "outputAmount": 1,
+      "unlocked": true,
+      "ingredients": [
+        { "itemId": "dried_meat", "amount": 2 },
+        { "itemId": "bone_fragment", "amount": 1 }
+      ]
+    },
+    {
+      "id": "recipe_boar_stew",
+      "dishId": "dish_boar_stew",
+      "goldPrice": 180,
+      "reputation": 24,
+      "outputAmount": 1,
+      "unlocked": true,
+      "ingredients": [
+        { "itemId": "boar_shoulder", "amount": 1 },
+        { "itemId": "poison_moss", "amount": 2 }
+      ]
+    },
+    {
+      "id": "recipe_ice_cream",
+      "dishId": "dish_ice_cream",
+      "goldPrice": 85,
+      "reputation": 12,
+      "outputAmount": 1,
+      "unlocked": true,
+      "ingredients": [
+        { "itemId": "snow_crystal", "amount": 2 },
+        { "itemId": "frozen_slime", "amount": 2 }
+      ]
+    },
+    {
+      "id": "recipe_golem_marrow",
+      "dishId": "dish_golem_marrow",
+      "goldPrice": 240,
+      "reputation": 30,
+      "outputAmount": 1,
+      "unlocked": true,
+      "ingredients": [
+        { "itemId": "golem_core", "amount": 1 },
+        { "itemId": "snow_crystal", "amount": 2 }
+      ]
+    },
+    {
+      "id": "recipe_flame_steak",
+      "dishId": "dish_flame_steak",
+      "goldPrice": 120,
+      "reputation": 16,
+      "outputAmount": 1,
+      "unlocked": true,
+      "ingredients": [
+        { "itemId": "dried_meat", "amount": 2 },
+        { "itemId": "fire_shard", "amount": 1 }
+      ]
+    },
+    {
+      "id": "recipe_royal_feast",
+      "dishId": "dish_royal_feast",
+      "goldPrice": 350,
+      "reputation": 45,
+      "outputAmount": 1,
+      "unlocked": true,
+      "ingredients": [
+        { "itemId": "knight_egg", "amount": 1 },
+        { "itemId": "fire_shard", "amount": 2 }
+      ]
+    },
+    {
+      "id": "recipe_origin_soup",
+      "dishId": "dish_origin_soup",
+      "goldPrice": 1000,
+      "reputation": 100,
+      "outputAmount": 1,
+      "unlocked": true,
+      "ingredients": [
+        { "itemId": "life_core", "amount": 1 },
+        { "itemId": "snake_meat", "amount": 1 },
+        { "itemId": "boar_shoulder", "amount": 1 },
+        { "itemId": "golem_core", "amount": 1 },
+        { "itemId": "knight_egg", "amount": 1 }
       ]
     }
   ]

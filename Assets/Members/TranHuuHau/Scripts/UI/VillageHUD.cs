@@ -1,24 +1,30 @@
 using UnityEngine;
 using UnityEngine.UI;
-using DungeonEater.TranHuuHau.Common;
+using DungeonEater.Shared;
+using DungeonEater.Tavern;
 using DungeonEater.TranHuuHau.Inventory;
 using DungeonEater.TranHuuHau.NPC;
 
 namespace DungeonEater.TranHuuHau.UI
 {
     /// <summary>
-    /// HUD hiển thị trên màn hình làng:
-    /// - Góc trên bên trái: Tên làng, Vàng (10,000), Danh tiếng (1,000), Máu (100).
-    /// - Góc trên bên phải: Nút mở Túi đồ [I], Tiệm trưởng làng [Shop].
-    /// - Chính giữa phía dưới: Thanh gợi ý tương tác phím [E] khi lại gần NPC hoặc Nhà Trưởng Làng.
-    /// - Hướng dẫn điều khiển trực quan.
+    /// HUD màn hình Làng — đồng bộ hoàn toàn theo UIKit & Shared UI của Hiến (Restaurant_Hien):
+    /// - Góc trên trái: HudStatusPanel (Thanh Máu, Thể lực, Vàng, Danh tiếng) dùng icon PNG thật.
+    /// - Góc trên phải: Nút mở Hành trang [I], Tiệm Trưởng Làng + dòng nhắc phím.
+    /// - Giữa dưới màn hình: HudQuickBarView (4 ô Quick Item).
+    /// - Phía trên Quick Bar: Thanh gợi ý tương tác phím [E] khi lại gần NPC / Nhà Trưởng Làng.
     /// </summary>
     public class VillageHUD : MonoBehaviour
     {
         public static VillageHUD Instance { get; private set; }
 
-        private Text goldText;
-        private Text repText;
+        [Header("--- Kho Icon dùng chung 3 Scene ---")]
+        [Tooltip("Kéo file SharedItemIconCatalog.asset vào đây (1 ô duy nhất)")]
+        [SerializeField] private SharedItemIconCatalog iconCatalog;
+
+        private RectTransform hudRoot;
+        private HudStatusPanel statusPanel;
+        private HudQuickBarView quickBarView;
         private RectTransform interactPromptBox;
         private Text interactPromptText;
 
@@ -36,6 +42,14 @@ namespace DungeonEater.TranHuuHau.UI
 
         private void OnDestroy()
         {
+            if (VillageWallet.Instance != null)
+            {
+                VillageWallet.Instance.OnChanged -= UpdateWalletDisplay;
+            }
+            if (VillageInventory.Instance != null)
+            {
+                VillageInventory.Instance.OnInventoryChanged -= RefreshQuickBar;
+            }
             if (Instance == this) Instance = null;
         }
 
@@ -45,60 +59,83 @@ namespace DungeonEater.TranHuuHau.UI
             {
                 VillageWallet.Instance.OnChanged += UpdateWalletDisplay;
             }
+            if (VillageInventory.Instance != null)
+            {
+                VillageInventory.Instance.OnInventoryChanged += RefreshQuickBar;
+            }
+
             UpdateWalletDisplay();
+            RefreshQuickBar();
         }
 
         private void BuildHUD()
         {
-            var canvas = GetComponentInParent<Canvas>();
-            if (canvas == null) return;
+            var existingCanvas = GetComponentInParent<Canvas>();
+            if (existingCanvas != null)
+            {
+                // Đảm bảo CanvasScaler đồng bộ 1920x1080 để các kích thước UIKit khớp 100%
+                var scaler = existingCanvas.GetComponent<CanvasScaler>();
+                if (scaler != null)
+                {
+                    scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                    scaler.referenceResolution = new Vector2(1920f, 1080f);
+                    scaler.matchWidthOrHeight = 0.5f;
+                }
+                hudRoot = UIKit.Rect("VillageHUDRoot", transform);
+                UIKit.Stretch(hudRoot, 0, 0, 0, 0);
+            }
+            else
+            {
+                hudRoot = UIKit.Canvas(transform, "Village_HUD_Canvas", 100);
+            }
 
-            // Góc trên bên trái: Khung thông tin Người chơi & Làng
-            var topLeftPanel = HauUITheme.CreatePanel(transform, "TopLeftInfo", HauUITheme.WoodDarkest, false);
-            HauUITheme.Anchor(topLeftPanel.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(25, -25), new Vector2(420, 115));
+            // 1. Góc trên trái: HudStatusPanel dùng chung 3 scene (HP + TL + Vàng + Danh tiếng)
+            Sprite gIcon = iconCatalog != null ? iconCatalog.goldIcon : null;
+            Sprite rIcon = iconCatalog != null ? iconCatalog.reputationIcon : null;
+            statusPanel = HudStatusPanel.Create(hudRoot, true, gIcon, rIcon);
 
-            var villageTitle = HauUITheme.CreateLabel(topLeftPanel.transform, "VillageTitle", "🏘️ NGÔI LÀNG LONDO (VILLAGE)", 21, HauUITheme.TextCream, TextAnchor.MiddleLeft, FontStyle.Bold);
-            HauUITheme.Anchor(villageTitle.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, 1f), new Vector2(16, -10), new Vector2(-32, 28));
+            // Thẻ tên khu vực gọn đẹp ngay dưới StatusPanel
+            var areaBanner = UIKit.Panel(hudRoot, "AreaBanner", UIKit.Wood);
+            areaBanner.raycastTarget = false;
+            UIKit.Place(areaBanner.rectTransform, new Vector2(0f, 1f),
+                new Vector2(HudStatusPanel.Margin, -(statusPanel.Bottom + 10f)),
+                new Vector2(HudStatusPanel.Width, 40f));
+            var areaLabel = UIKit.Label(areaBanner.transform, "AreaLabel", "NGÔI LÀNG LONDO", 19, UIKit.Highlight, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIKit.Stretch(areaLabel.rectTransform, 10, 4, 10, 4);
 
-            goldText = HauUITheme.CreateLabel(topLeftPanel.transform, "GoldDisplay", "💰 VÀNG: 10,000", 19, HauUITheme.GoldYellow, TextAnchor.MiddleLeft, FontStyle.Bold);
-            HauUITheme.Anchor(goldText.rectTransform, new Vector2(0f, 0f), new Vector2(0.5f, 1f), new Vector2(0f, 0f), new Vector2(16, 42), new Vector2(0, 30));
+            // 2. Góc trên phải: Nhắc phím tắt + 2 nút Hành trang / Tiệm Trưởng Làng
+            var hint = UIKit.Label(hudRoot, "Hint",
+                "<b>[WASD]</b> Di chuyển   <b>[E]</b> Tương tác   <b>[I]</b> Hòm đồ   <b>[Esc]</b> Đóng",
+                19, UIKit.Text, TextAnchor.UpperRight);
+            UIKit.Place(hint.rectTransform, new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(640f, 28f));
 
-            repText = HauUITheme.CreateLabel(topLeftPanel.transform, "RepDisplay", "⭐ DANH TIẾNG: 1,000", 18, HauUITheme.RepCyan, TextAnchor.MiddleLeft, FontStyle.Bold);
-            HauUITheme.Anchor(repText.rectTransform, new Vector2(0.5f, 0f), new Vector2(1f, 1f), new Vector2(0f, 0f), new Vector2(10, 42), new Vector2(-16, 30));
+            var actionPanel = UIKit.Panel(hudRoot, "TopRightActions", UIKit.Wood);
+            UIKit.Place(actionPanel.rectTransform, new Vector2(1f, 1f), new Vector2(-24f, -60f), new Vector2(410f, 64f));
 
-            var hpText = HauUITheme.CreateLabel(topLeftPanel.transform, "HpDisplay", "❤️ MÁU: 100 / 100 (Cố định)", 16, HauUITheme.HealthRed, TextAnchor.MiddleLeft, FontStyle.Bold);
-            HauUITheme.Anchor(hpText.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0f, 0f), new Vector2(16, 12), new Vector2(-32, 24));
-
-            // Góc trên bên phải: Các nút tiện ích
-            var topRightPanel = HauUITheme.CreatePanel(transform, "TopRightActions", HauUITheme.WoodDarkest, false);
-            HauUITheme.Anchor(topRightPanel.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-25, -25), new Vector2(360, 56));
-
-            var invBtn = HauUITheme.CreateButton(topRightPanel.transform, "InventoryBtn", "🎒 HÀNH TRANG [I]", 16, HauUITheme.BtnBrown, () =>
+            var invBtn = UIKit.Button(actionPanel.transform, "InventoryBtn", "HÀNH TRANG [I]", 18, UIKit.ButtonBrown, () =>
             {
                 if (VillageInventoryUI.Instance != null) VillageInventoryUI.Instance.ToggleInventory();
             });
-            HauUITheme.Anchor(invBtn.image.rectTransform, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(85, 0), new Vector2(160, 40));
+            UIKit.Place((RectTransform)invBtn.transform, new Vector2(0f, 0.5f), new Vector2(12f, 0f), new Vector2(186f, 44f));
 
-            var shopBtn = HauUITheme.CreateButton(topRightPanel.transform, "ShopBtn", "🏪 TIỆM TRƯỞNG LÀNG", 15, HauUITheme.BtnGreen, () =>
+            var shopBtn = UIKit.Button(actionPanel.transform, "ShopBtn", "TIỆM TRƯỞNG LÀNG", 17, UIKit.ButtonGreen, () =>
             {
                 if (VillageShopUI.Instance != null) VillageShopUI.Instance.OpenShop();
             });
-            HauUITheme.Anchor(shopBtn.image.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(1f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(85, 0), new Vector2(160, 40));
+            UIKit.Place((RectTransform)shopBtn.transform, new Vector2(1f, 0.5f), new Vector2(-12f, 0f), new Vector2(190f, 44f));
 
-            // Góc dưới bên trái: Hướng dẫn điều khiển
-            var guidePanel = HauUITheme.CreatePanel(transform, "ControlsGuide", new Color32(0x1e, 0x14, 0x0c, 0xc8), false);
-            HauUITheme.Anchor(guidePanel.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(25, 25), new Vector2(460, 52));
+            // 3. Giữa dưới màn hình: Thanh Quick Bar 4 ô dùng chung HudQuickBarView
+            quickBarView = HudQuickBarView.Create(hudRoot, VillageInventory.QuickSlotCount);
 
-            var guideText = HauUITheme.CreateLabel(guidePanel.transform, "GuideLabel", "<b>[WASD]</b> Di chuyển | <b>[E]</b> Tương tác | <b>[I]</b> Hòm đồ", 17, HauUITheme.TextCream, TextAnchor.MiddleCenter);
-            HauUITheme.FillParent(guideText.rectTransform);
+            // 4. Phía trên Quick Bar: Gợi ý tương tác phím [E]
+            interactPromptBox = UIKit.Panel(hudRoot, "InteractPromptBox", UIKit.WoodDark).rectTransform;
+            interactPromptBox.GetComponent<Image>().raycastTarget = false;
+            UIKit.Place(interactPromptBox, new Vector2(0.5f, 0f),
+                new Vector2(0f, HudQuickBarView.BottomMargin + HudQuickBarView.BarHeight + 14f),
+                new Vector2(480f, 48f));
 
-            // Chính giữa phía dưới: Thanh gợi ý tương tác phím [E]
-            interactPromptBox = HauUITheme.CreatePanel(transform, "InteractPromptBox", HauUITheme.WoodDark, false).rectTransform;
-            HauUITheme.Anchor(interactPromptBox, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 110), new Vector2(520, 50));
-
-            interactPromptText = HauUITheme.CreateLabel(interactPromptBox.transform, "PromptText", "[E] Nói chuyện", 20, HauUITheme.GoldYellow, TextAnchor.MiddleCenter, FontStyle.Bold);
-            HauUITheme.FillParent(interactPromptText.rectTransform);
-
+            interactPromptText = UIKit.Label(interactPromptBox, "PromptText", "[E] Nói chuyện", 21, UIKit.Highlight, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIKit.Stretch(interactPromptText.rectTransform, 14, 4, 14, 4);
             interactPromptBox.gameObject.SetActive(false);
         }
 
@@ -111,7 +148,6 @@ namespace DungeonEater.TranHuuHau.UI
         {
             if (interactPromptBox == null) return;
 
-            // Nếu đang mở Shop hoặc Dialogue thì ẩn prompt
             if ((VillageShopUI.Instance != null && VillageShopUI.Instance.IsOpen) ||
                 (VillageDialogueUI.Instance != null && VillageDialogueUI.Instance.IsOpen) ||
                 (VillageInventoryUI.Instance != null && VillageInventoryUI.Instance.IsOpen))
@@ -120,7 +156,6 @@ namespace DungeonEater.TranHuuHau.UI
                 return;
             }
 
-            // Kiểm tra xem người chơi có đang ở gần ElderHouse không
             var elderTrigger = FindObjectOfType<ElderHouseTrigger>();
             if (elderTrigger != null && elderTrigger.IsPlayerInRange)
             {
@@ -129,18 +164,18 @@ namespace DungeonEater.TranHuuHau.UI
                 return;
             }
 
-            // Kiểm tra các NPC
             var npcs = FindObjectsOfType<VillageNPC>();
             VillageNPC nearest = null;
             float minDist = float.MaxValue;
             var player = GameObject.FindGameObjectWithTag("Player");
             Vector3 pPos = player != null ? player.transform.position : Vector3.zero;
 
-            foreach (var npc in npcs)
+            for (int i = 0; i < npcs.Length; i++)
             {
-                if (npc.IsPlayerInRange)
+                var npc = npcs[i];
+                if (npc != null && npc.IsPlayerInRange)
                 {
-                    float d = Vector2.Distance(npc.transform.position, pPos);
+                    float d = Vector3.Distance(pPos, npc.transform.position);
                     if (d < minDist)
                     {
                         minDist = d;
@@ -151,7 +186,7 @@ namespace DungeonEater.TranHuuHau.UI
 
             if (nearest != null)
             {
-                interactPromptText.text = $"<b>[E]</b> Nói chuyện với <b>{nearest.NpcName}</b> <color=#94a3b8>({nearest.RoleTitle})</color>";
+                interactPromptText.text = $"<b>[E]</b> Nói chuyện với {nearest.NpcName}";
                 interactPromptBox.gameObject.SetActive(true);
             }
             else
@@ -160,13 +195,28 @@ namespace DungeonEater.TranHuuHau.UI
             }
         }
 
-        public void UpdateWalletDisplay()
+        private void UpdateWalletDisplay()
         {
-            var wallet = VillageWallet.Instance;
-            if (wallet != null)
+            if (statusPanel == null || VillageWallet.Instance == null) return;
+            statusPanel.SetWallet(VillageWallet.Instance.Gold, VillageWallet.Instance.Reputation);
+        }
+
+        public void RefreshQuickBar()
+        {
+            if (quickBarView == null || VillageInventory.Instance == null) return;
+
+            var inv = VillageInventory.Instance;
+            for (int q = 0; q < VillageInventory.QuickSlotCount; q++)
             {
-                if (goldText != null) goldText.text = $"💰 VÀNG: {wallet.Gold:N0}";
-                if (repText != null) repText.text = $"⭐ DANH TIẾNG: {wallet.Reputation:N0}";
+                var slot = inv.GetQuickSlotItem(q);
+                if (slot != null && !slot.IsEmpty)
+                {
+                    quickBarView.SetSlot(q, slot.item.icon, slot.count, slot.item.displayName);
+                }
+                else
+                {
+                    quickBarView.ClearSlot(q);
+                }
             }
         }
     }

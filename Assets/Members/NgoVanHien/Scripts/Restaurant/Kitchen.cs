@@ -108,13 +108,14 @@ namespace DungeonEater.Tavern
             return 0;
         }
 
-        public bool Cook(RecipeData recipe, int quantity)
+        public bool Cook(RecipeData recipe, int quantity, DishQuality quality = DishQuality.Good)
         {
             if (Check(recipe, quantity) != CookCheck.Ok) return false;
 
             bool ok = PlayerInventory.Instance.TryExchange(
                 ScaledIngredients(recipe, quantity),
-                new ItemAmount(recipe.dish, recipe.outputAmount * quantity));
+                new ItemAmount(recipe.dish, recipe.outputAmount * quantity),
+                quality);
             if (!ok) return false;
 
             if (DungeonEater.Core.SoundManager.Instance != null) DungeonEater.Core.SoundManager.Instance.PlayCook();

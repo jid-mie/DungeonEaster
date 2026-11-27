@@ -1,37 +1,64 @@
 using UnityEngine;
 using UnityEngine.UI;
+using DungeonEater.Shared;
+using DungeonEater.Tavern;
+using NguyenVanHai.Data;
 using NguyenVanHai.Enemies;
 
 namespace NguyenVanHai.UI
 {
     /// <summary>
-    /// HUD chiến đấu của Dungeon:
-    /// 1. Thanh Máu (HP Bar đỏ gothic) & Thể lực (Stamina Bar vàng/xanh ngọc).
-    /// 2. Hiển thị vũ khí đang dùng (Kiếm/Cung) và hướng dẫn phím tắt (Q, LMB, RMB, E).
-    /// 3. Hàng Quick Slot 4 ô vĩnh viễn (phím 1-4) và phím R dùng bình máu theo TaiLieu.md.
-    /// 4. Thanh máu Boss King Boar ở đỉnh màn hình khi Boss kích hoạt.
+    /// HUD chiến đấu của Dungeon — đồng bộ hoàn toàn theo phong cách UIKit & Shared HUD của Hiến:
+    /// 1. Góc trên trái: HudStatusPanel (Thanh Máu & Thể lực co giãn mượt, lưu xuyên scene).
+    /// 2. Góc dưới trái: Khung Vũ khí (Kiếm / Cung) + Bình máu dùng UIKit nâu gỗ.
+    /// 3. Đỉnh giữa màn hình: Thanh máu Boss (hỗ trợ cả Boss đơn & Dual Boss Tầng 4).
+    /// 4. Góc trên phải: Dòng nhắc phím tắt đồng bộ với TavernHUD.
+    /// Toàn bộ icon PNG lấy từ 1 file SharedItemIconCatalog duy nhất kéo vào Inspector.
     /// </summary>
     public class DungeonHUD : MonoBehaviour
     {
-        private HunterPlayer player;
+        [Header("--- Kho Icon dùng chung 3 Scene ---")]
+        [Tooltip("Kéo file SharedItemIconCatalog.asset vào đây (1 ô duy nhất)")]
+        [SerializeField] private SharedItemIconCatalog iconCatalog;
 
-        // UI References
-        private Image hpBarFill;
-        private Text hpText;
-        private Image staminaBarFill;
-        private Text staminaText;
-        private Text weaponText;
+        private Sprite SwordIcon => iconCatalog != null ? iconCatalog.swordIcon : null;
+        private Sprite BowIcon => iconCatalog != null ? iconCatalog.bowIcon : null;
+        private Sprite HealthPotionIcon => iconCatalog != null ? iconCatalog.healthPotion : null;
+
+        private HunterPlayer player;
+        private float maxHealthFallback = 100f;
+        private float maxStaminaFallback = 100f;
+
+        // Shared UI References (theo UIKit của Hiến)
+        private RectTransform canvasRoot;
+        private HudStatusPanel statusPanel;
+
+        // Cụm Vũ khí & Bình máu
+        private Image weaponIconImg;
+        private Text weaponIconFallback;
+        private Text weaponTitleText;
+        private Text weaponControlsText;
+        private Image potionIconImg;
         private Text potionText;
 
-        // Boss Bar
+        // Thanh máu Boss
         private GameObject bossBarPanel;
         private Image bossBarFill;
         private Text bossNameText;
+        private Text bossPercentText;
         private EnemyBase activeBoss;
         private EnemyBase secondaryBoss;
+        private float displayedBossRatio = 1f;
 
         private void Awake()
         {
+            var cfg = DungeonCombatDatabase.GetPlayerConfig();
+            if (cfg != null)
+            {
+                maxHealthFallback = cfg.maxHealth > 0f ? cfg.maxHealth : 100f;
+                maxStaminaFallback = cfg.maxStamina > 0f ? cfg.maxStamina : 100f;
+            }
+
             BuildHUDUI();
         }
 
@@ -45,8 +72,8 @@ namespace NguyenVanHai.UI
                 player.OnWeaponSwapped += UpdateWeapon;
                 player.OnPotionCountChanged += UpdatePotion;
 
-                UpdateHealth(player.CurrentHealth, 100f);
-                UpdateStamina(player.CurrentStamina, 100f);
+                UpdateHealth(player.CurrentHealth, maxHealthFallback);
+                UpdateStamina(player.CurrentStamina, maxStaminaFallback);
                 UpdateWeapon(player.CurrentWeapon);
                 UpdatePotion(player.PotionCount);
             }
@@ -99,6 +126,7 @@ namespace NguyenVanHai.UI
         {
             if (bossBarFill == null || bossBarPanel == null || !bossBarPanel.activeSelf) return;
 
+            float targetRatio = 0f;
             if (activeBoss != null && secondaryBoss != null)
             {
                 if (!activeBoss.IsAlive && !secondaryBoss.IsAlive)
@@ -108,8 +136,7 @@ namespace NguyenVanHai.UI
                 }
                 float p1 = activeBoss.IsAlive ? activeBoss.HealthPercent : 0f;
                 float p2 = secondaryBoss.IsAlive ? secondaryBoss.HealthPercent : 0f;
-                float combined = (p1 + p2) * 0.5f;
-                bossBarFill.fillAmount = Mathf.Lerp(bossBarFill.fillAmount, combined, Time.deltaTime * 6f);
+                targetRatio = (p1 + p2) * 0.5f;
             }
             else if (activeBoss != null)
             {
@@ -118,68 +145,106 @@ namespace NguyenVanHai.UI
                     HideBossBar();
                     return;
                 }
-                bossBarFill.fillAmount = Mathf.Lerp(bossBarFill.fillAmount, activeBoss.HealthPercent, Time.deltaTime * 6f);
+                targetRatio = activeBoss.HealthPercent;
+            }
+            else
+            {
+                HideBossBar();
+                return;
+            }
+
+            displayedBossRatio = Mathf.Lerp(displayedBossRatio, targetRatio, Time.deltaTime * 8f);
+            UIKit.SetBar(bossBarFill, displayedBossRatio);
+            if (bossPercentText != null)
+            {
+                bossPercentText.text = $"{Mathf.CeilToInt(targetRatio * 100f)}%";
             }
         }
 
         private void UpdateHealth(float current, float max)
         {
-            if (hpBarFill != null) hpBarFill.fillAmount = Mathf.Clamp01(current / max);
-            if (hpText != null) hpText.text = $"{Mathf.CeilToInt(current)} / {Mathf.CeilToInt(max)}";
+            if (statusPanel != null)
+            {
+                statusPanel.SetHealth(current, max > 0f ? max : maxHealthFallback);
+            }
         }
 
         private void UpdateStamina(float current, float max)
         {
-            if (staminaBarFill != null) staminaBarFill.fillAmount = Mathf.Clamp01(current / max);
-            if (staminaText != null) staminaText.text = $"{Mathf.CeilToInt(current)} / {Mathf.CeilToInt(max)}";
+            if (statusPanel != null)
+            {
+                statusPanel.SetStamina(current, max > 0f ? max : maxStaminaFallback);
+            }
         }
 
         private void UpdateWeapon(HunterPlayer.WeaponType weapon)
         {
-            if (weaponText != null)
+            bool isSword = weapon == HunterPlayer.WeaponType.Sword;
+            Sprite chosenSprite = isSword ? SwordIcon : BowIcon;
+
+            if (weaponIconImg != null)
             {
-                if (weapon == HunterPlayer.WeaponType.Sword)
-                {
-                    weaponText.text = "⚔️ [KIẾM]\n<size=13>LMB: Combo 3 hit | RMB: Cleave | E: Whirlwind\n[Q] Đổi sang Cung</size>";
-                }
-                else
-                {
-                    weaponText.text = "🏹 [CUNG TẦM XA]\n<size=13>LMB: Bắn nhanh | Hold LMB: Gồng lực | E: Xuyên thấu\n[Q] Đổi sang Kiếm</size>";
-                }
+                weaponIconImg.sprite = chosenSprite;
+                weaponIconImg.enabled = chosenSprite != null;
+            }
+
+            if (weaponIconFallback != null)
+            {
+                weaponIconFallback.text = chosenSprite == null ? (isSword ? "KIẾM" : "CUNG") : "";
+            }
+
+            if (weaponTitleText != null)
+            {
+                weaponTitleText.text = isSword ? "KIẾM CẬN CHIẾN" : "CUNG TẦM XA";
+            }
+
+            if (weaponControlsText != null)
+            {
+                weaponControlsText.text = isSword
+                    ? "<b>[LMB]</b> Combo 3 hit   <b>[RMB]</b> Cleave   <b>[E]</b> Whirlwind\n<b>[Q]</b> Đổi sang Cung"
+                    : "<b>[LMB]</b> Bắn nhanh   <b>[Giữ LMB]</b> Gồng lực   <b>[E]</b> Xuyên thấu\n<b>[Q]</b> Đổi sang Kiếm";
             }
         }
 
         private void UpdatePotion(int count)
         {
+            if (potionIconImg != null)
+            {
+                potionIconImg.sprite = HealthPotionIcon;
+                potionIconImg.enabled = HealthPotionIcon != null;
+            }
+
             if (potionText != null)
             {
-                potionText.text = $"🧪 Bình máu: x{count}  (Phím [R] hồi 20 HP)";
+                Color countColor = count > 0 ? UIKit.Good : UIKit.Bad;
+                potionText.text = $"Bình máu: <color=#{UIKit.Hex(countColor)}>x{count}</color>   <color=#{UIKit.Hex(UIKit.TextDim)}>([R] hồi 20 HP)</color>";
             }
         }
 
-        private void HandleSnakeSpawned(BossGiantSnakeAI boss) => ActivateSingleBossBar(boss, "👑 RẮN KHỔNG LỒ - CHÚA TỂ HANG TỐI");
-        private void HandleBoarSpawned(BossKingBoarAI boss) => ActivateSingleBossBar(boss, "👑 KING BOAR - BÁ CHỦ ĐẦM LẦY");
-        private void HandleGolemSpawned(BossStoneGolemAI boss) => ActivateSingleBossBar(boss, "👑 NGƯỜI ĐÁ KHỔNG LỒ - HỘ VỆ BĂNG NGUYÊN");
-        private void HandleGwynSpawned(BossGwynAI boss) => ActivateSingleBossBar(boss, "👑 GWYN - THẦN SÁNG TẠO");
+        private void HandleSnakeSpawned(BossGiantSnakeAI boss) => ActivateSingleBossBar(boss, "RẮN KHỔNG LỒ - CHÚA TỂ HANG TỐI");
+        private void HandleBoarSpawned(BossKingBoarAI boss) => ActivateSingleBossBar(boss, "KING BOAR - BÁ CHỦ ĐẦM LẦY");
+        private void HandleGolemSpawned(BossStoneGolemAI boss) => ActivateSingleBossBar(boss, "NGƯỜI ĐÁ KHỔNG LỒ - HỘ VỆ BĂNG NGUYÊN");
+        private void HandleGwynSpawned(BossGwynAI boss) => ActivateSingleBossBar(boss, "GWYN - THẦN SÁNG TẠO");
 
         private void HandleSwordKnightSpawned(BossSwordKnightAI sword)
         {
             var spear = FindObjectOfType<BossSpearKnightAI>();
-            ActivateDualBossBar(sword, spear, "⚔️ ĐÔI HIỆP SĨ - SONG KIẾM CẤM VỆ");
+            ActivateDualBossBar(sword, spear, "ĐÔI HIỆP SĨ - SONG KIẾM CẤM VỆ");
         }
 
         private void HandleSpearKnightSpawned(BossSpearKnightAI spear)
         {
             var sword = FindObjectOfType<BossSwordKnightAI>();
-            ActivateDualBossBar(sword != null ? (EnemyBase)sword : spear, sword != null ? spear : null, "⚔️ ĐÔI HIỆP SĨ - SONG KIẾM CẤM VỆ");
+            ActivateDualBossBar(sword != null ? (EnemyBase)sword : spear, sword != null ? spear : null, "ĐÔI HIỆP SĨ - SONG KIẾM CẤM VỆ");
         }
 
         private void ActivateSingleBossBar(EnemyBase boss, string title)
         {
             activeBoss = boss;
             secondaryBoss = null;
+            displayedBossRatio = boss != null ? boss.HealthPercent : 1f;
             if (bossNameText != null) bossNameText.text = title;
-            if (bossBarFill != null && boss != null) bossBarFill.fillAmount = boss.HealthPercent;
+            if (bossBarFill != null) UIKit.SetBar(bossBarFill, displayedBossRatio);
             if (bossBarPanel != null) bossBarPanel.SetActive(true);
         }
 
@@ -187,7 +252,9 @@ namespace NguyenVanHai.UI
         {
             activeBoss = primary;
             secondaryBoss = secondary;
+            displayedBossRatio = 1f;
             if (bossNameText != null) bossNameText.text = title;
+            if (bossBarFill != null) UIKit.SetBar(bossBarFill, 1f);
             if (bossBarPanel != null) bossBarPanel.SetActive(true);
         }
 
@@ -199,119 +266,74 @@ namespace NguyenVanHai.UI
         }
 
         /// <summary>
-        /// Dựng toàn bộ Canvas HUD bằng mã nguồn C# chuẩn uGUI, không phụ thuộc prefab hay font ngoài.
+        /// Dựng toàn bộ HUD bằng UIKit & HudStatusPanel chuẩn 1920x1080 dùng chung với Restaurant_Hien.
         /// </summary>
         private void BuildHUDUI()
         {
-            // 1. Kiểm tra hoặc tạo Canvas
-            var canvasGo = new GameObject("Dungeon_HUD_Canvas");
-            canvasGo.transform.SetParent(transform, false);
-            var canvas = canvasGo.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 100;
+            canvasRoot = UIKit.Canvas(transform, "Dungeon_HUD_Canvas", 100);
 
-            var scaler = canvasGo.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080);
-            scaler.matchWidthOrHeight = 0.5f;
+            // 1. Góc trên trái: Khung Máu & Thể lực dùng chung (HudStatusPanel)
+            statusPanel = HudStatusPanel.Create(canvasRoot, false);
 
-            canvasGo.AddComponent<GraphicRaycaster>();
+            // 2. Ngay dưới khung Máu/Thể lực: Thanh Bình máu gọn đẹp
+            var potionPanel = UIKit.Panel(canvasRoot, "PotionBar", UIKit.Wood);
+            potionPanel.raycastTarget = false;
+            UIKit.Place(potionPanel.rectTransform, new Vector2(0f, 1f),
+                new Vector2(HudStatusPanel.Margin, -(statusPanel.Bottom + 10f)),
+                new Vector2(HudStatusPanel.Width, 46f));
 
-            // Font mặc định
-            Font defaultFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            potionIconImg = UIKit.Icon(potionPanel.transform, "PotionIcon", HealthPotionIcon);
+            UIKit.Place(potionIconImg.rectTransform, new Vector2(0f, 0.5f), new Vector2(12f, 0f), new Vector2(30f, 30f));
 
-            // 2. Cụm Máu & Thể lực (Góc trên bên trái)
-            var statsPanel = CreateUIObject("PlayerStatsPanel", canvasGo.transform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(40f, -40f), new Vector2(360f, 110f));
-            AddBackground(statsPanel, new Color(0.1f, 0.1f, 0.12f, 0.85f));
+            float potTextX = HealthPotionIcon != null ? 50f : 16f;
+            potionText = UIKit.Label(potionPanel.transform, "PotionText", "Bình máu: x3  ([R] hồi 20 HP)", 19, UIKit.Text, TextAnchor.MiddleLeft, FontStyle.Bold);
+            UIKit.Place(potionText.rectTransform, new Vector2(0f, 0.5f), new Vector2(potTextX, 0f), new Vector2(HudStatusPanel.Width - potTextX - 14f, 34f));
 
-            // Thanh Máu
-            var hpBg = CreateUIObject("HP_Background", statsPanel.transform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(15f, -15f), new Vector2(330f, 26f));
-            AddBackground(hpBg, new Color(0.2f, 0.05f, 0.05f, 1f));
+            // 3. Góc dưới trái: Khung Vũ khí đang trang bị
+            var weaponPanel = UIKit.Panel(canvasRoot, "WeaponPanel", UIKit.Wood);
+            weaponPanel.raycastTarget = false;
+            UIKit.Place(weaponPanel.rectTransform, new Vector2(0f, 0f), new Vector2(24f, 18f), new Vector2(450f, 94f));
 
-            var hpFillGo = CreateUIObject("HP_Fill", hpBg.transform, new Vector2(0f, 0f), new Vector2(1f, 1f), Vector2.zero, Vector2.zero);
-            hpBarFill = AddImageFill(hpFillGo, new Color(0.85f, 0.15f, 0.15f, 1f));
+            var iconSlot = UIKit.Panel(weaponPanel.transform, "WeaponIconSlot", UIKit.Slot);
+            iconSlot.raycastTarget = false;
+            UIKit.Place(iconSlot.rectTransform, new Vector2(0f, 0.5f), new Vector2(14f, 0f), new Vector2(68f, 68f));
 
-            var hpTextGo = CreateUIObject("HP_Text", hpBg.transform, new Vector2(0f, 0f), new Vector2(1f, 1f), Vector2.zero, Vector2.zero);
-            hpText = AddText(hpTextGo, "100 / 100", defaultFont, 16, Color.white, TextAnchor.MiddleCenter);
+            weaponIconImg = UIKit.Icon(iconSlot.transform, "WeaponIcon", SwordIcon);
+            UIKit.Stretch(weaponIconImg.rectTransform, 8, 8, 8, 8);
 
-            // Thanh Thể Lực
-            var stBg = CreateUIObject("Stamina_Background", statsPanel.transform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(15f, -48f), new Vector2(330f, 20f));
-            AddBackground(stBg, new Color(0.1f, 0.15f, 0.05f, 1f));
+            weaponIconFallback = UIKit.Label(iconSlot.transform, "Fallback", SwordIcon == null ? "KIẾM" : "", 16, UIKit.Highlight, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIKit.Stretch(weaponIconFallback.rectTransform, 4, 4, 4, 4);
 
-            var stFillGo = CreateUIObject("Stamina_Fill", stBg.transform, new Vector2(0f, 0f), new Vector2(1f, 1f), Vector2.zero, Vector2.zero);
-            staminaBarFill = AddImageFill(stFillGo, new Color(0.2f, 0.8f, 0.25f, 1f));
+            weaponTitleText = UIKit.Label(weaponPanel.transform, "WeaponTitle", "KIẾM CẬN CHIẾN", 20, UIKit.Highlight, TextAnchor.UpperLeft, FontStyle.Bold);
+            UIKit.Place(weaponTitleText.rectTransform, new Vector2(0f, 1f), new Vector2(94f, -12f), new Vector2(342f, 26f));
 
-            var stTextGo = CreateUIObject("Stamina_Text", stBg.transform, new Vector2(0f, 0f), new Vector2(1f, 1f), Vector2.zero, Vector2.zero);
-            staminaText = AddText(stTextGo, "100 / 100", defaultFont, 14, Color.white, TextAnchor.MiddleCenter);
+            weaponControlsText = UIKit.Label(weaponPanel.transform, "WeaponControls",
+                "<b>[LMB]</b> Combo 3 hit   <b>[RMB]</b> Cleave   <b>[E]</b> Whirlwind\n<b>[Q]</b> Đổi sang Cung",
+                15, UIKit.Text, TextAnchor.UpperLeft);
+            UIKit.Place(weaponControlsText.rectTransform, new Vector2(0f, 1f), new Vector2(94f, -40f), new Vector2(344f, 44f));
 
-            // Potion counter
-            var potGo = CreateUIObject("Potion_Text", statsPanel.transform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(15f, 12f), new Vector2(330f, 24f));
-            potionText = AddText(potGo, "🧪 Bình máu: x3  (Phím [R] hồi 20 HP)", defaultFont, 14, new Color(1f, 0.85f, 0.4f), TextAnchor.MiddleLeft);
+            // 4. Góc trên phải: Dòng nhắc phím tắt (cùng style TavernHUD)
+            var hint = UIKit.Label(canvasRoot, "Hint",
+                "<b>[WASD]</b> Di chuyển   <b>[Space]</b> Lướt   <b>[Q]</b> Đổi vũ khí   <b>[F]</b> Tương tác   <b>[I]</b> Hòm đồ   <b>[1-4]</b> Dùng nhanh",
+                19, UIKit.Text, TextAnchor.UpperRight);
+            UIKit.Place(hint.rectTransform, new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(980f, 30f));
 
-            // 3. Cụm hiển thị Vũ khí (Góc dưới bên trái)
-            var weaponPanel = CreateUIObject("WeaponPanel", canvasGo.transform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(40f, 40f), new Vector2(420f, 85f));
-            AddBackground(weaponPanel, new Color(0.1f, 0.1f, 0.12f, 0.85f));
+            // 5. Đỉnh giữa màn hình: Thanh máu Boss
+            var bossPanelImg = UIKit.Panel(canvasRoot, "BossBarPanel", UIKit.WoodDark);
+            bossPanelImg.raycastTarget = false;
+            UIKit.Place(bossPanelImg.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -24f), new Vector2(680f, 76f));
+            bossBarPanel = bossPanelImg.gameObject;
 
-            var wpTextGo = CreateUIObject("Weapon_Text", weaponPanel.transform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(15f, 10f), new Vector2(390f, 65f));
-            weaponText = AddText(wpTextGo, "⚔️ [KIẾM]\n<size=13>LMB: Combo 3 hit | RMB: Cleave | E: Whirlwind\n[Q] Đổi sang Cung</size>", defaultFont, 16, Color.white, TextAnchor.MiddleLeft);
+            bossNameText = UIKit.Label(bossBarPanel.transform, "BossName", "BOSS", 22, UIKit.Highlight, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIKit.Place(bossNameText.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -8f), new Vector2(640f, 28f));
 
-            // 4. Thanh Máu Boss (Đỉnh màn hình giữa)
-            bossBarPanel = CreateUIObject("BossBarPanel", canvasGo.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -30f), new Vector2(650f, 50f));
-            AddBackground(bossBarPanel, new Color(0.12f, 0.05f, 0.05f, 0.9f));
+            bossBarFill = UIKit.Bar(bossBarPanel.transform, "BossHPBar", UIKit.Health, out var bossBarBack);
+            UIKit.Place(bossBarBack, new Vector2(0.5f, 0f), new Vector2(0f, 12f), new Vector2(636f, 24f));
 
-            var bossNameGo = CreateUIObject("BossName", bossBarPanel.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, 18f), new Vector2(500f, 26f));
-            bossNameText = AddText(bossNameGo, "👑 KING BOAR - BÁ CHỦ ĐẦM LẦY", defaultFont, 18, new Color(1f, 0.3f, 0.3f), TextAnchor.MiddleCenter);
+            bossPercentText = UIKit.Label(bossBarBack, "Percent", "100%", 15, UIKit.Text, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIKit.Stretch(bossPercentText.rectTransform, 0, 0, 0, 0);
 
-            var bossFillBg = CreateUIObject("BossFillBg", bossBarPanel.transform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(8f, 8f), new Vector2(634f, 34f));
-            AddBackground(bossFillBg, new Color(0.3f, 0.05f, 0.05f, 1f));
-
-            var bossFillGo = CreateUIObject("BossFill", bossFillBg.transform, new Vector2(0f, 0f), new Vector2(1f, 1f), Vector2.zero, Vector2.zero);
-            bossBarFill = AddImageFill(bossFillGo, new Color(0.9f, 0.15f, 0.15f, 1f));
-
-            bossBarPanel.SetActive(false); // Ẩn mặc định
-        }
-
-        private GameObject CreateUIObject(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 pos, Vector2 size)
-        {
-            var go = new GameObject(name, typeof(RectTransform));
-            go.transform.SetParent(parent, false);
-            var rt = (RectTransform)go.transform;
-            rt.anchorMin = anchorMin;
-            rt.anchorMax = anchorMax;
-            rt.pivot = anchorMin;
-            rt.anchoredPosition = pos;
-            rt.sizeDelta = size;
-            return go;
-        }
-
-        private Image AddBackground(GameObject go, Color color)
-        {
-            var img = go.AddComponent<Image>();
-            img.color = color;
-            return img;
-        }
-
-        private Image AddImageFill(GameObject go, Color color)
-        {
-            var img = go.AddComponent<Image>();
-            img.color = color;
-            img.type = Image.Type.Filled;
-            img.fillMethod = Image.FillMethod.Horizontal;
-            img.fillOrigin = (int)Image.OriginHorizontal.Left;
-            img.fillAmount = 1f;
-            return img;
-        }
-
-        private Text AddText(GameObject go, string content, Font font, int fontSize, Color color, TextAnchor align)
-        {
-            var txt = go.AddComponent<Text>();
-            txt.text = content;
-            txt.font = font;
-            txt.fontSize = fontSize;
-            txt.color = color;
-            txt.alignment = align;
-            txt.supportRichText = true;
-            return txt;
+            bossBarPanel.SetActive(false);
         }
     }
 }

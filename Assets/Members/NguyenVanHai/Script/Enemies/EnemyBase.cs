@@ -31,6 +31,8 @@ namespace NguyenVanHai.Enemies
         [SerializeField] protected string dropItemName = "Chất nhầy dẻo";
         [SerializeField] protected int dropCount = 1;
         [SerializeField] protected Sprite dropIcon;
+        [Tooltip("0 = tự nhận diện tầng từ object cha Dungeon1..5 để rơi đúng nguyên liệu theo GDD 7.1")]
+        [SerializeField] protected int floorOverride = 0;
 
         // Trạng thái AI
         public enum AIState { Idle, Chase, Attack, Hurt, Dead }
@@ -88,6 +90,66 @@ namespace NguyenVanHai.Enemies
         protected virtual void Start()
         {
             FindPlayer();
+            if (!isBoss)
+            {
+                ApplyFloorSpecificCommonDrop();
+            }
+        }
+
+        /// <summary>
+        /// Tự gán đúng nguyên liệu rơi theo từng tầng Dungeon1..5 (đúng Bảng 7.1 Dungeon Eater.md)
+        /// cho 3 loài quái thường (Slime, Nấm, Bọ) mà không cần chỉnh tay hàng chục con quái.
+        /// </summary>
+        private void ApplyFloorSpecificCommonDrop()
+        {
+            int floor = floorOverride > 0 ? floorOverride : DetectFloorFromHierarchy();
+            if (floor <= 0) return;
+
+            bool isSlime = this is SlimeAI;
+            bool isSpore = this is SporeShooterAI;
+            bool isBeetle = this is BeetleMeleeAI;
+
+            switch (floor)
+            {
+                case 1:
+                    if (isSpore) { dropItemId = "cave_mushroom"; dropItemName = "Nấm hang phát quang"; }
+                    else if (isSlime) { dropItemId = "slime_gel"; dropItemName = "Chất nhầy dẻo"; }
+                    else if (isBeetle) { dropItemId = "bone_fragment"; dropItemName = "Mẩu xương vụn"; }
+                    break;
+
+                case 2:
+                    if (isSlime) { dropItemId = "poison_moss"; dropItemName = "Củ rêu lọc độc"; }
+                    else if (isBeetle) { dropItemId = "dried_meat"; dropItemName = "Thớ thịt khô"; }
+                    else if (isSpore) { dropItemId = "bone_fragment"; dropItemName = "Mẩu xương vụn"; }
+                    break;
+
+                case 3:
+                    if (isSlime) { dropItemId = "frozen_slime"; dropItemName = "Dịch Slime đông lạnh"; }
+                    else if (isSpore || isBeetle) { dropItemId = "snow_crystal"; dropItemName = "Tinh thể tuyết vụn"; }
+                    break;
+
+                case 4:
+                case 5:
+                    if (isBeetle) { dropItemId = "dried_meat"; dropItemName = "Thớ thịt khô"; }
+                    else if (isSlime || isSpore) { dropItemId = "fire_shard"; dropItemName = "Hỏa thạch vụn"; }
+                    break;
+            }
+        }
+
+        private int DetectFloorFromHierarchy()
+        {
+            Transform cur = transform;
+            while (cur != null)
+            {
+                string n = cur.name;
+                if (n.IndexOf("Dungeon1", StringComparison.OrdinalIgnoreCase) >= 0) return 1;
+                if (n.IndexOf("Dungeon2", StringComparison.OrdinalIgnoreCase) >= 0) return 2;
+                if (n.IndexOf("Dungeon3", StringComparison.OrdinalIgnoreCase) >= 0) return 3;
+                if (n.IndexOf("Dungeon4", StringComparison.OrdinalIgnoreCase) >= 0) return 4;
+                if (n.IndexOf("Dungeon5", StringComparison.OrdinalIgnoreCase) >= 0) return 5;
+                cur = cur.parent;
+            }
+            return 0;
         }
 
         protected virtual void Update()
@@ -283,14 +345,33 @@ namespace NguyenVanHai.Enemies
 
         protected virtual void SpawnLoot()
         {
+            Sprite resolvedIcon = dropIcon;
+            if (resolvedIcon == null && DungeonEater.Session.GameSessionManager.Instance != null)
+            {
+                resolvedIcon = DungeonEater.Session.GameSessionManager.Instance.GetIcon(dropItemId);
+            }
+            if (resolvedIcon == null)
+            {
+                var invUI = FindObjectOfType<NguyenVanHai.UI.DungeonInventoryUI>();
+                if (invUI != null) resolvedIcon = invUI.GetItemIcon(dropItemId);
+            }
+
             var dropGo = new GameObject($"Loot_{dropItemId}");
             dropGo.transform.position = transform.position;
             var loot = dropGo.AddComponent<LootDrop>();
-            loot.Setup(dropItemId, dropItemName, dropCount, dropIcon);
+            loot.Setup(dropItemId, dropItemName, dropCount, resolvedIcon);
 
             var dropSr = dropGo.GetComponent<SpriteRenderer>();
-            if (dropIcon != null) dropSr.sprite = dropIcon;
-            dropSr.sortingOrder = 4000;
+            if (sr != null)
+            {
+                dropSr.sortingLayerID = sr.sortingLayerID;
+                dropSr.sortingOrder = sr.sortingOrder + 5;
+            }
+            else
+            {
+                dropSr.sortingLayerName = "Entities";
+                dropSr.sortingOrder = 5100;
+            }
         }
 
         protected IEnumerator FadeAndDestroyRoutine()

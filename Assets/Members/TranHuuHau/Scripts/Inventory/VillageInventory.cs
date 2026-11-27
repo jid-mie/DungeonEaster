@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using DungeonEater.Session;
 using DungeonEater.TranHuuHau.Data;
 
 namespace DungeonEater.TranHuuHau.Inventory
@@ -85,26 +86,100 @@ namespace DungeonEater.TranHuuHau.Inventory
                 quickSlotBackpackIndices[i] = -1; // -1 nghĩa là chưa gán
             }
 
-            // Gán các item mock ban đầu để debug
-            SeedMockItems();
+            // Nếu đã có GameSessionManager xuyên scene -> nạp từ Session, ngược lại dùng đồ mock debug
+            if (GameSessionManager.Instance != null && GameSessionManager.Instance.HasInitializedInventory)
+            {
+                PullFromSession();
+            }
+            else
+            {
+                SeedMockItems();
+            }
+        }
+
+        private void PullFromSession()
+        {
+            var session = GameSessionManager.Instance;
+            if (session == null) return;
+
+            for (int i = 0; i < slots.Length; i++) slots[i].Clear();
+            for (int q = 0; q < QuickSlotCount; q++) quickSlotBackpackIndices[q] = -1;
+
+            int writeIdx = 0;
+            // Nạp Quick Slots trước để giữ liên kết chỉ số
+            for (int q = 0; q < QuickSlotCount && q < session.Data.quickSlots.Count; q++)
+            {
+                var qs = session.Data.quickSlots[q];
+                if (qs == null || qs.IsEmpty || writeIdx >= slots.Length) continue;
+                var item = VillageItemData.GetItem(qs.itemId) ?? new VillageItemData(qs.itemId, qs.displayName, "Vật phẩm", "", 10, 5, 5, session.GetIcon(qs.itemId));
+                slots[writeIdx] = new InventorySlot { item = item, count = qs.count };
+                quickSlotBackpackIndices[q] = writeIdx;
+                writeIdx++;
+            }
+
+            // Nạp các ô Bag Slots còn lại
+            for (int i = 0; i < session.Data.bagSlots.Count && writeIdx < slots.Length; i++)
+            {
+                var bs = session.Data.bagSlots[i];
+                if (bs == null || bs.IsEmpty) continue;
+                var item = VillageItemData.GetItem(bs.itemId) ?? new VillageItemData(bs.itemId, bs.displayName, "Nguyên liệu", "", 15, 10, 5, session.GetIcon(bs.itemId));
+                slots[writeIdx] = new InventorySlot { item = item, count = bs.count };
+                writeIdx++;
+            }
+        }
+
+        private void PushToSession()
+        {
+            var session = GameSessionManager.Instance;
+            if (session == null) return;
+
+            var quickAssignedSet = new HashSet<int>();
+            for (int q = 0; q < QuickSlotCount; q++)
+            {
+                int bpIdx = quickSlotBackpackIndices[q];
+                if (bpIdx >= 0 && bpIdx < slots.Length && !slots[bpIdx].IsEmpty)
+                {
+                    quickAssignedSet.Add(bpIdx);
+                    var s = slots[bpIdx];
+                    session.SetQuickSlot(q, s.item.id, s.item.displayName, s.count);
+                }
+                else
+                {
+                    session.SetQuickSlot(q, "", "", 0);
+                }
+            }
+
+            int bagWrite = 0;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                if (quickAssignedSet.Contains(i)) continue;
+                if (!slots[i].IsEmpty)
+                {
+                    session.SetBagSlot(bagWrite++, slots[i].item.id, slots[i].item.displayName, slots[i].count);
+                }
+            }
+            for (int i = bagWrite; i < DefaultSlotCount; i++)
+            {
+                session.SetBagSlot(i, "", "", 0);
+            }
         }
 
         private void SeedMockItems()
         {
             // Slot 0: 3 Bình Máu
-            var potion = VillageItemData.GetItem("potion_heal");
+            var potion = VillageItemData.GetItem("health_potion");
             if (potion != null) slots[0] = new InventorySlot { item = potion, count = 3 };
 
             // Slot 1: 4 Nấm Hang
-            var mush = VillageItemData.GetItem("mat_mushroom");
+            var mush = VillageItemData.GetItem("cave_mushroom");
             if (mush != null) slots[1] = new InventorySlot { item = mush, count = 4 };
 
             // Slot 2: 3 Mẩu Xương
-            var bone = VillageItemData.GetItem("mat_bone");
+            var bone = VillageItemData.GetItem("bone_fragment");
             if (bone != null) slots[2] = new InventorySlot { item = bone, count = 3 };
 
             // Slot 3: 2 Chất Nhầy Dẻo
-            var slime = VillageItemData.GetItem("mat_slime");
+            var slime = VillageItemData.GetItem("slime_gel");
             if (slime != null) slots[3] = new InventorySlot { item = slime, count = 2 };
 
             // Gán Quick Item 1 trỏ vào Bình Máu (slot 0)
@@ -188,6 +263,7 @@ namespace DungeonEater.TranHuuHau.Inventory
                 }
             }
 
+            PushToSession();
             OnInventoryChanged?.Invoke();
             return true;
         }
@@ -212,6 +288,7 @@ namespace DungeonEater.TranHuuHau.Inventory
                 }
             }
 
+            PushToSession();
             OnInventoryChanged?.Invoke();
             return true;
         }
@@ -232,6 +309,7 @@ namespace DungeonEater.TranHuuHau.Inventory
             }
 
             quickSlotBackpackIndices[quickIndex] = backpackSlotIndex;
+            PushToSession();
             OnInventoryChanged?.Invoke();
             return true;
         }
@@ -241,6 +319,7 @@ namespace DungeonEater.TranHuuHau.Inventory
             if (quickIndex >= 0 && quickIndex < QuickSlotCount)
             {
                 quickSlotBackpackIndices[quickIndex] = -1;
+                PushToSession();
                 OnInventoryChanged?.Invoke();
             }
         }

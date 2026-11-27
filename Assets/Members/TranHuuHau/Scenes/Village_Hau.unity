@@ -3145,6 +3145,51 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &207677113
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 207677115}
+  - component: {fileID: 207677114}
+  m_Layer: 0
+  m_Name: Spawn_FromRestaurant
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &207677114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 207677113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3e9d2f7674561e4280a1ad2d26a52f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnId: FromRestaurant
+--- !u!4 &207677115
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 207677113}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -19.19, y: 9.45, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &280799212
 GameObject:
   m_ObjectHideFlags: 0
@@ -4548,6 +4593,54 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &573651772
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 573651774}
+  - component: {fileID: 573651773}
+  m_Layer: 0
+  m_Name: GameSettingsMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &573651773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 573651772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a292ec34aafdac4ba5df901553a08bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  persistAcrossScenes: 1
+  toggleKey: 27
+  pauseTimeWhenOpen: 1
+  mainMenuSceneName: 
+--- !u!4 &573651774
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 573651772}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &595177133
 GameObject:
   m_ObjectHideFlags: 0
@@ -5162,6 +5255,115 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &631018909
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 631018914}
+  - component: {fileID: 631018913}
+  - component: {fileID: 631018912}
+  - component: {fileID: 631018911}
+  - component: {fileID: 631018910}
+  m_Layer: 0
+  m_Name: GameCore
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &631018910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631018909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a292ec34aafdac4ba5df901553a08bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  persistAcrossScenes: 1
+  toggleKey: 27
+  pauseTimeWhenOpen: 1
+  mainMenuSceneName: 
+--- !u!114 &631018911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631018909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c73956297277d6e4e9f9c367f85aea63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sfxSource: {fileID: 0}
+  bgmSource: {fileID: 0}
+  swordSlashClip: {fileID: 0}
+  swordHeavyClip: {fileID: 0}
+  bowShootClip: {fileID: 0}
+  hitClip: {fileID: 0}
+  dashClip: {fileID: 0}
+  explosionClip: {fileID: 0}
+  pickupClip: {fileID: 0}
+  coinClip: {fileID: 0}
+  cookClip: {fileID: 0}
+  serveSuccessClip: {fileID: 0}
+  customerAngryClip: {fileID: 0}
+  dungeonBgm: {fileID: 0}
+  restaurantBgm: {fileID: 0}
+--- !u!114 &631018912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631018909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bb980fed02b4f3688a953ecba1c0b72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultFadeDuration: 0.35
+  fadeColor: {r: 0, g: 0, b: 0, a: 1}
+--- !u!114 &631018913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631018909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a71084a2d4f5d04a9a94460da488bf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  iconCatalog: {fileID: 11400000, guid: e92135d4c7517104cad3b5f979f70727, type: 2}
+  startingGold: 10000
+  startingReputation: 1000
+  autoLoadSaveOnStart: 1
+  showDayPhaseBadge: 1
+--- !u!4 &631018914
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631018909}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &657121613
 GameObject:
   m_ObjectHideFlags: 0
@@ -5173,6 +5375,7 @@ GameObject:
   - component: {fileID: 657121616}
   - component: {fileID: 657121615}
   - component: {fileID: 657121614}
+  - component: {fileID: 657121617}
   m_Layer: 9
   m_Name: DungeonGate
   m_TagString: Untagged
@@ -5265,6 +5468,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &657121617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 657121613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74b05da60161a2044b081b41835b37d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetSceneName: Dungeon
+  targetSpawnId: Floor1_Start
+  interactRadius: 1.8
+  interactKey: 102
+  promptText: "V\xE0o H\u1EA7m Ng\u1EE5c"
+  restrictByPhase: 1
+  requiredPhase: 1
+  blockedMessage: "H\xF4m nay \u0111\xE3 \u0111i h\u1EA7m ng\u1EE5c r\u1ED3i! H\xE3y
+    v\u1EC1 m\u1EDF qu\xE1n ho\u1EB7c \u0111i ng\u1EE7."
+  changePhaseOnEnter: 1
+  nextPhaseOnEnter: 2
 --- !u!1 &670433753
 GameObject:
   m_ObjectHideFlags: 0
@@ -24879,6 +25105,7 @@ GameObject:
   m_Component:
   - component: {fileID: 901488228}
   - component: {fileID: 901488229}
+  - component: {fileID: 901488230}
   m_Layer: 9
   m_Name: door
   m_TagString: Untagged
@@ -24946,6 +25173,29 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.46533012, y: 0.46053433}
   m_EdgeRadius: 0
+--- !u!114 &901488230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901488227}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74b05da60161a2044b081b41835b37d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetSceneName: Restaurant_Hien
+  targetSpawnId: FromVillage
+  interactRadius: 1.8
+  interactKey: 102
+  promptText: "V\xE0o Nh\xE0 H\xE0ng"
+  restrictByPhase: 0
+  requiredPhase: 1
+  blockedMessage: "H\xF4m nay \u0111\xE3 \u0111i h\u1EA7m ng\u1EE5c r\u1ED3i! H\xE3y
+    v\u1EC1 m\u1EDF qu\xE1n ho\u1EB7c \u0111i ng\u1EE7."
+  changePhaseOnEnter: 0
+  nextPhaseOnEnter: 2
 --- !u!1 &925338839
 GameObject:
   m_ObjectHideFlags: 0
@@ -26880,6 +27130,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 864e9ef6d181dac40961c7be984b80c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  iconCatalog: {fileID: 11400000, guid: e92135d4c7517104cad3b5f979f70727, type: 2}
 --- !u!1 &1239977261
 GameObject:
   m_ObjectHideFlags: 0
@@ -35557,6 +35808,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f5b0cc24379e5346819a86453ef01bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  iconCatalog: {fileID: 11400000, guid: e92135d4c7517104cad3b5f979f70727, type: 2}
 --- !u!1 &1690439168
 GameObject:
   m_ObjectHideFlags: 0
@@ -38201,6 +38453,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 255c2585b351a1447a7e51b923a1d49c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  iconCatalog: {fileID: 11400000, guid: e92135d4c7517104cad3b5f979f70727, type: 2}
 --- !u!1 &2129016793
 GameObject:
   m_ObjectHideFlags: 0
@@ -38618,6 +38871,51 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &2143267047
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2143267049}
+  - component: {fileID: 2143267048}
+  m_Layer: 0
+  m_Name: Spawn_FromDungeon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2143267048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2143267047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3e9d2f7674561e4280a1ad2d26a52f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnId: FromDungeon
+--- !u!4 &2143267049
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2143267047}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -22.06, y: -13.47, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -38634,3 +38932,7 @@ SceneRoots:
   - {fileID: 625083777}
   - {fileID: 2100531383}
   - {fileID: 1159990049}
+  - {fileID: 573651774}
+  - {fileID: 631018914}
+  - {fileID: 207677115}
+  - {fileID: 2143267049}

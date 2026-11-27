@@ -119,6 +119,20 @@ namespace DungeonEater.Tavern
         private static readonly Dictionary<string, RestaurantCustomerProfileDto> profileByKey = new Dictionary<string, RestaurantCustomerProfileDto>(StringComparer.OrdinalIgnoreCase);
         // ItemData asset (giữ icon) đã được ghi đè số liệu từ JSON, tra theo id
         private static readonly Dictionary<string, ItemData> itemAssets = new Dictionary<string, ItemData>(StringComparer.OrdinalIgnoreCase);
+        // Icon PNG override kéo thả từ Inspector (TavernUI), ưu tiên ghi đè nếu không null
+        private static readonly Dictionary<string, Sprite> iconOverrides = new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Đăng ký icon PNG từ Inspector cho vật phẩm theo id (không làm mất icon cũ nếu sprite = null).</summary>
+        public static void SetItemIconOverride(string id, Sprite sprite)
+        {
+            if (string.IsNullOrEmpty(id) || sprite == null) return;
+            string key = id.Trim();
+            iconOverrides[key] = sprite;
+            if (itemAssets.TryGetValue(key, out var existing) && existing != null)
+            {
+                existing.icon = sprite;
+            }
+        }
 
         public static RestaurantCatalogRoot Catalog
         {
@@ -273,6 +287,10 @@ namespace DungeonEater.Tavern
             else
             {
                 Debug.LogWarning($"[RestaurantDatabase] Vật phẩm '{item.id}' chưa có trong restaurant_config.json, giữ số liệu trong asset.");
+            }
+            if (iconOverrides.TryGetValue(item.id.Trim(), out var overrideIcon) && overrideIcon != null)
+            {
+                item.icon = overrideIcon;
             }
             itemAssets[item.id] = item;
         }

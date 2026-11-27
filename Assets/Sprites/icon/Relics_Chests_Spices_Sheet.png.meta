@@ -1,0 +1,5046 @@
+fileFormatVersion: 2
+guid: 9aa3701053607e960b955acdaa03cf51
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Windows Store Apps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 765
+        width: 213
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00a5b23ad53b52946bcc1ac02261fd10
+      internalID: 1144261857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 765
+        width: 215
+        height: 202
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef4bca2236d24d146bbdc5b1c4dc517b
+      internalID: -481141433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 884
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db93250c58de42648aea1267bbb5fd89
+      internalID: -22357809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 765
+        width: 221
+        height: 222
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b239d9f8a681f484b873da0f11dd4e11
+      internalID: 417151379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 755
+        width: 240
+        height: 198
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34e18ba91667fb24dbcae48791758ec7
+      internalID: 1156193102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 750
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59921194280da6a4f891ed8652c3f5db
+      internalID: 1990702141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 430
+        width: 208
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7ce080dc79ead94499274ecc0fdecd8
+      internalID: -1197835545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 420
+        width: 264
+        height: 211
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4aeb6a7bb2a77848b6dc5f8240c1389
+      internalID: -864780946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 422
+        width: 226
+        height: 262
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58b4282bc96de144297d32da58cb1c74
+      internalID: 1747464234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 420
+        width: 225
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83d43e76ccf73634c9d174e0883bd77d
+      internalID: -223119824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 384
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fa6e14c3f089fe43be359c2bcf6879b
+      internalID: -969600619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 400
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e00123fc0d43b654f98cd4417c19c90b
+      internalID: 1615591610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 384
+        width: 4
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44b73d5ada61ad340b645d725f79c536
+      internalID: 279860676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 378
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80a33898e5a1f0544b0d080e27b7af38
+      internalID: -1118625296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 383
+        width: 8
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d3ac85abb9726949ba022fe2e6ce695
+      internalID: -1881834244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 384
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86618968781847d42b0f4bc76ecc074e
+      internalID: 1717760411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 400
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b412a44ed413284db1012178443a0ad
+      internalID: 621982286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 384
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9e11c3bf4f5ec74c98982556eb5c714
+      internalID: -702340359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 400
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8134fa91de4ce74429563aaea313b6de
+      internalID: 1981343837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 391
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2961c6ef22f42ba488bba0f2ec33f9d0
+      internalID: -365341330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 391
+        width: 4
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e92af0cd71bb0374eabc4e9a642ed8bc
+      internalID: -1855149167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 390
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 001048c4022b4354ba8a5615c1f190e7
+      internalID: 1871573523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 391
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1c3bca0640dac347bf316517542d574
+      internalID: -2141062535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 390
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3546a926d4b973147afc9e652eba3ca1
+      internalID: 1916190323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 390
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b99523cd0a308345b5318c7c604deb1
+      internalID: -691672628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_25
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 390
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 485827eda985c2f429c27403b187e1f8
+      internalID: -251286545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_26
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 390
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c821c8992982fe4b982ed092e1cc354
+      internalID: -1327033877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_27
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 391
+        width: 4
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71652082d10e8374795511afe6e1e455
+      internalID: 2015604347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_28
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 390
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02db5a739400e1946b125d2e20c8663d
+      internalID: 1020489221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_29
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 390
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c40f2cc47ca6c6c44a74e97a5d83860f
+      internalID: 1093637482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_30
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 391
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa85f86e60ae7624aad64f5fe1238b7a
+      internalID: 1078594321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_31
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 390
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f849348018d86445b6863882585494a
+      internalID: 508315366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_32
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 377
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f81a336f25ac4ce4790ecb7f60d891e6
+      internalID: -972636220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_33
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 384
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 470a4d60c9210d242a62a81fb56656f6
+      internalID: -208983255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_34
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 384
+        width: 8
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cfbe5ded505bae43a5b3eccda0b82a2
+      internalID: -1618004944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_35
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 384
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 682c0172860b6c74fa8c1fdb8f48b206
+      internalID: 170550709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_36
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 384
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c20a8eb98d219a7479cac2d3dcf050a6
+      internalID: -350170006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_37
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 401
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55e80fb61e1a4aa409945088e9cd8b2a
+      internalID: 226293502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_38
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 384
+        width: 8
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f9e716ff1460a245a98a8679c8a7505
+      internalID: 1428622407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_39
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 384
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74430379ddad2894a9ec92675f00492a
+      internalID: 1604777585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_40
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 401
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee31e2faf00313348b1dc11b936884ad
+      internalID: -44743968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_41
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 384
+        width: 8
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c56604b50c7153a4bb7e3dc76e2574c2
+      internalID: 1916494717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_42
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 384
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fb28b8e79db143429c8c8b0596a6b74
+      internalID: -562639992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_43
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 401
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 863e90769fae7b64db4440e691ac91be
+      internalID: -1938162727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_44
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 384
+        width: 8
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f13b81d9347d44e47b949c2ba5961f61
+      internalID: 1867688609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_45
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 384
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6eeae7c288cec1419713ca2dd412ffc
+      internalID: 1838927313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_46
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 401
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ec1eed447bf65c4a8c85d60112c8d2a
+      internalID: 1827578141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_47
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 384
+        width: 4
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8d1ce91489603e42b6976bc4cb22227
+      internalID: -643239780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_48
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 383
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 707ce654986168841ac33d1c4734ee3b
+      internalID: -1316963589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_49
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 384
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbc5fd95cf6dec84eae023751496c129
+      internalID: 1674753032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_50
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 378
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df45abf4e86f4d44f9b23cd0671135ba
+      internalID: 1346137874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_51
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 383
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b854a9ae3b2ddcd42b54839cdc41804d
+      internalID: -188552085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_52
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 383
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55269cbb900ab3444ae772d4803c7e3e
+      internalID: -367071068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_53
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 384
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8b203e538edfcf499853298a3f183a0
+      internalID: 824950463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_54
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 378
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ab620bde31f2fa4b8bc6ff8e06d77b1
+      internalID: -1909778548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_55
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 384
+        width: 5
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 424ed461d44d98b409c609fb9d13004f
+      internalID: 764475272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_56
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 384
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78119fbd15f09c943880d79121de6ea4
+      internalID: 1095190687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_57
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 377
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b742248fb0116441944ab578164701e
+      internalID: 1698574947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_58
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 394
+        width: 9
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7aca7af566cbbb4d83cf64e8ae765b8
+      internalID: -1730889846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_59
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 372
+        width: 20
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b2707b5fd34e774794d8442c75e7608
+      internalID: -1558134321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_60
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 384
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9e57ccf17aa29b4ba42733d9371d125
+      internalID: 1928083865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_61
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 384
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b44478c23f82c9b4ebfd75d168f9d83d
+      internalID: 767804940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_62
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 384
+        width: 4
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57149568d4896d54c8d99ce46f6e20ff
+      internalID: 321238646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_63
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 379
+        width: 4
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9954a3626672d84f9c65ee43af5abea
+      internalID: 1211046528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_64
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 384
+        width: 4
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db696b30f1766ba4f918b278c640c40a
+      internalID: -875924367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_65
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 384
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4599d2b664e28840a84e50e7106bcca
+      internalID: -260940262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_66
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 384
+        width: 4
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fe9d3ed88ce6d54d9922b76fb7cc105
+      internalID: -2088965674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_67
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 363
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93ef8f123acdb2c418f9c365cb56c7c3
+      internalID: -571866497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_68
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 363
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94645bc3f2a4a1646b2d5bd32fa21b1c
+      internalID: 236018278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_69
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 363
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af9829d5f718bee46836ea3f91242475
+      internalID: -1621296326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_70
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 380
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68625688a60aec741a52fbf4a1964e71
+      internalID: 1982549227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_71
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 363
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f6778e6893cd97449b275972005c3a2
+      internalID: -573161594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_72
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 363
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abf30c673e39c7844a291c5eb1ca8a8b
+      internalID: 539716030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_73
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 378
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b3ea0c0b404ed74f929a1f20c7d82d8
+      internalID: -811831799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_74
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 372
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46353b7518c74bc40a30054d82ee875e
+      internalID: 1205720661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_75
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 378
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fee1620b9448e734dbe173c0d4944697
+      internalID: -1566813666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_76
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 378
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 864e30cdbad65be468d354093286c3a0
+      internalID: -682655442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_77
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 377
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f534cac7ddd998a44b6df1fe1dcd0d12
+      internalID: 1147128395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_78
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 378
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8a1a5ae9f386d0498d3b32e81c4271d
+      internalID: -808643181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_79
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 374
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9033ef8eda4e8d4a9bcc4b29babce68
+      internalID: 1944312169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_80
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 356
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 072ea28c4c6b2764aaf6c45673c3c13d
+      internalID: -655108159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_81
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 356
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df30cd53f5dd2a847b8d17abd57b3b60
+      internalID: 296003192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_82
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 356
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e8fef772453da2439fe5a55cb93db94
+      internalID: 496985956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_83
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 356
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea8c475e9ac98f3439593b529742d203
+      internalID: 573658265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_84
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 356
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13a95c5ef20a6e049a039629b219bb82
+      internalID: 2118650764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_85
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 351
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c20a662de36eaff4699406348e63fea1
+      internalID: 1387637748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_86
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 356
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad034aa0327a103479eafdb72cdc4d56
+      internalID: 1491809184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_87
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 356
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6a46d91bca71b44b93fa7119b7fa229
+      internalID: 157311348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_88
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 356
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e11f0f3bea299cb44a5d06bc8ba7cd1b
+      internalID: 1591980548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_89
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 350
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92676dc969594c4458704a03fd51f5ef
+      internalID: 1153947237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_90
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 363
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f7a5bde5b87025488df44f655bfa19d
+      internalID: -559860577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_91
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 363
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4bd1de978bebae41bc07c932380f49c
+      internalID: -1879611966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_92
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 363
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a64f32daa43cdf24397adaeb6188999c
+      internalID: -881452471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_93
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 363
+        width: 4
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 084111fccdba27e48a7be54b52b754c8
+      internalID: 1293588753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_94
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 363
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca21c52ee8f970c44adafbb749a27050
+      internalID: -1644687678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_95
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 363
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f996b84623646c440a7add2344785382
+      internalID: 1941197421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_96
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 363
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb7f1742d2c817b4fbf3e56548e766f6
+      internalID: 376583156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_97
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 352
+        width: 18
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d8a73a384bece842b824b7c71454f42
+      internalID: 1880890943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_98
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 363
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b746502e2dc27d44a9f3fe0dd0fca7ba
+      internalID: 1660230906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_99
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 363
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d895344e05cdf52439293c008cbff81e
+      internalID: 1631183606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_100
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 350
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baee6dc8bc0248e42a6a8fa1d4559af3
+      internalID: -1622275853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_101
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 350
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a61e876992f87e418f8b4d791492d9d
+      internalID: -170122699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_102
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 350
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f2428c282faa174187fc1c3c9e0121f
+      internalID: 77024803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_103
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 350
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37df6a9ee29d92e4292a30511133bf47
+      internalID: -1727216806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_104
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 366
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aff73cd211f22344c8b0979f915e967d
+      internalID: -1339878570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_105
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 350
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8361c3506335a945a2b4104c4504ca3
+      internalID: -1027359998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_106
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 357
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76ffaf91cc3e59b4fa888098a8f0821f
+      internalID: 1660526430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_107
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 357
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8092225aeb9b4f7408a4736d144595f4
+      internalID: -871820665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_108
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 357
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88eb810d9738c90489643279a494d38d
+      internalID: -365086389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_109
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 357
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61f200dadd919d14ea2ced1c9c9e7385
+      internalID: -1846262148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_110
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 357
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55ed2e3a0075e604e89cc6fdde1b5297
+      internalID: 1674033946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_111
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 357
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7fdcc19e4c7e9248b99843baf2c406f
+      internalID: 1688920151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_112
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 352
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f718fb1bec8bd64581e54ec5f7c1a62
+      internalID: 1172616298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_113
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 357
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0f496010cd938d48843b59aef22a2e6
+      internalID: 1120230301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_114
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 357
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6472d7f0828fda48a208b30488c3515
+      internalID: 156004026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_115
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 357
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57a7b5251e3585e4c930a12621c10068
+      internalID: 501162062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_116
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 357
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89c99d58ac4a5ce48ae5a774b37490ea
+      internalID: -1104356415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_117
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 357
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4030b770acd1be748a4d6291c6a0e206
+      internalID: 708234138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_118
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 351
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ef35058496238d439a2ae9f0ad89617
+      internalID: -877459426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_119
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 357
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 376e1a09ae3c4574fa316b80bf2eb95f
+      internalID: 415133637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_120
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 357
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5dcec3a4a44528d49ba6d335a01857cd
+      internalID: 1702740516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_121
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 357
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0f286fcccf85074984bcd4de9564b60
+      internalID: 202539117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_122
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 336
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edb167b149c969942a40ba38e63f34eb
+      internalID: 1644711686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_123
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 352
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfa053cea8821f5468ae40bf64bfd556
+      internalID: 1374898445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_124
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 352
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0feed031586266940af4c111d49f0925
+      internalID: -929529840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_125
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 336
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca741a1045cd44347a765043d8f327de
+      internalID: 757146798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_126
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 335
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67c0d0ed35b499642aa22f31f6a522c7
+      internalID: 68874496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_127
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 352
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f275405a1b3ab954782f54a124569b5f
+      internalID: -1377255413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_128
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 335
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9887f8d2813eebf4eb596cb8e1af481a
+      internalID: 1452292821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_129
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 352
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33e9bf3f4f86551489d32ce7d141e02d
+      internalID: -1326907762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_130
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 350
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8081c776b0a83d047af74db835f041a1
+      internalID: 613936883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_131
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 350
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6be2b8c6e70bbbd4daec5423d14f0572
+      internalID: -366539628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_132
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 344
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de72fecb451a09944b7082ffde16bd67
+      internalID: -1778438204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_133
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 345
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd3cbe8b1be8aa24a9129694ea0169d1
+      internalID: 1931833074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_134
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 350
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efc8c790f837a884a82e15d35026c881
+      internalID: -1793986730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_135
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 350
+        width: 5
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc7207cf82244e34e8e20df3e27150f9
+      internalID: -1435920893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_136
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 350
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb81cc26367a4f243bedb909b4055f7c
+      internalID: 228665499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_137
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 335
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56c7011c9ecbce244a7423631c22e72c
+      internalID: 3691613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_138
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 336
+        width: 4
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a623f866b0cfda44ca1f153735df83fc
+      internalID: 812919286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_139
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 336
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0deac661105887c408a274ed81befb85
+      internalID: -495907807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_140
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 335
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1114d4cc588522d429232024613b9fba
+      internalID: 343246964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_141
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 336
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97563aabec6c5104687d611bce4368d0
+      internalID: 426571321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_142
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 330
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9319c0fb84f7dd4b9f25bb2673694af
+      internalID: 94805681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_143
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 335
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86311aa0cceec8a47b587f0e02dd6a65
+      internalID: -1854809465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_144
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 335
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08c1d3c879a206841af54075ab8b9366
+      internalID: -635831496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_145
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 330
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ae922bca0b3ac34f82d15ebecb55171
+      internalID: 1612152671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_146
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 336
+        width: 4
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f4d7778c5907004299a922c3f98e4dd
+      internalID: 2046825455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_147
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 312
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c9d891b3c84eec45b243a3a5cac11ea
+      internalID: 42297461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_148
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 62
+        width: 149
+        height: 250
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3fd22998d98f6444944ac05288267aa
+      internalID: 1844558241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_149
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 66
+        width: 174
+        height: 235
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97c67748c3674e34a9dad879716c0685
+      internalID: 1816052420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_150
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 66
+        width: 183
+        height: 199
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e94e662f6a13c147b94297409e2b553
+      internalID: 67717246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_151
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 34
+        width: 139
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca59096d1d6373b4184acc556a6ead23
+      internalID: -1751689650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_152
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 35
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bffb95cb008536438ebf9ee26a4bc81
+      internalID: 718391278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_153
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 51
+        width: 9
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64fb5eb90425a0648abf6618e5b6f820
+      internalID: 285729816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_154
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 51
+        width: 8
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e08082de41f5dc649b7d3fdd34995d3d
+      internalID: 572021860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_155
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 34
+        width: 8
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51399019db0428d4fa8cef001b6b8f75
+      internalID: -1624790970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_156
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 35
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5129e4934edf53648975d7e5f107c05d
+      internalID: -1965792182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_157
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 51
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79a3b07823e15d34b9bdcea1b90fdcd2
+      internalID: 1407762525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_158
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 35
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a2c4fc17a31d5b408405bcd45ba27d6
+      internalID: -149362575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_159
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 7
+        width: 16
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6363c084e07af344686a90211ce337b6
+      internalID: 2086682687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_160
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 20
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f5cfcc83c5c02f4292565bdf83ea7d4
+      internalID: -603474432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_161
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 20
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3c61301208f3b742b75b3272d61719e
+      internalID: 978747878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_162
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 20
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9172c288f81b98243b2c3f3f93851fa8
+      internalID: 1490646788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_163
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 20
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57e04a41eb713c543a8110ad389512db
+      internalID: 812798115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_164
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 37
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3b09cf971f86f741a9a283319f4a46a
+      internalID: -1118681097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_165
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 34
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 801250f1f32b45047929099427b38acf
+      internalID: -172875714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_166
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 35
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 165494f2c1efd3048b359edf4f3c8270
+      internalID: 957872821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_167
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 29
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 566695b57ef43e7479a581929d8bedc0
+      internalID: -700217060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_168
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 34
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1203ff785ebb3ee44a7e731b647fdcd9
+      internalID: 1102690650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_169
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 35
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee3df2167e2615244975500f69f0de02
+      internalID: -673345533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_170
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 29
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7480b9b89e311134c945b3451e291a84
+      internalID: -755067585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_171
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 34
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6202cc367d01e644a8fd424933d3c3fd
+      internalID: 2092715664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_172
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 34
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12db7a56e78059f4f898f16a56c86867
+      internalID: 923116477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_173
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 34
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5f08f7992deab645af30e8125ce55a2
+      internalID: -1075868531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_174
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 20
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 258791a8b3372bd44890e81326c5fdff
+      internalID: -718858265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_175
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 20
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af4cc73654dfd414484781db9a467dc2
+      internalID: -1055348118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_176
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 37
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 832df7485dc65ea46b355678c94661fa
+      internalID: -629458673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_177
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 37
+        width: 8
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b929c6f5fb66844f8921b94bbb4aa17
+      internalID: -45498187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_178
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 20
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a419a21fe14e4f841a5e0abf978ee2b1
+      internalID: 308719568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_179
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 29
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dab0508493f89da4e952e54461e2adf0
+      internalID: -888707776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_180
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 34
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51830a517fddac947aea5996b1c5129a
+      internalID: -676385426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_181
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 29
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1747abda63721a94aa489d9c4bb7b0af
+      internalID: 1615398741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_182
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 7
+        width: 15
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fe881a3a1cefed468f10378fca7787f
+      internalID: 85914779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_183
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 34
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 558c3ad9186f85d4e9ba0f219a6a8782
+      internalID: -112933729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_184
+      rect:
+        serializedVersion: 2
+        x: 978
+        y: 35
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5067c8dfaa93bea4eb225f17cc2d8656
+      internalID: -708008367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_185
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 29
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf35c899186efe44bbfaba1f086890e5
+      internalID: -1407472598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_186
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 20
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23c239d00b2584e4488a6619bd0a3c44
+      internalID: 253453861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_187
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 20
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bc3717e575f3fb4387015dd4e70032b
+      internalID: 1874060481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_188
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 15
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d587359cf990504d81c48f33246ba92
+      internalID: 906419243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_189
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 20
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28d81bcb9cacf0741810fe5f1c888a79
+      internalID: 1327714431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_190
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 20
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 330826a8c720371448b8bf2b82f2fbd3
+      internalID: 534858183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_191
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 20
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6dedde7bdf983d4ab66da052c92ce3e
+      internalID: -2144787953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_192
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 20
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f823e9128ae479846b687f6e424c3e79
+      internalID: -321400287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_193
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 7
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2c6efc70dda50f44a171d256a151cec
+      internalID: -416075042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_194
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 7
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1212301c0458814b940394186488ce1
+      internalID: -685176704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_195
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 7
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d38d1ecab026ee347ba998d5bbf6be44
+      internalID: 522038530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_196
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 24
+        width: 5
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e60d1cb4d551cb42ad59af776d0ac0d
+      internalID: -930095108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_197
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 20
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ded48b283a79edb4085d082d64f2049b
+      internalID: 944469884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_198
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 20
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac2e6caf7fd0fd040a9507015522989f
+      internalID: -1531283704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_199
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 20
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d048e2283a70d574da85c091f4ff60a8
+      internalID: 2007491372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_200
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 20
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78bfb9f16ffd7fc49a028fdc4e800d40
+      internalID: -1243728252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_201
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 20
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3c2a7fed5cb33f448a8eb10df8d0b3d
+      internalID: -1994506601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_202
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 20
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff562ff3ca726194393c747f4aeceebd
+      internalID: -1076732700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_203
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 20
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a85972e09ae0bd64c857064ee9c2adec
+      internalID: -1258518695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_204
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 20
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c23e4d69e6837304fb9cd172b3c4933e
+      internalID: -1091717590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_205
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 20
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acd7ceff2ad61d54c8752ce0b9c3118c
+      internalID: 2050952807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_206
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 15
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b491c94d8a036f647ad4983c003ef535
+      internalID: 2086137068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_207
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 20
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dde3aeb1e672bd45b9dc180b0ae53b0
+      internalID: 2110506427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_208
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 7
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff8fbd92c3c4db0488a8a729e721ce97
+      internalID: -713970063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_209
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 7
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8286edcd191cca74fbca18d1487358f5
+      internalID: 792191030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_210
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 7
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be6b6219e47cc7e46a3ddfcb3ebfd7b2
+      internalID: 1272152428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_211
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 24
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5268b229f01e5947a223ae380d13bd6
+      internalID: -766737396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_212
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 7
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02479510c78974e40ba82bf2062d124c
+      internalID: 388630412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_213
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 7
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a11461921bb5ceb48a2e90d74e831a31
+      internalID: -1650136185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_214
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 1
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2675d37f3893ac4438864146ddc2f89e
+      internalID: 1637533747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_215
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 7
+        width: 4
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84867ae6cd90a6f4e86c40cb08f4ae70
+      internalID: 1565423842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_216
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 7
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fbdd93d6c129de4dad3f462461a430e
+      internalID: 1933088851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_217
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 15
+        width: 5
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2130d085309160e48a8497136cad85b8
+      internalID: 778375839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_218
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 1
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60cf222822a21524f8bf67062756b1b5
+      internalID: 1139409061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_219
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 7
+        width: 4
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e9a5fe187389ce4598d9eebc4ae151c
+      internalID: -553137160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_220
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 7
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1265a057270d04e4db6cc43df19ab99f
+      internalID: -1899661815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_221
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 7
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a020aed509789743ab983fd843606b5
+      internalID: -2065251218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relics_Chests_Spices_Sheet_222
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 7
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d8e19501aa99ed49a0f7c67dd44ddee
+      internalID: 1920336975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Relics_Chests_Spices_Sheet_0: 1144261857
+      Relics_Chests_Spices_Sheet_1: -481141433
+      Relics_Chests_Spices_Sheet_10: -969600619
+      Relics_Chests_Spices_Sheet_100: -1622275853
+      Relics_Chests_Spices_Sheet_101: -170122699
+      Relics_Chests_Spices_Sheet_102: 77024803
+      Relics_Chests_Spices_Sheet_103: -1727216806
+      Relics_Chests_Spices_Sheet_104: -1339878570
+      Relics_Chests_Spices_Sheet_105: -1027359998
+      Relics_Chests_Spices_Sheet_106: 1660526430
+      Relics_Chests_Spices_Sheet_107: -871820665
+      Relics_Chests_Spices_Sheet_108: -365086389
+      Relics_Chests_Spices_Sheet_109: -1846262148
+      Relics_Chests_Spices_Sheet_11: 1615591610
+      Relics_Chests_Spices_Sheet_110: 1674033946
+      Relics_Chests_Spices_Sheet_111: 1688920151
+      Relics_Chests_Spices_Sheet_112: 1172616298
+      Relics_Chests_Spices_Sheet_113: 1120230301
+      Relics_Chests_Spices_Sheet_114: 156004026
+      Relics_Chests_Spices_Sheet_115: 501162062
+      Relics_Chests_Spices_Sheet_116: -1104356415
+      Relics_Chests_Spices_Sheet_117: 708234138
+      Relics_Chests_Spices_Sheet_118: -877459426
+      Relics_Chests_Spices_Sheet_119: 415133637
+      Relics_Chests_Spices_Sheet_12: 279860676
+      Relics_Chests_Spices_Sheet_120: 1702740516
+      Relics_Chests_Spices_Sheet_121: 202539117
+      Relics_Chests_Spices_Sheet_122: 1644711686
+      Relics_Chests_Spices_Sheet_123: 1374898445
+      Relics_Chests_Spices_Sheet_124: -929529840
+      Relics_Chests_Spices_Sheet_125: 757146798
+      Relics_Chests_Spices_Sheet_126: 68874496
+      Relics_Chests_Spices_Sheet_127: -1377255413
+      Relics_Chests_Spices_Sheet_128: 1452292821
+      Relics_Chests_Spices_Sheet_129: -1326907762
+      Relics_Chests_Spices_Sheet_13: -1118625296
+      Relics_Chests_Spices_Sheet_130: 613936883
+      Relics_Chests_Spices_Sheet_131: -366539628
+      Relics_Chests_Spices_Sheet_132: -1778438204
+      Relics_Chests_Spices_Sheet_133: 1931833074
+      Relics_Chests_Spices_Sheet_134: -1793986730
+      Relics_Chests_Spices_Sheet_135: -1435920893
+      Relics_Chests_Spices_Sheet_136: 228665499
+      Relics_Chests_Spices_Sheet_137: 3691613
+      Relics_Chests_Spices_Sheet_138: 812919286
+      Relics_Chests_Spices_Sheet_139: -495907807
+      Relics_Chests_Spices_Sheet_14: -1881834244
+      Relics_Chests_Spices_Sheet_140: 343246964
+      Relics_Chests_Spices_Sheet_141: 426571321
+      Relics_Chests_Spices_Sheet_142: 94805681
+      Relics_Chests_Spices_Sheet_143: -1854809465
+      Relics_Chests_Spices_Sheet_144: -635831496
+      Relics_Chests_Spices_Sheet_145: 1612152671
+      Relics_Chests_Spices_Sheet_146: 2046825455
+      Relics_Chests_Spices_Sheet_147: 42297461
+      Relics_Chests_Spices_Sheet_148: 1844558241
+      Relics_Chests_Spices_Sheet_149: 1816052420
+      Relics_Chests_Spices_Sheet_15: 1717760411
+      Relics_Chests_Spices_Sheet_150: 67717246
+      Relics_Chests_Spices_Sheet_151: -1751689650
+      Relics_Chests_Spices_Sheet_152: 718391278
+      Relics_Chests_Spices_Sheet_153: 285729816
+      Relics_Chests_Spices_Sheet_154: 572021860
+      Relics_Chests_Spices_Sheet_155: -1624790970
+      Relics_Chests_Spices_Sheet_156: -1965792182
+      Relics_Chests_Spices_Sheet_157: 1407762525
+      Relics_Chests_Spices_Sheet_158: -149362575
+      Relics_Chests_Spices_Sheet_159: 2086682687
+      Relics_Chests_Spices_Sheet_16: 621982286
+      Relics_Chests_Spices_Sheet_160: -603474432
+      Relics_Chests_Spices_Sheet_161: 978747878
+      Relics_Chests_Spices_Sheet_162: 1490646788
+      Relics_Chests_Spices_Sheet_163: 812798115
+      Relics_Chests_Spices_Sheet_164: -1118681097
+      Relics_Chests_Spices_Sheet_165: -172875714
+      Relics_Chests_Spices_Sheet_166: 957872821
+      Relics_Chests_Spices_Sheet_167: -700217060
+      Relics_Chests_Spices_Sheet_168: 1102690650
+      Relics_Chests_Spices_Sheet_169: -673345533
+      Relics_Chests_Spices_Sheet_17: -702340359
+      Relics_Chests_Spices_Sheet_170: -755067585
+      Relics_Chests_Spices_Sheet_171: 2092715664
+      Relics_Chests_Spices_Sheet_172: 923116477
+      Relics_Chests_Spices_Sheet_173: -1075868531
+      Relics_Chests_Spices_Sheet_174: -718858265
+      Relics_Chests_Spices_Sheet_175: -1055348118
+      Relics_Chests_Spices_Sheet_176: -629458673
+      Relics_Chests_Spices_Sheet_177: -45498187
+      Relics_Chests_Spices_Sheet_178: 308719568
+      Relics_Chests_Spices_Sheet_179: -888707776
+      Relics_Chests_Spices_Sheet_18: 1981343837
+      Relics_Chests_Spices_Sheet_180: -676385426
+      Relics_Chests_Spices_Sheet_181: 1615398741
+      Relics_Chests_Spices_Sheet_182: 85914779
+      Relics_Chests_Spices_Sheet_183: -112933729
+      Relics_Chests_Spices_Sheet_184: -708008367
+      Relics_Chests_Spices_Sheet_185: -1407472598
+      Relics_Chests_Spices_Sheet_186: 253453861
+      Relics_Chests_Spices_Sheet_187: 1874060481
+      Relics_Chests_Spices_Sheet_188: 906419243
+      Relics_Chests_Spices_Sheet_189: 1327714431
+      Relics_Chests_Spices_Sheet_19: -365341330
+      Relics_Chests_Spices_Sheet_190: 534858183
+      Relics_Chests_Spices_Sheet_191: -2144787953
+      Relics_Chests_Spices_Sheet_192: -321400287
+      Relics_Chests_Spices_Sheet_193: -416075042
+      Relics_Chests_Spices_Sheet_194: -685176704
+      Relics_Chests_Spices_Sheet_195: 522038530
+      Relics_Chests_Spices_Sheet_196: -930095108
+      Relics_Chests_Spices_Sheet_197: 944469884
+      Relics_Chests_Spices_Sheet_198: -1531283704
+      Relics_Chests_Spices_Sheet_199: 2007491372
+      Relics_Chests_Spices_Sheet_2: -22357809
+      Relics_Chests_Spices_Sheet_20: -1855149167
+      Relics_Chests_Spices_Sheet_200: -1243728252
+      Relics_Chests_Spices_Sheet_201: -1994506601
+      Relics_Chests_Spices_Sheet_202: -1076732700
+      Relics_Chests_Spices_Sheet_203: -1258518695
+      Relics_Chests_Spices_Sheet_204: -1091717590
+      Relics_Chests_Spices_Sheet_205: 2050952807
+      Relics_Chests_Spices_Sheet_206: 2086137068
+      Relics_Chests_Spices_Sheet_207: 2110506427
+      Relics_Chests_Spices_Sheet_208: -713970063
+      Relics_Chests_Spices_Sheet_209: 792191030
+      Relics_Chests_Spices_Sheet_21: 1871573523
+      Relics_Chests_Spices_Sheet_210: 1272152428
+      Relics_Chests_Spices_Sheet_211: -766737396
+      Relics_Chests_Spices_Sheet_212: 388630412
+      Relics_Chests_Spices_Sheet_213: -1650136185
+      Relics_Chests_Spices_Sheet_214: 1637533747
+      Relics_Chests_Spices_Sheet_215: 1565423842
+      Relics_Chests_Spices_Sheet_216: 1933088851
+      Relics_Chests_Spices_Sheet_217: 778375839
+      Relics_Chests_Spices_Sheet_218: 1139409061
+      Relics_Chests_Spices_Sheet_219: -553137160
+      Relics_Chests_Spices_Sheet_22: -2141062535
+      Relics_Chests_Spices_Sheet_220: -1899661815
+      Relics_Chests_Spices_Sheet_221: -2065251218
+      Relics_Chests_Spices_Sheet_222: 1920336975
+      Relics_Chests_Spices_Sheet_23: 1916190323
+      Relics_Chests_Spices_Sheet_24: -691672628
+      Relics_Chests_Spices_Sheet_25: -251286545
+      Relics_Chests_Spices_Sheet_26: -1327033877
+      Relics_Chests_Spices_Sheet_27: 2015604347
+      Relics_Chests_Spices_Sheet_28: 1020489221
+      Relics_Chests_Spices_Sheet_29: 1093637482
+      Relics_Chests_Spices_Sheet_3: 417151379
+      Relics_Chests_Spices_Sheet_30: 1078594321
+      Relics_Chests_Spices_Sheet_31: 508315366
+      Relics_Chests_Spices_Sheet_32: -972636220
+      Relics_Chests_Spices_Sheet_33: -208983255
+      Relics_Chests_Spices_Sheet_34: -1618004944
+      Relics_Chests_Spices_Sheet_35: 170550709
+      Relics_Chests_Spices_Sheet_36: -350170006
+      Relics_Chests_Spices_Sheet_37: 226293502
+      Relics_Chests_Spices_Sheet_38: 1428622407
+      Relics_Chests_Spices_Sheet_39: 1604777585
+      Relics_Chests_Spices_Sheet_4: 1156193102
+      Relics_Chests_Spices_Sheet_40: -44743968
+      Relics_Chests_Spices_Sheet_41: 1916494717
+      Relics_Chests_Spices_Sheet_42: -562639992
+      Relics_Chests_Spices_Sheet_43: -1938162727
+      Relics_Chests_Spices_Sheet_44: 1867688609
+      Relics_Chests_Spices_Sheet_45: 1838927313
+      Relics_Chests_Spices_Sheet_46: 1827578141
+      Relics_Chests_Spices_Sheet_47: -643239780
+      Relics_Chests_Spices_Sheet_48: -1316963589
+      Relics_Chests_Spices_Sheet_49: 1674753032
+      Relics_Chests_Spices_Sheet_5: 1990702141
+      Relics_Chests_Spices_Sheet_50: 1346137874
+      Relics_Chests_Spices_Sheet_51: -188552085
+      Relics_Chests_Spices_Sheet_52: -367071068
+      Relics_Chests_Spices_Sheet_53: 824950463
+      Relics_Chests_Spices_Sheet_54: -1909778548
+      Relics_Chests_Spices_Sheet_55: 764475272
+      Relics_Chests_Spices_Sheet_56: 1095190687
+      Relics_Chests_Spices_Sheet_57: 1698574947
+      Relics_Chests_Spices_Sheet_58: -1730889846
+      Relics_Chests_Spices_Sheet_59: -1558134321
+      Relics_Chests_Spices_Sheet_6: -1197835545
+      Relics_Chests_Spices_Sheet_60: 1928083865
+      Relics_Chests_Spices_Sheet_61: 767804940
+      Relics_Chests_Spices_Sheet_62: 321238646
+      Relics_Chests_Spices_Sheet_63: 1211046528
+      Relics_Chests_Spices_Sheet_64: -875924367
+      Relics_Chests_Spices_Sheet_65: -260940262
+      Relics_Chests_Spices_Sheet_66: -2088965674
+      Relics_Chests_Spices_Sheet_67: -571866497
+      Relics_Chests_Spices_Sheet_68: 236018278
+      Relics_Chests_Spices_Sheet_69: -1621296326
+      Relics_Chests_Spices_Sheet_7: -864780946
+      Relics_Chests_Spices_Sheet_70: 1982549227
+      Relics_Chests_Spices_Sheet_71: -573161594
+      Relics_Chests_Spices_Sheet_72: 539716030
+      Relics_Chests_Spices_Sheet_73: -811831799
+      Relics_Chests_Spices_Sheet_74: 1205720661
+      Relics_Chests_Spices_Sheet_75: -1566813666
+      Relics_Chests_Spices_Sheet_76: -682655442
+      Relics_Chests_Spices_Sheet_77: 1147128395
+      Relics_Chests_Spices_Sheet_78: -808643181
+      Relics_Chests_Spices_Sheet_79: 1944312169
+      Relics_Chests_Spices_Sheet_8: 1747464234
+      Relics_Chests_Spices_Sheet_80: -655108159
+      Relics_Chests_Spices_Sheet_81: 296003192
+      Relics_Chests_Spices_Sheet_82: 496985956
+      Relics_Chests_Spices_Sheet_83: 573658265
+      Relics_Chests_Spices_Sheet_84: 2118650764
+      Relics_Chests_Spices_Sheet_85: 1387637748
+      Relics_Chests_Spices_Sheet_86: 1491809184
+      Relics_Chests_Spices_Sheet_87: 157311348
+      Relics_Chests_Spices_Sheet_88: 1591980548
+      Relics_Chests_Spices_Sheet_89: 1153947237
+      Relics_Chests_Spices_Sheet_9: -223119824
+      Relics_Chests_Spices_Sheet_90: -559860577
+      Relics_Chests_Spices_Sheet_91: -1879611966
+      Relics_Chests_Spices_Sheet_92: -881452471
+      Relics_Chests_Spices_Sheet_93: 1293588753
+      Relics_Chests_Spices_Sheet_94: -1644687678
+      Relics_Chests_Spices_Sheet_95: 1941197421
+      Relics_Chests_Spices_Sheet_96: 376583156
+      Relics_Chests_Spices_Sheet_97: 1880890943
+      Relics_Chests_Spices_Sheet_98: 1660230906
+      Relics_Chests_Spices_Sheet_99: 1631183606
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

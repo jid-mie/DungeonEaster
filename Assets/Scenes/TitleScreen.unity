@@ -131,9 +131,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 384304274}
-  - component: {fileID: 384304273}
-  - component: {fileID: 384304272}
   - component: {fileID: 384304271}
+  - component: {fileID: 384304277}
+  - component: {fileID: 384304276}
+  - component: {fileID: 384304275}
   m_Layer: 0
   m_Name: Core_GameManagers
   m_TagString: Untagged
@@ -168,35 +169,6 @@ MonoBehaviour:
   customerAngryClip: {fileID: 8300000, guid: 16e545fe848f29ceb8cf5de0b1a840fb, type: 3}
   dungeonBgm: {fileID: 8300000, guid: 0b5750b4aaf9a8622acba5592908af52, type: 3}
   restaurantBgm: {fileID: 8300000, guid: 869d2354ba96737338a7ec778fa91c68, type: 3}
---- !u!114 &384304272
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 384304270}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1790239653a8580fcb8682b70f665eb6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxCapacity: 10
---- !u!114 &384304273
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 384304270}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc7c8fc42c0b8acd382c03d05747e73e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  currentState: 0
-  gold: 50
-  reputation: 0
-  hasMetElder: 0
 --- !u!4 &384304274
 Transform:
   m_ObjectHideFlags: 0
@@ -212,6 +184,53 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &384304275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 384304270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bb980fed02b4f3688a953ecba1c0b72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultFadeDuration: 0.35
+  fadeColor: {r: 0, g: 0, b: 0, a: 1}
+--- !u!114 &384304276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 384304270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a71084a2d4f5d04a9a94460da488bf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  iconCatalog: {fileID: 11400000, guid: e92135d4c7517104cad3b5f979f70727, type: 2}
+  startingGold: 10000
+  startingReputation: 1000
+  autoLoadSaveOnStart: 1
+  showDayPhaseBadge: 1
+--- !u!114 &384304277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 384304270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a292ec34aafdac4ba5df901553a08bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  persistAcrossScenes: 1
+  toggleKey: 27
+  pauseTimeWhenOpen: 1
+  mainMenuSceneName: TitleScreen
 --- !u!1 &528322508
 GameObject:
   m_ObjectHideFlags: 0
@@ -417,8 +436,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c47b45d477c4a3b64ac4eaa3c8c4d73d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  startSceneName: DungeonLevel
-  villageSceneName: RestaurantLevel
+  restaurantSceneName: Restaurant_Hien
+  startSpawnId: Bed
 --- !u!4 &1527550404
 Transform:
   m_ObjectHideFlags: 0

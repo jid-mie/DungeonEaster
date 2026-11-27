@@ -239,6 +239,26 @@ namespace DungeonEater.Tavern
                 return outcome;
             }
             var inventory = PlayerInventory.Instance;
+            DishQuality dishQuality = DishQuality.Good;
+            if (inventory != null)
+            {
+                if (fromSlot >= 0 && fromSlot < inventory.SlotCount && !inventory.Slots[fromSlot].IsEmpty)
+                {
+                    dishQuality = inventory.Slots[fromSlot].quality;
+                }
+                else
+                {
+                    for (int i = 0; i < inventory.SlotCount; i++)
+                    {
+                        if (!inventory.Slots[i].IsEmpty && inventory.Slots[i].item == dish)
+                        {
+                            dishQuality = inventory.Slots[i].quality;
+                            break;
+                        }
+                    }
+                }
+            }
+
             bool removed = inventory != null && (fromSlot >= 0 ? inventory.TryRemoveAt(fromSlot, 1) : inventory.TryRemove(dish, 1));
             if (!removed)
             {
@@ -246,10 +266,25 @@ namespace DungeonEater.Tavern
                 return outcome;
             }
 
+            // Áp dụng quy tắc GDD Mục 3.2.2: Thương nhân trả x1.5 giá và +/-5 Rep; Dân làng +/-3 Rep
+            bool isMerchant = profile != null && !string.IsNullOrEmpty(profile.displayName)
+                && (profile.displayName.IndexOf("Thương nhân", System.StringComparison.OrdinalIgnoreCase) >= 0
+                    || profile.displayName.IndexOf("Merchant", System.StringComparison.OrdinalIgnoreCase) >= 0);
+
+            float merchantMult = isMerchant ? 1.5f : 1.0f;
+            float qualityGoldMult = dishQuality == DishQuality.Perfect ? 1.25f : (dishQuality == DishQuality.Worst ? 0.5f : 1.0f);
+            int qualityRepDelta = dishQuality == DishQuality.Perfect
+                ? (isMerchant ? 5 : 3)
+                : (dishQuality == DishQuality.Worst ? (isMerchant ? -5 : -3) : 0);
+
             outcome.result = ServeResult.Served;
-            outcome.gold = order.goldPrice;
-            outcome.tip = PatienceRatio >= tipPatienceThreshold ? Mathf.RoundToInt(order.goldPrice * tipPercent) : 0;
-            outcome.reputation = order.reputation;
+            outcome.gold = Mathf.Max(1, Mathf.RoundToInt(order.goldPrice * merchantMult * qualityGoldMult));
+            outcome.tip = (dishQuality != DishQuality.Worst && PatienceRatio >= tipPatienceThreshold)
+                ? Mathf.RoundToInt(outcome.gold * tipPercent)
+                : 0;
+            outcome.reputation = dishQuality == DishQuality.Worst
+                ? qualityRepDelta
+                : order.reputation + qualityRepDelta;
 
             if (PlayerWallet.Instance != null)
             {
@@ -260,7 +295,8 @@ namespace DungeonEater.Tavern
             var sound = DungeonEater.Core.SoundManager.Instance;
             if (sound != null)
             {
-                sound.PlayServeSuccess();
+                if (dishQuality == DishQuality.Worst) sound.PlayCustomerAngry();
+                else sound.PlayServeSuccess();
                 sound.PlayCoin();
             }
 
@@ -270,9 +306,13 @@ namespace DungeonEater.Tavern
             table.ShowDish(dish);
             if (profile.eatingSprite != null) body.sprite = profile.eatingSprite;
 
+            string qualTag = DishQualityHelper.Label(dishQuality).ToUpperInvariant();
             string tipText = outcome.tip > 0 ? $" (+{outcome.tip} boa)" : "";
-            FloatingText.Spawn(bubble.transform.position, $"+{outcome.gold + outcome.tip} vàng{tipText}\n+{outcome.reputation} danh tiếng",
-                new Color(1f, 0.85f, 0.3f));
+            string repText = outcome.reputation >= 0 ? $"+{outcome.reputation}" : outcome.reputation.ToString();
+            FloatingText.Spawn(
+                bubble.transform.position,
+                $"[{qualTag}] +{outcome.gold + outcome.tip} vàng{tipText}\n{repText} danh tiếng",
+                DishQualityHelper.Color(dishQuality));
 
             if (shift != null) shift.NotifyServed(this, outcome);
             return outcome;

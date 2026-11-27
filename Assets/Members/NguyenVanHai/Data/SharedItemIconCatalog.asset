@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d457d4bcb712d44b938cf032a76fa3c, type: 3}
+  m_Name: SharedItemIconCatalog
+  m_EditorClassIdentifier: 
+  goldIcon: {fileID: 21300000, guid: 878b05097021c884b9819cc5762ba05b, type: 3}
+  reputationIcon: {fileID: 21300000, guid: 4dd45ca001daa11458d3e98e8d8b8b22, type: 3}
+  elderPortrait: {fileID: 21300000, guid: ab324e5407f9e74d8ac81c0f945851b6, type: 3}
+  swordIcon: {fileID: -541719913, guid: 6a9a0c0d3e177594d8d1d1b687474ead, type: 3}
+  bowIcon: {fileID: 21300000, guid: b9178ba93aa98084187b8263123e1df1, type: 3}
+  healthPotion: {fileID: 1844558241, guid: 9aa3701053607e960b955acdaa03cf51, type: 3}
+  grenadeExplo: {fileID: 21300000, guid: 1cc063003c0c64b4ab87a0e9c4cdc0b5, type: 3}
+  grenadeIce: {fileID: -223119824, guid: 9aa3701053607e960b955acdaa03cf51, type: 3}
+  grenadePoison: {fileID: 67717246, guid: 9aa3701053607e960b955acdaa03cf51, type: 3}
+  caveMushroom: {fileID: 21300000, guid: b6867b1f57e7b374b8f6001a6628b77d, type: 3}
+  slimeGel: {fileID: 21300000, guid: 01236608ac744c0f8c6c41cb9c4e8fe1, type: 3}
+  boneFragment: {fileID: 21300000, guid: ca2791b8b3c5c8b4c8fb75a4d06e856e, type: 3}
+  snakeMeat: {fileID: 21300000, guid: 76d889179d9fe804784d56e6e8900a7c, type: 3}
+  driedMeat: {fileID: 21300000, guid: 432b097e94b6da14f8caa90f8cd0292b, type: 3}
+  poisonMoss: {fileID: -930095108, guid: 9aa3701053607e960b955acdaa03cf51, type: 3}
+  boarShoulder: {fileID: 21300000, guid: d3a466a8e3bf733408508b9a31744d6b, type: 3}
+  snowCrystal: {fileID: -1751689650, guid: 9aa3701053607e960b955acdaa03cf51, type: 3}
+  frozenSlime: {fileID: 42297461, guid: 9aa3701053607e960b955acdaa03cf51, type: 3}
+  golemCore: {fileID: -22357809, guid: 9aa3701053607e960b955acdaa03cf51, type: 3}
+  fireShard: {fileID: 21300000, guid: 8e76e63a9998032dbbb0aa3977ddcb0f, type: 3}
+  knightEgg: {fileID: 21300000, guid: c25c80b1421f6d28cb5f8c96256e4b03, type: 3}
+  lifeCore: {fileID: 21300000, guid: c53e15c0ccb879365ab170728c7ef112, type: 3}
+  dishMushroomSoup: {fileID: 21300000, guid: 28e2e3eeef30eb5e5a92e25251964a23, type: 3}
+  dishSlimeJelly: {fileID: 21300000, guid: 01236608ac744c0f8c6c41cb9c4e8fe1, type: 3}
+  dishSnakeGrill: {fileID: 21300000, guid: b27f493e00bb3569a8630e1cc49b75aa, type: 3}
+  dishSmokedMeat: {fileID: 21300000, guid: 04b93c3a821904c51a8adfb3eda52ea2, type: 3}
+  dishBoarStew: {fileID: 21300000, guid: 9638ce2cbba376c4bb3a9fa9133c5c54, type: 3}
+  dishIceCream: {fileID: 1164953127, guid: 57384e3e200e7894ab6388c334a13241, type: 3}
+  dishGolemMarrow: {fileID: -1683704370, guid: 57384e3e200e7894ab6388c334a13241, type: 3}
+  dishFlameSteak: {fileID: 21300000, guid: dfb11fd2e4c454832ad267c683d0b8d7, type: 3}
+  dishRoyalFeast: {fileID: 21300000, guid: 85c1f3b098954d2fac7086eabfca0f55, type: 3}
+  dishOriginSoup: {fileID: 1816052420, guid: 9aa3701053607e960b955acdaa03cf51, type: 3}
+  extraIcons: []

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using DungeonEater.Session;
 
 namespace DungeonEater.TranHuuHau.Inventory
 {
@@ -34,6 +35,12 @@ namespace DungeonEater.TranHuuHau.Inventory
 
             gold = initialGold;
             reputation = initialReputation;
+
+            if (GameSessionManager.Instance != null)
+            {
+                gold = GameSessionManager.Instance.Data.gold;
+                reputation = GameSessionManager.Instance.Data.reputation;
+            }
         }
 
         private void OnDestroy()
@@ -45,6 +52,7 @@ namespace DungeonEater.TranHuuHau.Inventory
         {
             if (amount <= 0) return;
             gold += amount;
+            if (GameSessionManager.Instance != null) GameSessionManager.Instance.SetWallet(gold, reputation);
             Debug.Log($"[VillageWallet] Nhận +{amount} Vàng. Tổng: {gold}");
             OnChanged?.Invoke();
         }
@@ -55,6 +63,7 @@ namespace DungeonEater.TranHuuHau.Inventory
             if (gold < amount) return false;
 
             gold -= amount;
+            if (GameSessionManager.Instance != null) GameSessionManager.Instance.SetWallet(gold, reputation);
             Debug.Log($"[VillageWallet] Tiêu -{amount} Vàng. Còn lại: {gold}");
             OnChanged?.Invoke();
             return true;
@@ -64,6 +73,7 @@ namespace DungeonEater.TranHuuHau.Inventory
         {
             if (amount == 0) return;
             reputation = Mathf.Max(0, reputation + amount);
+            if (GameSessionManager.Instance != null) GameSessionManager.Instance.SetWallet(gold, reputation);
             string sign = amount > 0 ? "+" : "";
             Debug.Log($"[VillageWallet] Cập nhật Danh tiếng ({sign}{amount}). Tổng: {reputation}");
             OnChanged?.Invoke();

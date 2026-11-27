@@ -1,194 +1,198 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using DungeonEater.Core;
+using DungeonEater.Session;
+using DungeonEater.Tavern;
+using NguyenVanHai.UI;
 
 namespace DungeonEater.UI
 {
+    /// <summary>
+    /// Màn hình Tiêu đề (TitleScreen) — đồng bộ phong cách UIKit của Hiến và kết nối thẳng vào Restaurant_Hien:
+    /// - Tiếp Tục (hiện sáng nếu đã có file save) / Chơi Mới -> Fade vào Restaurant_Hien (tại Spawn_Bed).
+    /// - Cài Đặt -> mở trực tiếp GameSettingsMenuUI.
+    /// - Nhóm Tác Giả -> hiển thị thông tin nhóm 65CNTT.
+    /// - Thoát game.
+    /// </summary>
     public class TitleScreenController : MonoBehaviour
     {
-        [Header("Scene Navigation")]
-        [SerializeField] private string startSceneName = "DungeonLevel";
-        [SerializeField] private string villageSceneName = "RestaurantLevel";
+        [Header("--- Cấu hình Chuyển Scene ---")]
+        [Tooltip("Scene khởi đầu khi bấm Chơi Mới / Tiếp Tục (mặc định: Restaurant_Hien)")]
+        [SerializeField] private string restaurantSceneName = "Restaurant_Hien";
+        [Tooltip("Điểm Spawn trong Restaurant_Hien khi vào game (mặc định: Bed)")]
+        [SerializeField] private string startSpawnId = "Bed";
 
-        [Header("Controls Modal")]
-        private bool showControls = false;
-        private bool showCredits = false;
+        private GameObject creditsModal;
+        private Button continueButton;
+        private Text promptLabel;
+
+        private void Awake()
+        {
+            BuildTitleUI();
+        }
+
+        private void Start()
+        {
+            RefreshContinueButton();
+        }
 
         private void Update()
         {
-            // Press Any Key to Start
-            if (Input.anyKeyDown && !showControls && !showCredits)
+            if (promptLabel != null)
             {
-                // If it's not a mouse movement or ESC
-                if (!Input.GetKeyDown(KeyCode.Escape))
-                {
-                    StartGame();
-                }
+                float alpha = 0.55f + 0.45f * Mathf.PingPong(Time.unscaledTime * 1.4f, 1f);
+                var c = UIKit.Highlight;
+                promptLabel.color = new Color(c.r, c.g, c.b, alpha);
             }
 
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (Input.GetKeyDown(KeyCode.Escape) && creditsModal != null && creditsModal.activeSelf)
             {
-                showControls = false;
-                showCredits = false;
+                creditsModal.SetActive(false);
             }
         }
 
-        public void StartGame()
-        {
-            SoundManager.Instance?.PlayCook();
-            Debug.Log($"[TitleScreen] Khởi hành vào: {startSceneName}");
-            SceneManager.LoadScene(startSceneName);
-        }
-
-        public void OpenVillage()
+        public void ContinueGame()
         {
             SoundManager.Instance?.PlayCoin();
-            SceneManager.LoadScene(villageSceneName);
+            if (GameSessionManager.Instance != null)
+            {
+                GameSessionManager.Instance.ContinueSavedGame(restaurantSceneName, startSpawnId);
+            }
+            else
+            {
+                LoadRestaurantFallback();
+            }
         }
 
-        public void ToggleControls()
+        public void StartNewGame()
         {
-            showControls = !showControls;
-            showCredits = false;
+            SoundManager.Instance?.PlayCook();
+            if (GameSessionManager.Instance != null)
+            {
+                GameSessionManager.Instance.StartNewGame(restaurantSceneName, startSpawnId);
+            }
+            else
+            {
+                LoadRestaurantFallback();
+            }
+        }
+
+        public void OpenSettings()
+        {
             SoundManager.Instance?.PlaySwordSlash();
+            if (GameSettingsMenuUI.Instance != null)
+            {
+                GameSettingsMenuUI.Instance.Open();
+            }
+            else
+            {
+                Debug.LogWarning("[TitleScreenController] Chưa có GameSettingsMenuUI (GameCore) trong TitleScreen!");
+            }
         }
 
         public void ToggleCredits()
         {
-            showCredits = !showCredits;
-            showControls = false;
             SoundManager.Instance?.PlayCoin();
+            if (creditsModal != null)
+            {
+                creditsModal.SetActive(!creditsModal.activeSelf);
+            }
         }
 
         public void QuitGame()
         {
-            Debug.Log("[TitleScreen] Thoát game.");
             Application.Quit();
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #endif
         }
 
-        private void OnGUI()
+        private void LoadRestaurantFallback()
         {
-            // Custom high-contrast pixel art styled GUI
-            GUI.skin.box.fontSize = 14;
-            GUI.skin.button.fontSize = 15;
+            if (SceneTransitionManager.Instance != null)
+                SceneTransitionManager.Instance.LoadScene(restaurantSceneName);
+            else
+                SceneManager.LoadScene(restaurantSceneName);
+        }
 
-            // Flash effect for prompt
-            float alpha = 0.6f + Mathf.PingPong(Time.time * 1.5f, 0.4f);
-            Color origColor = GUI.color;
-
-            // Bottom Prompt
-            if (!showControls && !showCredits)
+        private void RefreshContinueButton()
+        {
+            if (continueButton != null)
             {
-                GUI.color = new Color(1f, 0.85f, 0.3f, alpha);
-                GUIStyle promptStyle = new GUIStyle(GUI.skin.label)
-                {
-                    fontSize = 20,
-                    fontStyle = FontStyle.Bold,
-                    alignment = TextAnchor.MiddleCenter
-                };
-
-                float promptW = 400;
-                float promptH = 40;
-                float promptX = (Screen.width - promptW) / 2f;
-                float promptY = Screen.height - 110;
-
-                GUI.Label(new Rect(promptX, promptY, promptW, promptH), "★ BẤM PHÍM BẤT KỲ ĐỂ VÀO HẦM NGỤC ★", promptStyle);
-                GUI.color = origColor;
-
-                // Quick Navigation Buttons bar at bottom
-                GUILayout.BeginArea(new Rect((Screen.width - 640) / 2f, Screen.height - 65, 640, 45));
-                GUILayout.BeginHorizontal();
-
-                if (GUILayout.Button("⚔ Bắt Đầu (Dungeon)", GUILayout.Height(40)))
-                {
-                    StartGame();
-                }
-
-                if (GUILayout.Button("🏪 Vào Quán Ăn", GUILayout.Height(40)))
-                {
-                    OpenVillage();
-                }
-
-                if (GUILayout.Button("📖 Hướng Dẫn", GUILayout.Height(40)))
-                {
-                    ToggleControls();
-                }
-
-                if (GUILayout.Button("👥 Nhóm Tác Giả", GUILayout.Height(40)))
-                {
-                    ToggleCredits();
-                }
-
-                if (GUILayout.Button("❌ Thoát", GUILayout.Height(40)))
-                {
-                    QuitGame();
-                }
-
-                GUILayout.EndHorizontal();
-                GUILayout.EndArea();
+                continueButton.interactable = GameSessionManager.HasSaveFile;
             }
+        }
 
-            // Controls Modal Popup
-            if (showControls)
-            {
-                float mw = 520;
-                float mh = 360;
-                float mx = (Screen.width - mw) / 2f;
-                float my = (Screen.height - mh) / 2f;
+        // ========================== DỰNG GIAO DIỆN CHUẨN UIKIT HIẾN ==========================
 
-                GUI.Box(new Rect(mx, my, mw, mh), "📖 HƯỚNG DẪN ĐIỀU KHIỂN & LỐI CHƠI");
+        private void BuildTitleUI()
+        {
+            var root = UIKit.Canvas(transform, "TitleScreen_UI_Canvas", 100);
 
-                GUILayout.BeginArea(new Rect(mx + 20, my + 40, mw - 40, mh - 50));
-                
-                GUILayout.Label("🎮 <b>PHÍM DI CHUYỂN:</b> [W, A, S, D]");
-                GUILayout.Label("⚔ <b>TẤN CÔNG NHẸ:</b> Chuột Trái [LMB] hoặc [J]");
-                GUILayout.Label("💥 <b>TẤN CÔNG NẶNG:</b> Chuột Phải [RMB] hoặc [K]");
-                GUILayout.Label("🌀 <b>KỸ NĂNG VŨ KHÍ:</b> [Q] (Lốc xoáy Kiếm / Tên xuyên thấu)");
-                GUILayout.Label("💨 <b>LƯỚT NÉ ĐÒN (Dash):</b> [Space]");
-                GUILayout.Label("🔄 <b>ĐỔI VŨ KHÍ:</b> [Tab] (Kiếm cận chiến ⟷ Cung tầm xa)");
-                GUILayout.Label("💬 <b>TƯƠNG TÁC / NHẬT ĐỒ:</b> [F]");
-                GUILayout.Space(10);
-                GUILayout.Label("🍲 <b>VÒNG LẶP CỐT LÕI:</b>\nSăn quái → Thu thịt & nấm → Nấu ăn bán cho khách → Kiếm vàng nâng cấp!");
+            // Dòng nhắc nhẹ phía trên thanh nút
+            promptLabel = UIKit.Label(root, "Prompt", "SĂN QUÁI  ·  NẤU ĂN  ·  PHÁT TRIỂN NHÀ HÀNG", 22, UIKit.Highlight, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIKit.Place(promptLabel.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 118f), new Vector2(780f, 34f));
 
-                GUILayout.FlexibleSpace();
-                if (GUILayout.Button("ĐÓNG [ESC]", GUILayout.Height(35)))
-                {
-                    showControls = false;
-                }
-                GUILayout.EndArea();
-            }
+            // Thanh 5 nút ở dưới giữa màn hình
+            var bar = UIKit.Panel(root, "ButtonBar", UIKit.Wood);
+            UIKit.Place(bar.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 34f), new Vector2(960f, 72f));
 
-            // Credits Modal Popup
-            if (showCredits)
-            {
-                float mw = 480;
-                float mh = 320;
-                float mx = (Screen.width - mw) / 2f;
-                float my = (Screen.height - mh) / 2f;
+            const float btnW = 176f;
+            const float btnH = 48f;
+            const float gap = 12f;
+            float startX = 16f;
 
-                GUI.Box(new Rect(mx, my, mw, mh), "👥 NHÓM PHÁT TRIỂN DUNGEON EATER");
+            continueButton = UIKit.Button(bar.transform, "ContinueBtn", "TIẾP TỤC", 19, UIKit.ButtonBlue, ContinueGame);
+            UIKit.Place((RectTransform)continueButton.transform, new Vector2(0f, 0.5f), new Vector2(startX, 0f), new Vector2(btnW, btnH));
 
-                GUILayout.BeginArea(new Rect(mx + 20, my + 40, mw - 40, mh - 50));
-                GUILayout.Label("🏛 <b>TRƯỜNG ĐẠI HỌC THỦY LỢI - KHOA CNTT</b>");
-                GUILayout.Label("📚 <b>Môn học:</b> Thiết kế & Phát triển Game (65CNTT)");
-                GUILayout.Label("👨‍🏫 <b>GVHD:</b> Trương Xuân Nam");
-                GUILayout.Space(8);
-                GUILayout.Label("• <b>Nguyễn Văn Hải</b> (2351060441) - Trưởng nhóm");
-                GUILayout.Label("• <b>Nguyễn Minh Hiệp</b> (2351060445) - Thành viên");
-                GUILayout.Label("• <b>Ngô Văn Hiến</b> (2351060444) - Thành viên");
-                GUILayout.Label("• <b>Trần Hữu Hậu</b> (2351060443) - Thành viên");
+            var newGameBtn = UIKit.Button(bar.transform, "NewGameBtn", "CHƠI MỚI", 19, UIKit.ButtonGreen, StartNewGame);
+            UIKit.Place((RectTransform)newGameBtn.transform, new Vector2(0f, 0.5f), new Vector2(startX + (btnW + gap) * 1, 0f), new Vector2(btnW, btnH));
 
-                GUILayout.FlexibleSpace();
-                if (GUILayout.Button("ĐÓNG [ESC]", GUILayout.Height(35)))
-                {
-                    showCredits = false;
-                }
-                GUILayout.EndArea();
-            }
+            var settingsBtn = UIKit.Button(bar.transform, "SettingsBtn", "CÀI ĐẶT", 19, UIKit.ButtonBrown, OpenSettings);
+            UIKit.Place((RectTransform)settingsBtn.transform, new Vector2(0f, 0.5f), new Vector2(startX + (btnW + gap) * 2, 0f), new Vector2(btnW, btnH));
+
+            var creditsBtn = UIKit.Button(bar.transform, "CreditsBtn", "NHÓM TÁC GIẢ", 18, UIKit.ButtonBrown, ToggleCredits);
+            UIKit.Place((RectTransform)creditsBtn.transform, new Vector2(0f, 0.5f), new Vector2(startX + (btnW + gap) * 3, 0f), new Vector2(btnW, btnH));
+
+            var quitBtn = UIKit.Button(bar.transform, "QuitBtn", "THOÁT", 19, UIKit.ButtonRed, QuitGame);
+            UIKit.Place((RectTransform)quitBtn.transform, new Vector2(0f, 0.5f), new Vector2(startX + (btnW + gap) * 4, 0f), new Vector2(btnW, btnH));
+
+            // Modal Nhóm Tác Giả
+            var overlay = UIKit.Box(root, "CreditsOverlay", new Color(0f, 0f, 0f, 0.65f));
+            overlay.raycastTarget = true;
+            UIKit.Stretch(overlay.rectTransform, 0, 0, 0, 0);
+            creditsModal = overlay.gameObject;
+
+            var card = UIKit.Panel(overlay.transform, "CreditsCard", UIKit.Wood).rectTransform;
+            UIKit.Place(card, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(620f, 390f));
+
+            var header = UIKit.Panel(card, "Header", UIKit.WoodDark);
+            UIKit.Place(header.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -14f), new Vector2(588f, 60f));
+            var cTitle = UIKit.Label(header.transform, "Title", "NHÓM PHÁT TRIỂN DUNGEON EATER", 24, UIKit.Highlight, TextAnchor.MiddleLeft, FontStyle.Bold);
+            UIKit.Place(cTitle.rectTransform, new Vector2(0f, 0.5f), new Vector2(18f, 0f), new Vector2(480f, 34f));
+
+            var closeBtn = UIKit.Button(header.transform, "CloseBtn", "X", 22, UIKit.ButtonRed, () => creditsModal.SetActive(false));
+            UIKit.Place((RectTransform)closeBtn.transform, new Vector2(1f, 0.5f), new Vector2(-10f, 0f), new Vector2(42f, 42f));
+
+            var body = UIKit.Panel(card, "Body", UIKit.WoodDark);
+            UIKit.Place(body.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -86f), new Vector2(588f, 224f));
+
+            var info = UIKit.Label(body.transform, "Info",
+                "<b>TRƯỜNG ĐẠI HỌC THỦY LỢI - KHOA CÔNG NGHỆ THÔNG TIN</b>\n" +
+                "Môn học: Thiết kế & Phát triển Game (Lớp 65CNTT)\n" +
+                "GVHD: Trương Xuân Nam\n\n" +
+                "• <b>Nguyễn Văn Hải</b> (2351060441) — Trưởng nhóm\n" +
+                "• <b>Nguyễn Minh Hiệp</b> (2351060445) — Thành viên\n" +
+                "• <b>Ngô Văn Hiến</b> (2351060444) — Thành viên\n" +
+                "• <b>Trần Hữu Hậu</b> (2351060443) — Thành viên",
+                18, UIKit.Text, TextAnchor.UpperLeft);
+            UIKit.Stretch(info.rectTransform, 20, 14, 20, 16);
+
+            var okBtn = UIKit.Button(card, "OkBtn", "ĐÓNG [ESC]", 18, UIKit.ButtonGreen, () => creditsModal.SetActive(false));
+            UIKit.Place((RectTransform)okBtn.transform, new Vector2(0.5f, 0f), new Vector2(0f, 18f), new Vector2(180f, 44f));
+
+            creditsModal.SetActive(false);
         }
     }
 }
-

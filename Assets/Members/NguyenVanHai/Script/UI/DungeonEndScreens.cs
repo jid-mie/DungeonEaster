@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using DungeonEater.Session;
 using NguyenVanHai.Enemies;
 
 namespace NguyenVanHai.UI
@@ -33,7 +34,7 @@ namespace NguyenVanHai.UI
                 player.OnHealthChanged += CheckPlayerDeath;
             }
 
-            BossKingBoarAI.OnBossDefeated += ShowVictoryScreen;
+            BossGwynAI.OnBossDefeated += ShowVictoryScreen;
         }
 
         private void OnDestroy()
@@ -43,7 +44,7 @@ namespace NguyenVanHai.UI
                 player.OnHealthChanged -= CheckPlayerDeath;
             }
 
-            BossKingBoarAI.OnBossDefeated -= ShowVictoryScreen;
+            BossGwynAI.OnBossDefeated -= ShowVictoryScreen;
         }
 
         private void CheckPlayerDeath(float current, float max)
@@ -73,7 +74,12 @@ namespace NguyenVanHai.UI
         public void ReturnToVillage()
         {
             Time.timeScale = 1f;
-            // Kiểm tra xem scene làng có trong BuildSettings không, nếu không thì restart
+            if (GameSessionManager.Instance != null && Application.CanStreamedLevelBeLoaded("Village_Hau"))
+            {
+                GameSessionManager.Instance.TransitionToScene("Village_Hau", "FromDungeon", GameDayPhase.AfternoonBreak);
+                return;
+            }
+
             if (Application.CanStreamedLevelBeLoaded("Village_Hau"))
             {
                 SceneManager.LoadScene("Village_Hau");
@@ -82,6 +88,17 @@ namespace NguyenVanHai.UI
             {
                 SceneManager.LoadScene(SceneManager.GetActiveScene().name);
             }
+        }
+
+        public void ReturnToVillageAfterDeath()
+        {
+            Time.timeScale = 1f;
+            if (GameSessionManager.Instance != null && Application.CanStreamedLevelBeLoaded("Village_Hau"))
+            {
+                GameSessionManager.Instance.HandleDungeonDeath("Village_Hau", "FromDungeon");
+                return;
+            }
+            ReturnToVillage();
         }
 
         private void BuildEndScreensUI()
@@ -110,18 +127,26 @@ namespace NguyenVanHai.UI
             cardImg.color = new Color(0.15f, 0.05f, 0.05f, 0.95f);
 
             var goTitle = CreateRect("Title", goCard.transform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, -40f), new Vector2(0f, 60f));
-            AddText(goTitle, "☠️ BẠN ĐÃ TỬ TRẬN", font, 36, new Color(1f, 0.25f, 0.25f), TextAnchor.MiddleCenter);
+            AddText(goTitle, "BẠN ĐÃ TỬ TRẬN", font, 36, new Color(1f, 0.25f, 0.25f), TextAnchor.MiddleCenter);
 
             var goDesc = CreateRect("Desc", goCard.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 20f), new Vector2(500f, 80f));
             AddText(goDesc, "Bạn đã kiệt sức trong ngục tối.\n<size=15>50% số nguyên liệu thu thập được trong lượt thám hiểm này đã bị thất lạc.</size>", font, 18, new Color(0.85f, 0.85f, 0.85f), TextAnchor.MiddleCenter);
 
-            var retryBtnGo = CreateRect("RetryBtn", goCard.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 50f), new Vector2(220f, 55f));
+            var retryBtnGo = CreateRect("RetryBtn", goCard.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-120f, 50f), new Vector2(200f, 55f));
             var retryImg = retryBtnGo.AddComponent<Image>();
             retryImg.color = new Color(0.65f, 0.15f, 0.15f, 1f);
             var retryBtn = retryBtnGo.AddComponent<Button>();
             retryBtn.onClick.AddListener(RestartScene);
             var retryTxtGo = CreateRect("Text", retryBtnGo.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            AddText(retryTxtGo, "🔄 Thử lại màn", font, 20, Color.white, TextAnchor.MiddleCenter);
+            AddText(retryTxtGo, "Thử lại màn", font, 20, Color.white, TextAnchor.MiddleCenter);
+
+            var wakeVillageBtnGo = CreateRect("WakeVillageBtn", goCard.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(120f, 50f), new Vector2(210f, 55f));
+            var wakeImg = wakeVillageBtnGo.AddComponent<Image>();
+            wakeImg.color = new Color(0.2f, 0.45f, 0.75f, 1f);
+            var wakeBtn = wakeVillageBtnGo.AddComponent<Button>();
+            wakeBtn.onClick.AddListener(ReturnToVillageAfterDeath);
+            var wakeTxtGo = CreateRect("Text", wakeVillageBtnGo.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            AddText(wakeTxtGo, "Tỉnh dậy ở Làng", font, 19, Color.white, TextAnchor.MiddleCenter);
 
             gameOverPanel.SetActive(false);
 
@@ -135,10 +160,10 @@ namespace NguyenVanHai.UI
             vicCardImg.color = new Color(0.08f, 0.18f, 0.1f, 0.95f);
 
             var vicTitle = CreateRect("Title", vicCard.transform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, -40f), new Vector2(0f, 60f));
-            AddText(vicTitle, "🏆 CHIẾN THẮNG BÁ CHỦ ĐẦM LẦY!", font, 32, new Color(1f, 0.85f, 0.3f), TextAnchor.MiddleCenter);
+            AddText(vicTitle, "CHIẾN THẮNG THẦN SÁNG TẠO GWYN!", font, 30, new Color(1f, 0.85f, 0.3f), TextAnchor.MiddleCenter);
 
             var vicDesc = CreateRect("Desc", vicCard.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 30f), new Vector2(550f, 100f));
-            AddText(vicDesc, "King Boar đã bị khuất phục!\n<b>Nhận được: 1x Nạc vai heo rừng (Nguyên liệu Boss)</b>\n<size=15>Bây giờ bạn có thể mang nguyên liệu quý này về nhà hàng để sáng tạo món ăn huyền thoại.</size>", font, 18, Color.white, TextAnchor.MiddleCenter);
+            AddText(vicDesc, "Gwyn đã bị đánh bại!\n<b>Nhận được: 1x Hạt nhân Sinh Mệnh (Huyền thoại)</b>\n<size=15>Mang nguyên liệu quý này về nhà hàng để chế biến Canh Khởi Nguyên.</size>", font, 18, Color.white, TextAnchor.MiddleCenter);
 
             var playAgainBtnGo = CreateRect("PlayAgainBtn", vicCard.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-120f, 50f), new Vector2(200f, 55f));
             var paImg = playAgainBtnGo.AddComponent<Image>();
@@ -146,7 +171,7 @@ namespace NguyenVanHai.UI
             var paBtn = playAgainBtnGo.AddComponent<Button>();
             paBtn.onClick.AddListener(RestartScene);
             var paTxtGo = CreateRect("Text", playAgainBtnGo.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            AddText(paTxtGo, "🔄 Chơi lại", font, 18, Color.white, TextAnchor.MiddleCenter);
+            AddText(paTxtGo, "Chơi lại", font, 18, Color.white, TextAnchor.MiddleCenter);
 
             var villageBtnGo = CreateRect("VillageBtn", vicCard.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(120f, 50f), new Vector2(200f, 55f));
             var vilImg = villageBtnGo.AddComponent<Image>();
@@ -154,7 +179,7 @@ namespace NguyenVanHai.UI
             var vilBtn = villageBtnGo.AddComponent<Button>();
             vilBtn.onClick.AddListener(ReturnToVillage);
             var vilTxtGo = CreateRect("Text", villageBtnGo.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            AddText(vilTxtGo, "🏡 Về Làng", font, 18, Color.white, TextAnchor.MiddleCenter);
+            AddText(vilTxtGo, "Về Làng", font, 18, Color.white, TextAnchor.MiddleCenter);
 
             victoryPanel.SetActive(false);
         }

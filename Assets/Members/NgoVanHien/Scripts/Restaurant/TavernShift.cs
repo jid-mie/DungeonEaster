@@ -78,13 +78,28 @@ namespace DungeonEater.Tavern
             timeLeft = config.durationSeconds;
             spawnTimer = config.firstCustomerDelay;
             SpawnedCount = ServedCount = AngryCount = EarnedGold = EarnedReputation = 0;
+            if (DungeonEater.Session.GameSessionManager.Instance != null)
+            {
+                DungeonEater.Session.GameSessionManager.Instance.SetPhase(DungeonEater.Session.GameDayPhase.RestaurantShift);
+            }
             if (TavernUI.Instance != null) TavernUI.Instance.ShowToast("Quán mở cửa! Ca phục vụ bắt đầu.", TavernUI.ColorGood);
             OnStatsChanged?.Invoke();
+        }
+
+        /// <summary>Đóng cửa quán sớm (gọi từ Quầy thanh toán): ngừng đón khách mới và kết thúc ca sang Buổi Tối.</summary>
+        public void CloseShopEarly()
+        {
+            if (!IsRunning) return;
+            EndShift();
         }
 
         private void EndShift()
         {
             IsRunning = false;
+            if (DungeonEater.Session.GameSessionManager.Instance != null)
+            {
+                DungeonEater.Session.GameSessionManager.Instance.SetPhase(DungeonEater.Session.GameDayPhase.NightBreak);
+            }
             if (TavernUI.Instance != null)
             {
                 TavernUI.Instance.ShowToast(
