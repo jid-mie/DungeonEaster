@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using DungeonEater.TranHuuHau.Data;
 using DungeonEater.TranHuuHau.UI;
@@ -30,6 +31,7 @@ namespace DungeonEater.TranHuuHau.NPC
         private float bobTimer = 0f;
         private bool isPlayerInRange = false;
         private TextMesh nameplate;
+        private TextMesh nameplateShadow;
 
         public string NpcName => npcName;
         public string RoleTitle => roleTitle;
@@ -80,8 +82,9 @@ namespace DungeonEater.TranHuuHau.NPC
 
             if (nameplate != null)
             {
-                nameplate.characterSize = 0.045f;
-                nameplate.fontSize = 26;
+                // Font size lớn + characterSize nhỏ để chữ to hơn mà vẫn nét (không bị nhoè khi phóng to)
+                nameplate.characterSize = 0.04f;
+                nameplate.fontSize = 48;
                 nameplate.alignment = TextAlignment.Center;
                 nameplate.anchor = TextAnchor.LowerCenter;
                 nameplate.color = Color.white;
@@ -98,6 +101,8 @@ namespace DungeonEater.TranHuuHau.NPC
                     headY = (spriteRenderer.sprite.rect.height / (spriteRenderer.sprite.pixelsPerUnit * 2f)) + 0.35f;
                 }
                 nameplate.transform.localPosition = new Vector3(0f, headY, 0f);
+
+                SetupNameplateShadow();
             }
 
             UpdateNameplateVisual();
@@ -113,7 +118,41 @@ namespace DungeonEater.TranHuuHau.NPC
             }
             else
             {
-                nameplate.text = $"<b>{npcName}</b>\n<color=#fef08a><size=18>{roleTitle}</size></color>";
+                nameplate.text = $"<b>{npcName}</b>\n<color=#fef08a><size=38>{roleTitle}</size></color>";
+            }
+
+            if (nameplateShadow != null)
+            {
+                // Bóng chữ dùng cùng nội dung nhưng bỏ tag màu để luôn là màu đen
+                nameplateShadow.text = Regex.Replace(nameplate.text, @"</?color[^>]*>", string.Empty);
+            }
+        }
+
+        /// <summary>
+        /// Tạo bóng chữ màu đen phía sau bảng tên để đọc được trên nền cây/cỏ sáng.
+        /// </summary>
+        private void SetupNameplateShadow()
+        {
+            if (nameplateShadow != null) return;
+
+            var shadowGo = new GameObject("NameplateShadow");
+            shadowGo.transform.SetParent(nameplate.transform, false);
+            shadowGo.transform.localPosition = new Vector3(0.035f, -0.035f, 0.01f);
+            nameplateShadow = shadowGo.AddComponent<TextMesh>();
+            nameplateShadow.font = nameplate.font;
+            nameplateShadow.characterSize = nameplate.characterSize;
+            nameplateShadow.fontSize = nameplate.fontSize;
+            nameplateShadow.alignment = nameplate.alignment;
+            nameplateShadow.anchor = nameplate.anchor;
+            nameplateShadow.color = new Color(0f, 0f, 0f, 0.85f);
+
+            var srcMr = nameplate.GetComponent<MeshRenderer>();
+            var mr = shadowGo.GetComponent<MeshRenderer>();
+            if (srcMr != null && mr != null)
+            {
+                if (srcMr.sharedMaterial != null) mr.sharedMaterial = srcMr.sharedMaterial;
+                mr.sortingLayerID = srcMr.sortingLayerID;
+                mr.sortingOrder = srcMr.sortingOrder - 1;
             }
         }
 
