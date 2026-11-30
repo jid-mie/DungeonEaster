@@ -1,0 +1,576 @@
+fileFormatVersion: 2
+guid: 90a8fb1aa6561274da7510acb2bcc751
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.01648}
+  spritePixelsToUnits: 53.21
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Down_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 364
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf2d6518fee9b40d2668a3b5b927616
+      internalID: -2253707854674647207
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Down_1
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 364
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dc5d38d160308d699f148a58c40dba6
+      internalID: -6056318185662035043
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Down_2
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 364
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a420296da993921c627cd69da1b5a2a3
+      internalID: -1044908931374317028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Down_3
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 364
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47ddeb2c585a0722068f52ac5ff6427e
+      internalID: 6633740605895758331
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Down_4
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 364
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aea02648f2089d89ef7d0265678b904f
+      internalID: -4166759006042654277
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Down_5
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 364
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34ae4165331500b4fece239e87d161bc
+      internalID: 549350446869669030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Down_6
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 364
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33ca92a2b6a3b94591552631e414a4fa
+      internalID: 2866109421045687355
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Up_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 182
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5c506b7692f3aefdbce5c5c44c4e0f8
+      internalID: 7827863495564590282
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Up_1
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 182
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a2cf6ac25242ea48277005b0e5f0ccd
+      internalID: 3699511147547438779
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Up_2
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 182
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6798baf31b2659e224267b94bc529633
+      internalID: 1781349488560407462
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Up_3
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 182
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d168d41281b7fc86b98c501bfc9323b
+      internalID: -1308034903735343965
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Up_4
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 182
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e24e99afa75fb5cb9a1ba79156c976f
+      internalID: -7796465201573771702
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Up_5
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 182
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da0fd294be4032497c7551a013f3cf0b
+      internalID: -5907482474371320330
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Up_6
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 182
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 167de325945ce22260a79228c30d424e
+      internalID: -2548200933374750586
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Side_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a2690c8d5bb20aeae38b329d407d59
+      internalID: -7488751865515896564
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Side_1
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 0
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd5f7782b99275011d822429eff29404
+      internalID: 5343062611779257937
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Side_2
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 0
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7871ad5bb1eed2be5f5ffdb9b022230
+      internalID: 1887492784617825469
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Side_3
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 0
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3ac93e784b15e5b94c13682d1a5e33d
+      internalID: -686434652557068329
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Side_4
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 0
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 563926f5088acde793cc15c4c4902755
+      internalID: 8810587726415050834
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Side_5
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 0
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b212014d34021cd890d2a68ee10051f
+      internalID: -4171439418788729746
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Traveler_Walk_Side_6
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 0
+        width: 124
+        height: 182
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e04446a741597df1b827435d5544006d
+      internalID: 375620110166322516
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      NPC_Traveler_Walk_Down_0: -2253707854674647207
+      NPC_Traveler_Walk_Down_1: -6056318185662035043
+      NPC_Traveler_Walk_Down_2: -1044908931374317028
+      NPC_Traveler_Walk_Down_3: 6633740605895758331
+      NPC_Traveler_Walk_Down_4: -4166759006042654277
+      NPC_Traveler_Walk_Down_5: 549350446869669030
+      NPC_Traveler_Walk_Down_6: 2866109421045687355
+      NPC_Traveler_Walk_Up_0: 7827863495564590282
+      NPC_Traveler_Walk_Up_1: 3699511147547438779
+      NPC_Traveler_Walk_Up_2: 1781349488560407462
+      NPC_Traveler_Walk_Up_3: -1308034903735343965
+      NPC_Traveler_Walk_Up_4: -7796465201573771702
+      NPC_Traveler_Walk_Up_5: -5907482474371320330
+      NPC_Traveler_Walk_Up_6: -2548200933374750586
+      NPC_Traveler_Walk_Side_0: -7488751865515896564
+      NPC_Traveler_Walk_Side_1: 5343062611779257937
+      NPC_Traveler_Walk_Side_2: 1887492784617825469
+      NPC_Traveler_Walk_Side_3: -686434652557068329
+      NPC_Traveler_Walk_Side_4: 8810587726415050834
+      NPC_Traveler_Walk_Side_5: -4171439418788729746
+      NPC_Traveler_Walk_Side_6: 375620110166322516
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

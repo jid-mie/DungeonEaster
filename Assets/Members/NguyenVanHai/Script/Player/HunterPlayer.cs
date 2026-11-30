@@ -64,6 +64,10 @@ public class HunterPlayer : MonoBehaviour
     [Tooltip("Thời gian hồi giữa 2 lần Dash")]
     [SerializeField] private float dashCooldown = 0.4f;
 
+    /// <summary>Cutscene mở đầu (TranHuuHau.Prologue): khóa từng vũ khí cho tới khi người chơi nhặt lên. Mặc định mở.</summary>
+    public static bool SwordUnlocked = true;
+    public static bool BowUnlocked = true;
+
     [Header("--- Hệ thống Vũ khí & Tấn công ---")]
     [SerializeField] private WeaponType currentWeapon = WeaponType.Sword;
     [Tooltip("LayerMask của kẻ địch để gây sát thương")]
@@ -311,7 +315,7 @@ public class HunterPlayer : MonoBehaviour
         }
 
         // 3. Đổi vũ khí (Phím Q)
-        if (Input.GetKeyDown(KeyCode.Q) && combatState == HunterCombatState.Normal)
+        if (Input.GetKeyDown(KeyCode.Q) && combatState == HunterCombatState.Normal && SwordUnlocked && BowUnlocked)
         {
             SwapWeapon();
         }
@@ -335,6 +339,8 @@ public class HunterPlayer : MonoBehaviour
     private void HandleCombatActions()
     {
         if (combatState != HunterCombatState.Normal && combatState != HunterCombatState.ChargingBow) return;
+        // Cutscene mở đầu: chưa nhặt vũ khí nào thì chưa tấn công được
+        if (currentWeapon == WeaponType.Sword ? !SwordUnlocked : !BowUnlocked) return;
 
         // Light Attack: Chuột trái (LMB) hoặc phím J
         if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.J))
@@ -483,7 +489,8 @@ public class HunterPlayer : MonoBehaviour
         TriggerAttackAnimation();
 
         // Gây sát thương theo combo hit
-        float damage = swordLightDamage + (comboIndex - 1) * 5f;
+        // Nâng cấp Kiếm (Bảng 7.5): nhân hệ số theo cấp hiện tại
+        float damage = (swordLightDamage + (comboIndex - 1) * 5f) * DungeonEater.TranHuuHau.Upgrade.UpgradeSystem.SwordLightMultiplier;
         DealMeleeDamage(swordAttackRange, damage, swordArcAngle);
 
         StartCoroutine(ResetAttackState(0.25f));
@@ -495,7 +502,7 @@ public class HunterPlayer : MonoBehaviour
         TriggerAttackAnimation();
 
         // Cleave quét hình bán nguyệt rộng hơn, sát thương lớn
-        DealMeleeDamage(swordAttackRange * 1.35f, swordHeavyDamage, 200f);
+        DealMeleeDamage(swordAttackRange * 1.35f, swordHeavyDamage * DungeonEater.TranHuuHau.Upgrade.UpgradeSystem.SwordHeavyMultiplier, 200f);
 
         StartCoroutine(ResetAttackState(0.45f));
     }
@@ -511,7 +518,7 @@ public class HunterPlayer : MonoBehaviour
             : Physics2D.OverlapCircleAll(transform.position, swordAttackRange * 1.5f);
         foreach (var hit in hits)
         {
-            ApplyDamageToTarget(hit, swordSkillDamage);
+            ApplyDamageToTarget(hit, swordSkillDamage * DungeonEater.TranHuuHau.Upgrade.UpgradeSystem.SwordSkillMultiplier);
         }
 
         StartCoroutine(ResetAttackState(0.5f));
@@ -540,7 +547,7 @@ public class HunterPlayer : MonoBehaviour
         UpdateAnimator(shootDir, false); // Quay người theo hướng ngắm chuột, không vung kiếm
 
         var cfg = NguyenVanHai.Data.DungeonCombatDatabase.GetPlayerConfig();
-        float quickDmg = cfg != null ? cfg.bowQuickDamage : 15f;
+        float quickDmg = (cfg != null ? cfg.bowQuickDamage : 15f) * DungeonEater.TranHuuHau.Upgrade.UpgradeSystem.BowLightMultiplier;
 
         SpawnArrow(shootDir, arrowSpeed, quickDmg, false);
         StartCoroutine(ResetAttackState(0.3f));
@@ -558,7 +565,7 @@ public class HunterPlayer : MonoBehaviour
         float maxChargeDmg = cfg != null ? cfg.bowChargeMaxDamage : 50f;
 
         float chargeRatio = Mathf.Clamp01(chargeTime / maxChargeTime);
-        float damage = Mathf.Lerp(minChargeDmg, maxChargeDmg, chargeRatio);
+        float damage = Mathf.Lerp(minChargeDmg, maxChargeDmg, chargeRatio) * DungeonEater.TranHuuHau.Upgrade.UpgradeSystem.BowChargeMultiplier;
         float speed = Mathf.Lerp(arrowSpeed, arrowSpeed * 1.5f, chargeRatio);
 
         SpawnArrow(shootDir, speed, damage, chargeRatio >= 0.8f);
@@ -573,7 +580,7 @@ public class HunterPlayer : MonoBehaviour
         UpdateAnimator(shootDir, false); // Quay người theo hướng ngắm chuột, không vung kiếm
 
         var cfg = NguyenVanHai.Data.DungeonCombatDatabase.GetPlayerConfig();
-        float skillDmg = cfg != null ? cfg.bowSkillDamage : 40f;
+        float skillDmg = (cfg != null ? cfg.bowSkillDamage : 40f) * DungeonEater.TranHuuHau.Upgrade.UpgradeSystem.BowSkillMultiplier;
 
         // Mũi tên phép xuyên thấu
         SpawnArrow(shootDir, arrowSpeed * 1.4f, skillDmg, true);

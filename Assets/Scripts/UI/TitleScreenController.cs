@@ -70,7 +70,8 @@ namespace DungeonEater.UI
             SoundManager.Instance?.PlayCook();
             if (GameSessionManager.Instance != null)
             {
-                GameSessionManager.Instance.StartNewGame(restaurantSceneName, startSpawnId);
+                // Chơi mới: bắt đầu bằng cutscene mở đầu trong hầm ngục (tỉnh dậy → nhặt vũ khí → ra làng → nhận quán)
+                DungeonEater.TranHuuHau.Prologue.PrologueDirector.StartNewGameWithPrologue();
             }
             else
             {

@@ -1,0 +1,576 @@
+fileFormatVersion: 2
+guid: 98d826bf5e15b37e66061407657ea5a6
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.01596}
+  spritePixelsToUnits: 54.52
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Down_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 376
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d57c39d57abc506ef0acacfe84f95d
+      internalID: -1997215632998677952
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Down_1
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 376
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c69bbc09d25590d598d0ddeb55da3a1
+      internalID: -3034093695202102686
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Down_2
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 376
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8e53dccd6205b041cd5a13b1a7a9d45
+      internalID: -4009583516925223485
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Down_3
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 376
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 319ef82b7f303c31e7e0823d34f20a81
+      internalID: 5786754333002742758
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Down_4
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 376
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce4d370bf9604e97d66eea4efa8f820e
+      internalID: -5618692102396582706
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Down_5
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 376
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5643c885fe358c3069a4e6a4e0cc38d4
+      internalID: 6527043057137241835
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Down_6
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 376
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca1536c8cd99c97cb31982fc71518f0b
+      internalID: 8318973456710128043
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Up_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 188
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a49427f86076f0fe3a7096d7b4741c1
+      internalID: -660633611872942837
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Up_1
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 188
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9eb8ada18d707be631ba1cb9dd16fbd
+      internalID: 4576944428516230787
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Up_2
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 188
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3abc883e40690ba22ae255e094277603
+      internalID: -5352662261085365535
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Up_3
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 188
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd69086a5cd17555fb1ee10b90698bf3
+      internalID: 6651416168615008578
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Up_4
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 188
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e4465c9f8198c2b70296641658c266a
+      internalID: -5569258216290550719
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Up_5
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 188
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a34433078141a1d566db780135eae72
+      internalID: -6925000405135460778
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Up_6
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 188
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b67a6179c01156697f628bb3c352361
+      internalID: 96273787130060114
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Side_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba345eb401e2733160f4aafc4c17dc91
+      internalID: -493290160796389541
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Side_1
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 0
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8022bdcc8e1beedd43cc01b31d66a70
+      internalID: -7520786683488900047
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Side_2
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 0
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0da343b315dcc3631c8dcf74e33cc3b8
+      internalID: 9205621270267509585
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Side_3
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 0
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec921e96a33e496c59b5df9b3ceb52ba
+      internalID: -5568746049766592641
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Side_4
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 0
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff63a6c0baa44a628f1ea8705c614b90
+      internalID: 1212383806819598291
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Side_5
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 0
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95531e3ebbc57c11173804d558e2d1b2
+      internalID: -229043228230332449
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Adventurer_Walk_Side_6
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 0
+        width: 116
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01596}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c88bc2c41448f3361ebc50de7e17c0e8
+      internalID: -4570557890482645790
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      NPC_Adventurer_Walk_Down_0: -1997215632998677952
+      NPC_Adventurer_Walk_Down_1: -3034093695202102686
+      NPC_Adventurer_Walk_Down_2: -4009583516925223485
+      NPC_Adventurer_Walk_Down_3: 5786754333002742758
+      NPC_Adventurer_Walk_Down_4: -5618692102396582706
+      NPC_Adventurer_Walk_Down_5: 6527043057137241835
+      NPC_Adventurer_Walk_Down_6: 8318973456710128043
+      NPC_Adventurer_Walk_Up_0: -660633611872942837
+      NPC_Adventurer_Walk_Up_1: 4576944428516230787
+      NPC_Adventurer_Walk_Up_2: -5352662261085365535
+      NPC_Adventurer_Walk_Up_3: 6651416168615008578
+      NPC_Adventurer_Walk_Up_4: -5569258216290550719
+      NPC_Adventurer_Walk_Up_5: -6925000405135460778
+      NPC_Adventurer_Walk_Up_6: 96273787130060114
+      NPC_Adventurer_Walk_Side_0: -493290160796389541
+      NPC_Adventurer_Walk_Side_1: -7520786683488900047
+      NPC_Adventurer_Walk_Side_2: 9205621270267509585
+      NPC_Adventurer_Walk_Side_3: -5568746049766592641
+      NPC_Adventurer_Walk_Side_4: 1212383806819598291
+      NPC_Adventurer_Walk_Side_5: -229043228230332449
+      NPC_Adventurer_Walk_Side_6: -4570557890482645790
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

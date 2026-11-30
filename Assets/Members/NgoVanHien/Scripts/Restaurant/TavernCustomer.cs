@@ -158,7 +158,8 @@ namespace DungeonEater.Tavern
                     break;
 
                 case CustomerState.Waiting:
-                    patienceLeft -= Time.deltaTime;
+                    // Nâng cấp nội thất (Bảng 7.6): Bàn ghế / Quầy thu ngân / Không gian quán làm kiên nhẫn tụt chậm hơn
+                    patienceLeft -= Time.deltaTime * DungeonEater.TranHuuHau.Upgrade.UpgradeSystem.WaitingPatienceDrainMultiplier(IsMerchant);
                     bubble.SetPatience(PatienceRatio);
                     if (patienceLeft <= 0f) LeaveAngry();
                     break;
@@ -318,8 +319,15 @@ namespace DungeonEater.Tavern
             return outcome;
         }
 
+        private bool IsMerchant => profile != null && !string.IsNullOrEmpty(profile.displayName)
+            && (profile.displayName.IndexOf("Thương nhân", System.StringComparison.OrdinalIgnoreCase) >= 0
+                || profile.displayName.IndexOf("Merchant", System.StringComparison.OrdinalIgnoreCase) >= 0);
+
         private void LeaveAngry()
         {
+            // Nâng cấp nội thất (Bảng 7.6): Lò nướng / Quầy thu ngân giảm Danh tiếng bị trừ khi khách bỏ về
+            int basePenalty = angryReputationPenalty;
+            angryReputationPenalty = Mathf.RoundToInt(basePenalty * DungeonEater.TranHuuHau.Upgrade.UpgradeSystem.AngryPenaltyMultiplier);
             if (PlayerWallet.Instance != null) PlayerWallet.Instance.AddReputation(-angryReputationPenalty);
 
             var sound = DungeonEater.Core.SoundManager.Instance;

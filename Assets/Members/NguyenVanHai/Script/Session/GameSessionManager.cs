@@ -58,6 +58,19 @@ namespace DungeonEater.Session
 
         public List<SessionItemSlot> bagSlots = new List<SessionItemSlot>();
         public List<SessionItemSlot> quickSlots = new List<SessionItemSlot>();
+
+        // Hệ thống nâng cấp (Dungeon Eater.md mục 7.5 & 7.6) — đọc/ghi qua TranHuuHau.Upgrade.UpgradeSystem
+        public int swordLevel = 1;
+        public int bowLevel = 1;
+        public int tableLevel = 1;
+        public int ovenLevel = 1;
+        public int cashierLevel = 1;
+        public int spaceLevel = 1;
+        public List<int> defeatedBossFloors = new List<int>();
+
+        // Cutscene mở đầu (TranHuuHau.Prologue.PrologueDirector). Mặc định true để save cũ không phải xem lại.
+        public bool prologueCompleted = true;
+        public int prologueStage = 0;
     }
 
     /// <summary>

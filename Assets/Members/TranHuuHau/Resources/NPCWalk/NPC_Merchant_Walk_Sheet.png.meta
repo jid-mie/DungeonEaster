@@ -1,0 +1,576 @@
+fileFormatVersion: 2
+guid: 365379957d062005b5c1092c95225a5e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.01852}
+  spritePixelsToUnits: 48.59
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Down_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0111e238b355f9a69e15e9c11075a7da
+      internalID: 1734031339952477992
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Down_1
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 324
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ae3e54937cff38877f455c7a5ff326
+      internalID: -1296572454955223511
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Down_2
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 324
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6f52ce6b7cca1d6ce3cefe9f0c9cee9
+      internalID: 8683058153540438774
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Down_3
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 324
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e72c80fa91b53c214c97db6dc895c687
+      internalID: -5193603791146540084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Down_4
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 324
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a3cd29e56e7202c4aa189e0995fd531
+      internalID: -8215910955739937765
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Down_5
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 324
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db42f60b0d16a2fbbaf3ba87b2177e8c
+      internalID: -90686926577160260
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Down_6
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 324
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83bcb860a6f840a52eaf46403148b04d
+      internalID: -744397865596058213
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Up_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 162
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 536e743d9406713c22a784b78b1b1571
+      internalID: 5031926104247006740
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Up_1
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 162
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeda77096b5359276ff347f8e6711307
+      internalID: 1059000303840340391
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Up_2
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 162
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13a008088ccef46f9a2a6c1acb2e4234
+      internalID: -4104610163846408440
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Up_3
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 162
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 426b6c3fbc0e9de236cd2371cc9957de
+      internalID: -8767143624225347679
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Up_4
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 162
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e6c7ede51d0ce4ecdfd0cb165580a57
+      internalID: -9033995551296282529
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Up_5
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 162
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01bc8f455b3fc7398846bd72fee6e0ee
+      internalID: 2409727950497200666
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Up_6
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 162
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7b9cf78c83d31b737bd979d7cfa5629
+      internalID: 9206608091081841421
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Side_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b20ca717428140966ee0b5d709f68df8
+      internalID: 1281015195782608063
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Side_1
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 0
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57fbd5a1e3fb13af4771bee49628c6de
+      internalID: -2601006714868429747
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Side_2
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 0
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26ff051f3db09f712778f148e4000726
+      internalID: 2608105282950359024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Side_3
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 0
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f74a13c3b9a1ac6630a6d2b5de7861f
+      internalID: 4299542702287394818
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Side_4
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 0
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7778fe4958e974776502ec39370f5bef
+      internalID: -932277226435099883
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Side_5
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 0
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbbc906a552b0a8d468feb4c1d6f20f7
+      internalID: 4602261454509066210
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Merchant_Walk_Side_6
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 0
+        width: 114
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f2c26ba9de53849c4f2cc633a9783b9
+      internalID: 6739739293526220886
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      NPC_Merchant_Walk_Down_0: 1734031339952477992
+      NPC_Merchant_Walk_Down_1: -1296572454955223511
+      NPC_Merchant_Walk_Down_2: 8683058153540438774
+      NPC_Merchant_Walk_Down_3: -5193603791146540084
+      NPC_Merchant_Walk_Down_4: -8215910955739937765
+      NPC_Merchant_Walk_Down_5: -90686926577160260
+      NPC_Merchant_Walk_Down_6: -744397865596058213
+      NPC_Merchant_Walk_Up_0: 5031926104247006740
+      NPC_Merchant_Walk_Up_1: 1059000303840340391
+      NPC_Merchant_Walk_Up_2: -4104610163846408440
+      NPC_Merchant_Walk_Up_3: -8767143624225347679
+      NPC_Merchant_Walk_Up_4: -9033995551296282529
+      NPC_Merchant_Walk_Up_5: 2409727950497200666
+      NPC_Merchant_Walk_Up_6: 9206608091081841421
+      NPC_Merchant_Walk_Side_0: 1281015195782608063
+      NPC_Merchant_Walk_Side_1: -2601006714868429747
+      NPC_Merchant_Walk_Side_2: 2608105282950359024
+      NPC_Merchant_Walk_Side_3: 4299542702287394818
+      NPC_Merchant_Walk_Side_4: -932277226435099883
+      NPC_Merchant_Walk_Side_5: 4602261454509066210
+      NPC_Merchant_Walk_Side_6: 6739739293526220886
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

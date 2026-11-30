@@ -22,6 +22,19 @@ namespace DungeonEater.TranHuuHau.NPC
         public bool IsPlayerInRange => isPlayerInRange;
         public string PromptText => promptText;
 
+        /// <summary>
+        /// Trả về vùng tiệm đang có người chơi ở gần (scene có thể có nhiều vùng: nhà, cửa, lối vào), hoặc null.
+        /// Dùng thay cho FindObjectOfType vốn chỉ lấy ngẫu nhiên 1 vùng.
+        /// </summary>
+        public static ElderHouseTrigger FindInRange()
+        {
+            foreach (var trigger in FindObjectsOfType<ElderHouseTrigger>())
+            {
+                if (trigger.IsPlayerInRange) return trigger;
+            }
+            return null;
+        }
+
         private void Start()
         {
             FindPlayer();
@@ -53,6 +66,24 @@ namespace DungeonEater.TranHuuHau.NPC
             else
             {
                 nameplate = npGo.GetComponent<TextMesh>();
+            }
+
+            // Nhà Trưởng làng có nhiều vùng tương tác (nhà, cửa, lối vào) — chỉ vùng đầu tiên hiện biển tên,
+            // tránh 3 biển chồng lên nhau trôi ra giữa đường.
+            var siblings = transform.root.GetComponentsInChildren<ElderHouseTrigger>();
+            if (siblings.Length > 0 && siblings[0] != this)
+            {
+                if (nameplate != null) nameplate.gameObject.SetActive(false);
+                nameplate = null;
+                return;
+            }
+
+            // Đặt biển tên nằm trên phần mái của ngôi nhà (theo kích thước sprite thật), không lơ lửng ra ngoài đường
+            var houseRenderer = GetComponentInParent<SpriteRenderer>();
+            if (nameplate != null && houseRenderer != null && houseRenderer.sprite != null)
+            {
+                Bounds b = houseRenderer.bounds;
+                nameplate.transform.position = new Vector3(b.center.x, b.center.y + b.extents.y * 0.3f, nameplate.transform.position.z);
             }
 
             UpdateNameplateVisual();
@@ -119,6 +150,13 @@ namespace DungeonEater.TranHuuHau.NPC
 
         public void Interact()
         {
+            // Đang chạy cutscene mở đầu: tiệm chưa mở cửa
+            if (Prologue.PrologueDirector.IsActive)
+            {
+                Prologue.PrologueOverlayUI.Ensure().Toast("Tiệm Tiếp Tế", "Cửa tiệm đóng im ỉm... Có lẽ chủ tiệm đang đi đâu đó trong làng.");
+                return;
+            }
+
             if (VillageShopUI.Instance != null)
             {
                 VillageShopUI.Instance.OpenShop();

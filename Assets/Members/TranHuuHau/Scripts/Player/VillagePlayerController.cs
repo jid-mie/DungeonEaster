@@ -195,7 +195,8 @@ namespace DungeonEater.TranHuuHau.Player
             // Kiểm tra xem có giao diện nào đang mở không
             bool isUIActive = (VillageDialogueUI.Instance != null && VillageDialogueUI.Instance.IsOpen) ||
                               (VillageShopUI.Instance != null && VillageShopUI.Instance.IsOpen) ||
-                              (VillageInventoryUI.Instance != null && VillageInventoryUI.Instance.IsOpen);
+                              (VillageInventoryUI.Instance != null && VillageInventoryUI.Instance.IsOpen) ||
+                              (Upgrade.UpgradeWorkshopUI.Instance != null && Upgrade.UpgradeWorkshopUI.Instance.IsOpen);
 
             canMove = !isUIActive;
 
@@ -323,7 +324,7 @@ namespace DungeonEater.TranHuuHau.Player
         private void TryInteractNearest()
         {
             // 1. Kiểm tra nhà Trưởng làng
-            var elderTrigger = FindObjectOfType<ElderHouseTrigger>();
+            var elderTrigger = ElderHouseTrigger.FindInRange();
             if (elderTrigger != null && elderTrigger.IsPlayerInRange)
             {
                 elderTrigger.Interact();
