@@ -7,7 +7,11 @@ namespace DungeonEater.Tavern
     /// Bàn ăn: giữ chỗ cho 1 khách, hiển thị đĩa món lên mặt bàn khi phục vụ (README mục 5),
     /// và là điểm tương tác (phím F) để mở hòm đồ chọn món giao cho khách.
     /// Gắn lên GameObject bàn có Collider2D ở layer Interactable.
+    /// Liên kết: TavernShift chỉ spawn khách khi có bàn IsFree; TavernCustomer gọi Reserve khi được tạo
+    /// và Release khi bắt đầu ra về / bị hủy; tương tác F theo trạng thái khách sẽ mở TavernUI.OpenServe.
     /// </summary>
+    // Hỏi đáp: Vì sao mỗi bàn chỉ giữ 1 khách (Customer) mà không dùng hàng đợi? → bàn là "tài nguyên" giới hạn số khách
+    // cùng lúc; khách được Reserve ngay lúc spawn (trước khi đi tới) nên 2 khách không bao giờ tranh cùng một bàn.
     public class TavernTable : MonoBehaviour, IInteractable
     {
         [SerializeField] private int tableNumber = 1;
@@ -23,14 +27,18 @@ namespace DungeonEater.Tavern
         private SpriteRenderer tableRenderer;
 
         public int TableNumber => tableNumber;
+        /// <summary>Khách đang giữ bàn (null = bàn trống).</summary>
         public TavernCustomer Customer { get; private set; }
         public bool IsFree => Customer == null;
 
+        /// <summary>Vị trí world khách đứng chờ: seatPoint nếu có, nếu không thì ngay trên mép trên collider của bàn.</summary>
         public Vector3 SeatPosition
         {
             get
             {
                 if (seatPoint != null) return seatPoint.position;
+                // Fallback để scene vẫn chạy khi quên gán seatPoint: tâm ngang bàn, cao hơn mép trên 0.1
+                // (không có collider thì lấy vị trí bàn + 1 đơn vị lên trên)
                 var col = GetComponent<Collider2D>();
                 return col != null ? new Vector3(col.bounds.center.x, col.bounds.max.y + 0.1f, 0f) : transform.position + Vector3.up;
             }
@@ -53,16 +61,21 @@ namespace DungeonEater.Tavern
             }
         }
 
+        /// <summary>Giữ bàn cho khách (gọi lúc khách vừa được tạo ở cửa, trước khi đi tới bàn).</summary>
         public void Reserve(TavernCustomer customer)
         {
             Customer = customer;
         }
 
+        /// <summary>Trả bàn. Chỉ giải phóng nếu đúng khách đang giữ bàn.</summary>
         public void Release(TavernCustomer customer)
         {
+            // So khớp khách: Release được gọi 2 lần (StartLeaving và OnDestroy của khách), kiểm tra này giúp gọi lặp
+            // vẫn an toàn và không vô tình đá khách mới đã Reserve bàn sau đó
             if (Customer == customer) Customer = null;
         }
 
+        /// <summary>Hiện đĩa món lên mặt bàn khi khách bắt đầu ăn (tạo SpriteRenderer lần đầu, các lần sau dùng lại).</summary>
         public void ShowDish(ItemData dish)
         {
             if (dish == null || dish.icon == null) return;
@@ -81,6 +94,7 @@ namespace DungeonEater.Tavern
             dishRenderer.transform.localScale = new Vector3(worldScale / parentScale.x, worldScale / parentScale.y, 1f);
 
             dishRenderer.sprite = dish.icon;
+            // Cùng sorting layer với bàn, order +1 -> đĩa luôn vẽ ngay trên mặt bàn
             if (tableRenderer != null)
             {
                 dishRenderer.sortingLayerID = tableRenderer.sortingLayerID;
@@ -89,6 +103,7 @@ namespace DungeonEater.Tavern
             dishRenderer.enabled = true;
         }
 
+        /// <summary>Ẩn đĩa (khách ăn xong). Chỉ tắt renderer, không hủy, để lần phục vụ sau dùng lại.</summary>
         public void HideDish()
         {
             if (dishRenderer != null) dishRenderer.enabled = false;
@@ -103,6 +118,10 @@ namespace DungeonEater.Tavern
             }
         }
 
+        /// <summary>
+        /// Người chơi bấm F vào bàn (hoặc vào khách, TavernCustomer chuyển tiếp sang đây).
+        /// Chỉ mở bảng giao món khi khách đang Waiting; các trạng thái khác chỉ hiện thông báo.
+        /// </summary>
         public void Interact(ChiefPlayer player)
         {
             var ui = TavernUI.Instance;
@@ -125,9 +144,11 @@ namespace DungeonEater.Tavern
                 case CustomerState.Eating:
                     ui.ShowToast($"Khách bàn {tableNumber} đang thưởng thức món ăn.", TavernUI.ColorInfo);
                     break;
+                // Leaving không cần xử lý: khách đã Release bàn khi bắt đầu ra về nên Customer lúc đó là null
             }
         }
 
+        /// <summary>Gợi ý trên HUD; khi khách đang chờ thì nhắc thêm phím số 1..N để giao nhanh từ ô hòm đồ.</summary>
         public string GetInteractPrompt()
         {
             if (Customer != null && Customer.State == CustomerState.Waiting) return $"Phục vụ món  ·  1-{RestaurantDatabase.Inventory.quickSlotCount} giao nhanh";

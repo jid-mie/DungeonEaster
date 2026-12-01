@@ -24,6 +24,7 @@ namespace DungeonEater.UI
         [SerializeField] private string startSpawnId = "Bed";
 
         private GameObject creditsModal;
+        private GameObject confirmNewGameModal;
         private Button continueButton;
         private Text promptLabel;
 
@@ -50,6 +51,10 @@ namespace DungeonEater.UI
             {
                 creditsModal.SetActive(false);
             }
+            if (Input.GetKeyDown(KeyCode.Escape) && confirmNewGameModal != null && confirmNewGameModal.activeSelf)
+            {
+                confirmNewGameModal.SetActive(false);
+            }
         }
 
         public void ContinueGame()
@@ -67,6 +72,15 @@ namespace DungeonEater.UI
 
         public void StartNewGame()
         {
+            // Đã có save: hỏi lại trước khi xóa (trước đây bấm nhầm CHƠI MỚI là mất save ngay)
+            if (GameSessionManager.HasSaveFile && confirmNewGameModal != null && !confirmNewGameModal.activeSelf)
+            {
+                SoundManager.Instance?.PlayCoin();
+                confirmNewGameModal.SetActive(true);
+                return;
+            }
+            if (confirmNewGameModal != null) confirmNewGameModal.SetActive(false);
+
             SoundManager.Instance?.PlayCook();
             if (GameSessionManager.Instance != null)
             {
@@ -131,6 +145,11 @@ namespace DungeonEater.UI
         {
             var root = UIKit.Canvas(transform, "TitleScreen_UI_Canvas", 100);
 
+            // Dải gỗ tối che dòng "PRESS ANY KEY TO START" in sẵn trong ảnh nền (game dùng nút bấm, không phải "any key")
+            // để dòng giới thiệu không bị chồng chữ.
+            var promptStrip = UIKit.Panel(root, "PromptStrip", UIKit.WoodDark);
+            UIKit.Place(promptStrip.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 100f), new Vector2(880f, 64f));
+
             // Dòng nhắc nhẹ phía trên thanh nút
             promptLabel = UIKit.Label(root, "Prompt", "SĂN QUÁI  ·  NẤU ĂN  ·  PHÁT TRIỂN NHÀ HÀNG", 22, UIKit.Highlight, TextAnchor.MiddleCenter, FontStyle.Bold);
             UIKit.Place(promptLabel.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 118f), new Vector2(780f, 34f));
@@ -194,6 +213,32 @@ namespace DungeonEater.UI
             UIKit.Place((RectTransform)okBtn.transform, new Vector2(0.5f, 0f), new Vector2(0f, 18f), new Vector2(180f, 44f));
 
             creditsModal.SetActive(false);
+
+            BuildConfirmNewGameModal(root);
+        }
+
+        private void BuildConfirmNewGameModal(Transform root)
+        {
+            var overlay = UIKit.Box(root, "ConfirmNewGameOverlay", new Color(0f, 0f, 0f, 0.65f));
+            overlay.raycastTarget = true;
+            UIKit.Stretch(overlay.rectTransform, 0, 0, 0, 0);
+            confirmNewGameModal = overlay.gameObject;
+
+            var card = UIKit.Panel(overlay.transform, "ConfirmCard", UIKit.Wood).rectTransform;
+            UIKit.Place(card, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(620f, 260f));
+
+            var msg = UIKit.Label(card, "Message",
+                "<b>BẮT ĐẦU CHƠI MỚI?</b>\n\nTiến trình đã lưu (ngày, vàng, đồ, nâng cấp) sẽ bị <b>xóa vĩnh viễn</b>.",
+                21, UIKit.Text, TextAnchor.MiddleCenter);
+            UIKit.Place(msg.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -24f), new Vector2(560f, 140f));
+
+            var yesBtn = UIKit.Button(card, "YesBtn", "XÓA & CHƠI MỚI", 18, UIKit.ButtonRed, StartNewGame);
+            UIKit.Place((RectTransform)yesBtn.transform, new Vector2(0.5f, 0f), new Vector2(-120f, 24f), new Vector2(220f, 48f));
+
+            var noBtn = UIKit.Button(card, "NoBtn", "HỦY", 18, UIKit.ButtonGreen, () => confirmNewGameModal.SetActive(false));
+            UIKit.Place((RectTransform)noBtn.transform, new Vector2(0.5f, 0f), new Vector2(120f, 24f), new Vector2(220f, 48f));
+
+            confirmNewGameModal.SetActive(false);
         }
     }
 }

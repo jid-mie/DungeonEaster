@@ -57,6 +57,8 @@ namespace DungeonEater.Core
         public void PlayBgm(AudioClip clip)
         {
             if (clip == null || bgmSource == null) return;
+            // Nhạc nền giờ do Polish.MusicDirector điều phối (crossfade theo khu vực / Boss)
+            if (DungeonEater.Polish.MusicDirector.Instance != null) return;
             if (bgmSource.clip == clip && bgmSource.isPlaying) return;
 
             bgmSource.clip = clip;

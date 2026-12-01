@@ -5,6 +5,10 @@ using UnityEngine;
 
 namespace DungeonEater.Tavern
 {
+    // Các class *Dto bên dưới là "khuôn" để JsonUtility đổ dữ liệu restaurant_config.json vào.
+    // Bắt buộc [Serializable] + field public thì JsonUtility mới đọc được; giá trị gán sẵn = mặc định khi JSON thiếu trường đó.
+
+    /// <summary>Số vàng / danh tiếng khởi đầu của PlayerWallet (mục "wallet" trong JSON).</summary>
     [Serializable]
     public class RestaurantWalletConfigDto
     {
@@ -12,6 +16,7 @@ namespace DungeonEater.Tavern
         public int startingReputation = 1000;
     }
 
+    /// <summary>Cặp (id vật phẩm, số lượng) dạng chuỗi: JSON không tham chiếu được asset nên dùng id rồi tra sang ItemData.</summary>
     [Serializable]
     public class RestaurantItemAmountDto
     {
@@ -19,6 +24,7 @@ namespace DungeonEater.Tavern
         public int amount = 1;
     }
 
+    /// <summary>Số ô túi, số ô quick item, stack mặc định và đồ khởi đầu của PlayerInventory (mục "inventory").</summary>
     [Serializable]
     public class RestaurantInventoryConfigDto
     {
@@ -28,6 +34,7 @@ namespace DungeonEater.Tavern
         public List<RestaurantItemAmountDto> startingItems = new List<RestaurantItemAmountDto>();
     }
 
+    /// <summary>Thông số ca bán hàng cho TavernShift: thời lượng ca (giây), số khách tối đa, khoảng thời gian sinh khách.</summary>
     [Serializable]
     public class RestaurantShiftConfigDto
     {
@@ -40,6 +47,7 @@ namespace DungeonEater.Tavern
         public float retrySpawnDelay = 1f;
     }
 
+    /// <summary>Thông số chung của mọi thực khách (tốc độ đi, thời gian ăn, tiền boa, phạt danh tiếng khi khách bỏ về).</summary>
     [Serializable]
     public class RestaurantCustomerConfigDto
     {
@@ -53,6 +61,7 @@ namespace DungeonEater.Tavern
         public float defaultPatience = 45f;
     }
 
+    /// <summary>Số liệu riêng của từng loại khách; khớp với CustomerProfile trong scene qua id hoặc displayName.</summary>
     [Serializable]
     public class RestaurantCustomerProfileDto
     {
@@ -62,6 +71,7 @@ namespace DungeonEater.Tavern
         public float patience = 45f;
     }
 
+    /// <summary>Số liệu 1 vật phẩm trong JSON, được chép đè lên ItemData asset cùng id (RegisterItemAsset).</summary>
     [Serializable]
     public class RestaurantItemConfigDto
     {
@@ -74,6 +84,7 @@ namespace DungeonEater.Tavern
         public string description = "";
     }
 
+    /// <summary>Số liệu 1 công thức trong JSON, được chép đè lên RecipeData asset có cùng món (ApplyRecipe).</summary>
     [Serializable]
     public class RestaurantRecipeConfigDto
     {
@@ -86,6 +97,7 @@ namespace DungeonEater.Tavern
         public List<RestaurantItemAmountDto> ingredients = new List<RestaurantItemAmountDto>();
     }
 
+    /// <summary>Gốc của toàn bộ file restaurant_config.json; mỗi field tương ứng 1 mục cấp cao nhất trong JSON.</summary>
     [Serializable]
     public class RestaurantCatalogRoot
     {
@@ -106,14 +118,24 @@ namespace DungeonEater.Tavern
     ///   (fallback Resources/Data/restaurant_config.json khi đóng gói Build).
     /// - Cung cấp API tĩnh cho các script của Hiến và Backend của Hiệp gọi trực tiếp.
     /// Ngoài số liệu, class còn giữ sổ đăng ký ItemData (asset giữ icon) theo id để các script tra chéo.
+    /// Người dùng chính: PlayerWallet/PlayerInventory (số liệu khởi đầu), Kitchen.ApplyConfig (ghi đè item + recipe),
+    /// TavernShift (ca bán, kiên nhẫn của khách), TavernUI (icon override) và TavernSessionBridge
+    /// (GetItemAsset: đổi itemId trong save chung thành ItemData khi nạp hòm đồ Quán).
+    /// Dữ liệu được nạp lười (lazy) ở lần gọi đầu tiên qua EnsureLoaded, sau đó tra cứu bằng Dictionary O(1).
     /// </summary>
+    // Hỏi đáp: Vì sao để số liệu trong JSON thay vì ghi cứng trong code/Inspector? → designer chỉnh cân bằng (giá, kiên nhẫn, số ô...) chỉ bằng sửa 1 file text, không cần mở scene, và dễ diff khi làm nhóm qua Git.
+    // Hỏi đáp: Vì sao là static class chứ không phải MonoBehaviour singleton? → đây chỉ là dữ liệu thuần, không cần Update/vòng đời scene, script nào cũng gọi được ngay kể cả trong Awake mà không lo thứ tự khởi tạo.
     public static class RestaurantDatabase
     {
+        // Đường dẫn tương đối so với Application.dataPath (thư mục Assets) — chỉ tồn tại khi chạy trong Editor
         private const string DIRECT_JSON_RELATIVE_PATH = "Members/NgoVanHien/Data/restaurant_config.json";
+        // Đường dẫn trong thư mục Resources (không có đuôi .json) — dùng khi đã build ra file chạy
         private const string RESOURCES_JSON_PATH = "Data/restaurant_config";
 
         private static bool isLoaded = false;
+        // Khởi tạo sẵn bằng giá trị mặc định → kể cả khi không đọc được JSON, game vẫn chạy được
         private static RestaurantCatalogRoot catalog = new RestaurantCatalogRoot();
+        // Các bảng tra cứu dùng OrdinalIgnoreCase: id trong JSON và asset lệch hoa/thường vẫn khớp
         private static readonly Dictionary<string, RestaurantItemConfigDto> itemById = new Dictionary<string, RestaurantItemConfigDto>(StringComparer.OrdinalIgnoreCase);
         private static readonly Dictionary<string, RestaurantRecipeConfigDto> recipeByKey = new Dictionary<string, RestaurantRecipeConfigDto>(StringComparer.OrdinalIgnoreCase);
         private static readonly Dictionary<string, RestaurantCustomerProfileDto> profileByKey = new Dictionary<string, RestaurantCustomerProfileDto>(StringComparer.OrdinalIgnoreCase);
@@ -134,6 +156,7 @@ namespace DungeonEater.Tavern
             }
         }
 
+        /// <summary>Toàn bộ dữ liệu JSON đã nạp; truy cập lần đầu sẽ tự động đọc file.</summary>
         public static RestaurantCatalogRoot Catalog
         {
             get
@@ -143,11 +166,17 @@ namespace DungeonEater.Tavern
             }
         }
 
+        // Lối tắt tới từng mục; "?? new ..." phòng khi JSON ghi "wallet": null thì vẫn trả về giá trị mặc định thay vì null
         public static RestaurantWalletConfigDto Wallet => Catalog.wallet ?? new RestaurantWalletConfigDto();
         public static RestaurantInventoryConfigDto Inventory => Catalog.inventory ?? new RestaurantInventoryConfigDto();
         public static RestaurantShiftConfigDto Shift => Catalog.shift ?? new RestaurantShiftConfigDto();
         public static RestaurantCustomerConfigDto Customer => Catalog.customer ?? new RestaurantCustomerConfigDto();
 
+        /// <summary>
+        /// Nạp restaurant_config.json đúng 1 lần (trừ khi forceReload = true).
+        /// Thứ tự ưu tiên: đọc file trực tiếp trong Assets (Editor, sửa JSON là thấy ngay không cần import lại)
+        /// → nếu không có thì Resources.Load (bản Build) → nếu vẫn không có thì giữ giá trị mặc định trong các Dto.
+        /// </summary>
         public static void EnsureLoaded(bool forceReload = false)
         {
             if (isLoaded && !forceReload) return;
@@ -155,6 +184,7 @@ namespace DungeonEater.Tavern
             string jsonText = null;
             string fullFilePath = Path.Combine(Application.dataPath, DIRECT_JSON_RELATIVE_PATH);
 
+            // Bản Build không còn thư mục Assets nên File.Exists = false và tự rơi xuống nhánh Resources
             if (File.Exists(fullFilePath))
             {
                 try
@@ -181,6 +211,7 @@ namespace DungeonEater.Tavern
                 try
                 {
                     var parsed = JsonUtility.FromJson<RestaurantCatalogRoot>(jsonText);
+                    // JSON lỗi cú pháp → bắt exception, giữ catalog cũ/mặc định thay vì làm crash scene
                     if (parsed != null)
                     {
                         catalog = parsed;
@@ -200,6 +231,10 @@ namespace DungeonEater.Tavern
             isLoaded = true;
         }
 
+        /// <summary>
+        /// Dựng lại các Dictionary tra cứu từ danh sách trong catalog (danh sách → bảng băm theo id).
+        /// Xóa cả itemAssets vì số liệu cũ đã ghi lên asset có thể không còn đúng sau khi nạp lại.
+        /// </summary>
         private static void RebuildLookupTables()
         {
             itemById.Clear();
@@ -239,6 +274,7 @@ namespace DungeonEater.Tavern
             }
         }
 
+        /// <summary>Số liệu vật phẩm trong JSON theo id; null nếu không có.</summary>
         public static RestaurantItemConfigDto GetItem(string id)
         {
             if (string.IsNullOrEmpty(id)) return null;
@@ -272,6 +308,7 @@ namespace DungeonEater.Tavern
         {
             if (item == null || string.IsNullOrEmpty(item.id)) return;
             EnsureLoaded();
+            // Cùng 1 asset có thể được đăng ký nhiều lần (PlayerInventory + Kitchen) → bỏ qua lần lặp
             if (itemAssets.TryGetValue(item.id, out var known) && known == item) return;
 
             var dto = GetItem(item.id);
@@ -279,8 +316,10 @@ namespace DungeonEater.Tavern
             {
                 item.displayName = dto.displayName;
                 item.description = dto.description;
+                // Kẹp giá trị: maxStack >= 1 (tránh ô không chứa được gì), giá >= 0
                 item.maxStack = Mathf.Max(1, dto.maxStack);
                 item.sellPrice = Mathf.Max(0, dto.sellPrice);
+                // Chuỗi category trong JSON → enum ItemCategory (không phân biệt hoa/thường); sai tên thì giữ loại cũ + cảnh báo
                 if (Enum.TryParse(dto.category, true, out ItemCategory category)) item.category = category;
                 else Debug.LogWarning($"[RestaurantDatabase] Vật phẩm '{dto.id}' có category không hợp lệ: '{dto.category}'.");
             }
@@ -288,6 +327,7 @@ namespace DungeonEater.Tavern
             {
                 Debug.LogWarning($"[RestaurantDatabase] Vật phẩm '{item.id}' chưa có trong restaurant_config.json, giữ số liệu trong asset.");
             }
+            // Icon kéo thả từ TavernUI (nếu có) được ưu tiên hơn icon gốc trong asset
             if (iconOverrides.TryGetValue(item.id.Trim(), out var overrideIcon) && overrideIcon != null)
             {
                 item.icon = overrideIcon;
@@ -322,6 +362,8 @@ namespace DungeonEater.Tavern
             recipe.unlocked = dto.unlocked;
 
             if (dto.ingredients == null || dto.ingredients.Count == 0) return;
+            // Dựng danh sách mới ra biến tạm, chỉ gán vào recipe khi MỌI nguyên liệu đều tra được:
+            // thiếu 1 nguyên liệu thì giữ nguyên danh sách cũ trong asset, tránh công thức "nửa vời"
             var ingredients = new List<ItemAmount>();
             foreach (var ing in dto.ingredients)
             {

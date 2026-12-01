@@ -7,9 +7,16 @@ namespace DungeonEater.Tavern
     /// <summary>
     /// Ca phục vụ (GDD 3.2.2): thời lượng + số khách tối đa theo restaurant_config.json. Spawn khách ở cửa, dẫn tới bàn trống,
     /// gán order ngẫu nhiên trong các recipe đã mở khóa.
+    /// Vai trò "đạo diễn" của ca: đếm giờ, quyết định lúc nào tạo khách (TavernCustomer.Create), giữ danh sách khách
+    /// đang trong quán và cộng dồn thống kê (khách đã phục vụ / bỏ về, vàng, danh tiếng) để báo cáo cuối ca.
+    /// Khách tự báo ngược về qua NotifyServed / NotifyAngry / NotifyCustomerGone; Shift còn đổi phase ngày
+    /// của GameSessionManager (RestaurantShift -> NightBreak) và hiện toast qua TavernUI.
     /// </summary>
+    // Hỏi đáp: Vì sao spawn bằng bộ đếm trong Update mà không dùng coroutine? → chỉ cần 2 bộ đếm (timeLeft, spawnTimer)
+    // giảm theo Time.deltaTime, dễ dừng ngay khi EndShift (IsRunning = false) và không phải quản lý StopCoroutine.
     public class TavernShift : MonoBehaviour
     {
+        /// <summary>Singleton theo scene: UI/HUD/tutorial đọc thống kê và ActiveCustomers qua đây.</summary>
         public static TavernShift Instance { get; private set; }
 
         // Thông số ca phục vụ (thời lượng, số khách, nhịp spawn): lấy từ restaurant_config.json (shift)
@@ -25,10 +32,11 @@ namespace DungeonEater.Tavern
         [SerializeField] private List<CustomerProfile> profiles = new List<CustomerProfile>();
         [Tooltip("Để trống sẽ tự tìm mọi TavernTable trong scene")]
         [SerializeField] private List<TavernTable> tables = new List<TavernTable>();
+        // Hệ số scale sprite khách (khớp với tỉ lệ map quán), truyền vào TavernCustomer.Create
         [SerializeField] private float customerScale;
 
-        private float timeLeft;
-        private float spawnTimer;
+        private float timeLeft;   // thời gian còn lại của ca (giây)
+        private float spawnTimer; // đếm ngược tới lần thử tạo khách tiếp theo
         private readonly List<TavernCustomer> activeCustomers = new List<TavernCustomer>();
 
         public bool IsRunning { get; private set; }
@@ -39,9 +47,12 @@ namespace DungeonEater.Tavern
         public int AngryCount { get; private set; }
         public int EarnedGold { get; private set; }
         public int EarnedReputation { get; private set; }
+        /// <summary>Khách đang trong quán (chỉ đọc, bên ngoài không thêm/xóa được).</summary>
         public IReadOnlyList<TavernCustomer> ActiveCustomers => activeCustomers;
 
+        /// <summary>Bắn khi bất kỳ số liệu ca nào đổi (khách mới, phục vụ, bỏ về, kết thúc) để UI có thể đăng ký cập nhật theo event thay vì poll.</summary>
         public event Action OnStatsChanged;
+        /// <summary>Bắn một lần khi ca kết thúc (hết giờ hoặc đóng cửa sớm).</summary>
         public event Action OnShiftEnded;
 
         private void Awake()
@@ -55,6 +66,7 @@ namespace DungeonEater.Tavern
                 if (profile == null) continue;
                 var dto = RestaurantDatabase.GetCustomerProfile(profile.displayName);
                 if (dto == null) Debug.LogWarning($"[TavernShift] Loại khách '{profile.displayName}' chưa có trong restaurant_config.json, dùng defaultPatience.");
+                // Lưu ý: CustomerProfile là ScriptableObject -> giá trị được ghi thẳng lên asset dùng chung
                 profile.patience = dto != null ? dto.patience : RestaurantDatabase.Customer.defaultPatience;
             }
         }
@@ -66,14 +78,17 @@ namespace DungeonEater.Tavern
 
         private void Start()
         {
+            // Làm ở Start (không phải Awake) để mọi TavernTable trong scene đã Awake xong
             if (tables.Count == 0) tables.AddRange(FindObjectsOfType<TavernTable>());
             tables.Sort((a, b) => a.TableNumber.CompareTo(b.TableNumber));
+            // startOnPlay = false trong config: ca được mở khi người chơi tương tác Quầy thu ngân (CashRegisterTrigger), không tự chạy khi vào scene
             if (config.startOnPlay) StartShift();
         }
 
+        /// <summary>Mở ca: reset thống kê, đặt đồng hồ ca và hẹn khách đầu tiên sau firstCustomerDelay giây.</summary>
         public void StartShift()
         {
-            if (IsRunning) return;
+            if (IsRunning) return; // chống mở ca 2 lần
             IsRunning = true;
             timeLeft = config.durationSeconds;
             spawnTimer = config.firstCustomerDelay;
@@ -93,6 +108,7 @@ namespace DungeonEater.Tavern
             EndShift();
         }
 
+        /// <summary>Kết thúc ca: ngừng spawn, chuyển phase sang NightBreak, hiện tổng kết và bắn event.</summary>
         private void EndShift()
         {
             IsRunning = false;
@@ -122,6 +138,7 @@ namespace DungeonEater.Tavern
                 return;
             }
 
+            // Giới hạn tổng số khách của cả ca (không phải số khách cùng lúc; số cùng lúc bị giới hạn bởi số bàn)
             if (SpawnedCount >= config.maxCustomers) return;
 
             spawnTimer -= Time.deltaTime;
@@ -129,6 +146,7 @@ namespace DungeonEater.Tavern
 
             if (TrySpawnCustomer())
             {
+                // Khoảng cách ngẫu nhiên giữa 2 khách (config: 6..12 giây) để nhịp quán tự nhiên, không đều như máy
                 spawnTimer = UnityEngine.Random.Range(config.spawnIntervalMin, config.spawnIntervalMax);
             }
             else
@@ -137,6 +155,13 @@ namespace DungeonEater.Tavern
             }
         }
 
+        /// <summary>
+        /// Thử tạo 1 khách: cần có bàn trống, có loại khách và thực đơn không rỗng.
+        /// Chọn ngẫu nhiên bàn trống, loại khách và món (trong recipe đã mở khóa) rồi dựng đường đi cửa -> lối đi chính.
+        /// Trả về false nếu chưa đủ điều kiện (Update sẽ thử lại sau retrySpawnDelay).
+        /// </summary>
+        // Hỏi đáp: Vì sao khách chỉ gọi món đã mở khóa? → đảm bảo người chơi luôn có công thức để nấu được món khách gọi,
+        // nên mở thêm recipe cũng chính là mở rộng thực đơn của quán.
         private bool TrySpawnCustomer()
         {
             var freeTables = tables.FindAll(t => t != null && t.IsFree);
@@ -145,10 +170,12 @@ namespace DungeonEater.Tavern
             var menu = Kitchen.Instance.GetUnlockedRecipes();
             if (menu.Count == 0) return false;
 
+            // Random.Range(int, int) không lấy cận trên -> chỉ số luôn hợp lệ
             var table = freeTables[UnityEngine.Random.Range(0, freeTables.Count)];
             var profile = profiles[UnityEngine.Random.Range(0, profiles.Count)];
             var order = menu[UnityEngine.Random.Range(0, menu.Count)];
 
+            // Đường vào chung cho mọi khách; phần đi tới từng bàn do TavernTable.AppendApproachPath nối thêm
             var entryPath = new List<Vector3>();
             entryPath.Add(spawnPoint != null ? spawnPoint.position : transform.position);
             foreach (var w in entryWaypoints)
@@ -163,6 +190,8 @@ namespace DungeonEater.Tavern
             return true;
         }
 
+        /// <summary>Khách báo đã được phục vụ: cộng vàng (giá + tip) và danh tiếng vào thống kê ca.
+        /// Tiền thật đã được cộng vào PlayerWallet trong TavernCustomer.TryServe, đây chỉ là số liệu báo cáo.</summary>
         public void NotifyServed(TavernCustomer customer, ServeOutcome outcome)
         {
             ServedCount++;
@@ -171,6 +200,7 @@ namespace DungeonEater.Tavern
             OnStatsChanged?.Invoke();
         }
 
+        /// <summary>Khách báo bỏ về vì hết kiên nhẫn: tăng số khách giận, trừ danh tiếng trong thống kê và hiện cảnh báo.</summary>
         public void NotifyAngry(TavernCustomer customer, int penalty)
         {
             AngryCount++;
@@ -182,12 +212,14 @@ namespace DungeonEater.Tavern
             OnStatsChanged?.Invoke();
         }
 
+        /// <summary>Khách đã ra tới cửa và sắp bị Destroy: bỏ khỏi danh sách khách đang trong quán.</summary>
         public void NotifyCustomerGone(TavernCustomer customer)
         {
             activeCustomers.Remove(customer);
             OnStatsChanged?.Invoke();
         }
 
+        // Chỉ vẽ trong Editor: vòng xanh ở cửa + đường nối các waypoint để kiểm tra lối đi của khách khi dựng scene
         private void OnDrawGizmos()
         {
             if (spawnPoint == null) return;
