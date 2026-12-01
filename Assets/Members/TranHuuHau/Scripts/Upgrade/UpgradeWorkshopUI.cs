@@ -184,16 +184,16 @@ namespace DungeonEater.TranHuuHau.Upgrade
 
         private void Update()
         {
-            bool otherUiOpen = (UI.VillageDialogueUI.Instance != null && UI.VillageDialogueUI.Instance.IsOpen)
-                               || (UI.VillageShopUI.Instance != null && UI.VillageShopUI.Instance.IsOpen)
-                               || (UI.VillageInventoryUI.Instance != null && UI.VillageInventoryUI.Instance.IsOpen);
-
-            if (Input.GetKeyDown(KeyCode.U) && !otherUiOpen && !Prologue.PrologueDirector.IsActive) Toggle();
-            else if (IsOpen && Input.GetKeyDown(KeyCode.Escape)) Close();
+            if (IsOpen && Input.GetKeyDown(KeyCode.Escape))
+            {
+                Close();
+                return;
+            }
 
             if (!IsOpen) return;
 
-            if (Application.isEditor || Debug.isDebugBuild)
+            // Chỉ cho dùng phím cheat F9/F10 khi giữ thêm Shift + Ctrl để tránh bấm nhầm mở khóa toàn bộ tiến trình
+            if ((Application.isEditor || Debug.isDebugBuild) && Input.GetKey(KeyCode.LeftControl) && Input.GetKey(KeyCode.LeftShift))
             {
                 if (Input.GetKeyDown(KeyCode.F9)) { UpgradeSystem.DebugClearAllFloors(); ShowMessage("[Test] Đã đánh dấu hạ toàn bộ Boss Tầng 1 → 5.", UIKit.Rep); }
                 if (Input.GetKeyDown(KeyCode.F10)) { UpgradeSystem.DebugGiveMaterials(); ShowMessage("[Test] Đã thêm nguyên liệu nâng cấp vào hòm đồ.", UIKit.Rep); }

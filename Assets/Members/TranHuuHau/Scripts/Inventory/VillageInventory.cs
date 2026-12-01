@@ -86,14 +86,10 @@ namespace DungeonEater.TranHuuHau.Inventory
                 quickSlotBackpackIndices[i] = -1; // -1 nghĩa là chưa gán
             }
 
-            // Nếu đã có GameSessionManager xuyên scene -> nạp từ Session, ngược lại dùng đồ mock debug
+            // Nếu đã có GameSessionManager xuyên scene -> nạp từ Session; ngược lại để trống (New Game trắng tinh)
             if (GameSessionManager.Instance != null && GameSessionManager.Instance.HasInitializedInventory)
             {
                 PullFromSession();
-            }
-            else
-            {
-                SeedMockItems();
             }
         }
 

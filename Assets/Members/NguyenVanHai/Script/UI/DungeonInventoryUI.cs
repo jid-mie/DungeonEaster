@@ -63,15 +63,7 @@ namespace NguyenVanHai.UI
             {
                 allSlots[i] = new InventoryItemEntry();
             }
-
-            // Đồ khởi đầu: 3 bình máu ở Quick Slot 1 (index = BagSlotsCount)
-            var potionSlot = allSlots[BagSlotsCount];
-            potionSlot.id = "health_potion";
-            potionSlot.name = "Bình máu hồi phục";
-            potionSlot.count = 3;
-            potionSlot.maxStack = 5;
-            potionSlot.icon = ResolveIcon("health_potion", null);
-            potionSlot.description = "Hồi phục 20 điểm máu khi sử dụng (nhấn phím [R] hoặc phím số tương ứng).";
+            // New Game trắng tinh: không bơm sẵn bình máu init
         }
 
         private void Start()

@@ -63,9 +63,17 @@ namespace DungeonEater.TranHuuHau.Prologue
         {
             var session = GameSessionManager.Instance;
             if (session == null) return;
-            session.StartNewGame(DungeonScene, "Floor1_Start");
+            StartNewGameWithPrologue(session.ActiveSlotIndex);
+        }
+
+        public static void StartNewGameWithPrologue(int slotIndex)
+        {
+            var session = GameSessionManager.Instance;
+            if (session == null) return;
+            session.StartNewGameInSlot(slotIndex, DungeonScene, "Floor1_Start");
             session.Data.prologueCompleted = false;
             session.Data.prologueStage = (int)Stage.WakeUp;
+            session.SaveToDisk();
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]

@@ -3,16 +3,19 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Bẫy trong ngục tối theo đặc tả TaiLieu.md mục 5.2:
-/// 1. Bẫy gai sàn (Spikes): Chồi gai lên theo chu kỳ gây sát thương khi dẫm phải hoặc khi đứng yên trên bẫy.
-/// 2. Vũng đầm lầy độc (Poison Marsh): Gây mất máu mỗi 2s và làm chậm x2 lần tốc độ chạy.
+/// Bẫy địa hình trong Dungeon (Dungeon Eater.md mục 5.2):
+/// 1. FloorSpikes : Bẫy gai sàn chồi lên theo chu kỳ gây sát thương.
+/// 2. PoisonMarsh : Vũng đầm lầy độc — làm chậm x2 lần và trừ máu định kỳ (kể cả khi đứng yên).
+/// 3. Lava        : Dung nham / Nham thạch (Tầng 4) — gây sát thương bỏng ngay khi dẫm vào và đốt liên tục khi đứng trên đó.
+/// Hỗ trợ gắn trực tiếp lên GameObject (BoxCollider2D) hoặc Tilemap (TilemapCollider2D / CompositeCollider2D).
 /// </summary>
 public class Trap : MonoBehaviour
 {
     public enum TrapType
     {
-        FloorSpikes, // Bẫy gai sàn
-        PoisonMarsh  // Vũng đầm lầy độc
+        FloorSpikes = 0, // Bẫy gai sàn
+        PoisonMarsh = 1, // Vũng đầm lầy độc
+        Lava = 2         // Dung nham / Nham thạch (Tầng 4)
     }
 
     [Header("Loại bẫy")]
@@ -33,18 +36,29 @@ public class Trap : MonoBehaviour
     [SerializeField] private float spikeDamage = 15f;
     [SerializeField] private float spikeCycleTime = 2.5f;
     [SerializeField] private float spikeActiveTime = 1.0f;
-    [SerializeField] private float standingTickInterval = 0.4f; // Trừ máu định kỳ nếu đứng lì trên bẫy
+    [SerializeField] private float standingTickInterval = 0.4f;
 
     [Header("Cấu hình Đầm Lầy Độc (Poison Marsh)")]
     [SerializeField] private float poisonDamagePerTick = 5f;
-    [SerializeField] private float poisonTickInterval = 2.0f;
+    [SerializeField] private float poisonTickInterval = 1.5f;
     [SerializeField] private float slowMultiplier = 0.5f; // Làm chậm x2 lần
+    [Tooltip("Gây 1 tick sát thương ngay khi vừa bước chân vào vũng độc")]
+    [SerializeField] private bool poisonDamageOnEnter = true;
+
+    [Header("Cấu hình Dung Nham (Lava)")]
+    [SerializeField] private float lavaDamagePerTick = 12f;
+    [SerializeField] private float lavaTickInterval = 0.6f;
+    [SerializeField] private float lavaSlowMultiplier = 0.75f;
 
     private bool isSpikeActive = false;
     private Collider2D trapCol;
     private SpriteRenderer sr;
-    private readonly Collider2D[] overlapResults = new Collider2D[16];
+    private readonly Collider2D[] overlapResults = new Collider2D[24];
     private ContactFilter2D contactFilter;
+
+    // Theo dõi timer riêng cho từng Player đang đứng trên Poison / Lava (không bị lỗi Rigidbody Sleep)
+    private bool wasPlayerInside = false;
+    private float hazardTickTimer = 0f;
 
     private void Awake()
     {
@@ -81,6 +95,96 @@ public class Trap : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (type == TrapType.PoisonMarsh || type == TrapType.Lava)
+        {
+            UpdateContinuousHazard();
+        }
+    }
+
+    /// <summary>
+    /// Quét trực tiếp OverlapCollider mỗi frame cho PoisonMarsh và Lava.
+    /// Hoạt động 100% trên cả BoxCollider2D, TilemapCollider2D, CompositeCollider2D và kể cả khi Player đứng yên (không sợ Rigidbody Sleep).
+    /// </summary>
+    private void UpdateContinuousHazard()
+    {
+        if (trapCol == null || !trapCol.enabled) return;
+
+        HunterPlayer player = FindOverlappingPlayer();
+        if (player == null)
+        {
+            wasPlayerInside = false;
+            hazardTickTimer = 0f;
+            return;
+        }
+
+        if (type == TrapType.PoisonMarsh)
+        {
+            // Làm chậm liên tục khi đứng trong đầm lầy độc
+            player.ApplyPoisonMarsh(0f, 999f, slowMultiplier);
+
+            if (!wasPlayerInside)
+            {
+                wasPlayerInside = true;
+                hazardTickTimer = 0f;
+                if (poisonDamageOnEnter)
+                {
+                    player.TakeDamage(poisonDamagePerTick);
+                }
+            }
+            else
+            {
+                hazardTickTimer += Time.deltaTime;
+                if (hazardTickTimer >= Mathf.Max(0.15f, poisonTickInterval))
+                {
+                    hazardTickTimer = 0f;
+                    player.TakeDamage(poisonDamagePerTick);
+                }
+            }
+        }
+        else if (type == TrapType.Lava)
+        {
+            if (lavaSlowMultiplier < 0.99f)
+            {
+                player.ApplyPoisonMarsh(0f, 999f, lavaSlowMultiplier);
+            }
+
+            if (!wasPlayerInside)
+            {
+                wasPlayerInside = true;
+                hazardTickTimer = 0f;
+                player.TakeDamage(lavaDamagePerTick);
+            }
+            else
+            {
+                hazardTickTimer += Time.deltaTime;
+                if (hazardTickTimer >= Mathf.Max(0.15f, lavaTickInterval))
+                {
+                    hazardTickTimer = 0f;
+                    player.TakeDamage(lavaDamagePerTick);
+                }
+            }
+        }
+    }
+
+    private HunterPlayer FindOverlappingPlayer()
+    {
+        int count = trapCol.OverlapCollider(contactFilter, overlapResults);
+        for (int i = 0; i < count; i++)
+        {
+            Collider2D col = overlapResults[i];
+            if (col == null || col == trapCol) continue;
+
+            var player = col.GetComponent<HunterPlayer>() ?? col.GetComponentInParent<HunterPlayer>();
+            if (player != null && player.isActiveAndEnabled)
+            {
+                return player;
+            }
+        }
+        return null;
+    }
+
     private IEnumerator SpikeCycleRoutine()
     {
         while (true)
@@ -102,7 +206,6 @@ public class Trap : MonoBehaviour
             isSpikeActive = true;
             if (sr != null) sr.color = Color.white;
 
-            // Chạy chuỗi frame animation nếu có
             if (popUpAnimationFrames != null && popUpAnimationFrames.Length > 0 && sr != null)
             {
                 for (int i = 0; i < popUpAnimationFrames.Length; i++)
@@ -116,10 +219,8 @@ public class Trap : MonoBehaviour
                 sr.sprite = activeSprite;
             }
 
-            // GÂY SÁT THƯƠNG NGAY LẬP TỨC CHO BẤT KỲ AI ĐANG ĐỨNG TRÊN BẪY (kể cả đứng yên AFK)
             DamageAnyoneStandingOnTrap();
 
-            // Duy trì trạng thái gai chồi lên
             float activeTimer = 0f;
             float tickTimer = 0f;
 
@@ -128,7 +229,6 @@ public class Trap : MonoBehaviour
                 activeTimer += Time.deltaTime;
                 tickTimer += Time.deltaTime;
 
-                // Nếu người chơi tiếp tục đứng lì trên gai, cứ mỗi standingTickInterval lại trừ thêm máu
                 if (tickTimer >= standingTickInterval)
                 {
                     tickTimer = 0f;
@@ -140,25 +240,14 @@ public class Trap : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Quét trực tiếp collider để gây sát thương cho người chơi đang đứng trên bẫy.
-    /// Phương pháp OverlapCollider không phụ thuộc vào Rigidbody Sleep hay việc nhân vật có di chuyển hay không.
-    /// </summary>
     private void DamageAnyoneStandingOnTrap()
     {
         if (trapCol == null || !isSpikeActive) return;
 
-        int count = trapCol.OverlapCollider(contactFilter, overlapResults);
-        for (int i = 0; i < count; i++)
+        var player = FindOverlappingPlayer();
+        if (player != null)
         {
-            Collider2D col = overlapResults[i];
-            if (col == null || col == trapCol) continue;
-
-            var player = col.GetComponent<HunterPlayer>() ?? col.GetComponentInParent<HunterPlayer>();
-            if (player != null && player.isActiveAndEnabled)
-            {
-                player.TakeDamage(spikeDamage);
-            }
+            player.TakeDamage(spikeDamage);
         }
     }
 
@@ -167,22 +256,9 @@ public class Trap : MonoBehaviour
         var player = other.GetComponent<HunterPlayer>() ?? other.GetComponentInParent<HunterPlayer>();
         if (player == null) return;
 
-        // Nếu người chơi chạy vào bẫy gai khi nó ĐANG TRONG TRẠNG THÁI ACTIVE
         if (type == TrapType.FloorSpikes && isSpikeActive)
         {
             player.TakeDamage(spikeDamage);
-        }
-    }
-
-    private void OnTriggerStay2D(Collider2D other)
-    {
-        var player = other.GetComponent<HunterPlayer>() ?? other.GetComponentInParent<HunterPlayer>();
-        if (player == null) return;
-
-        if (type == TrapType.PoisonMarsh)
-        {
-            // Đầm lầy độc: Làm chậm x2 lần và trừ máu theo chu kỳ 2s
-            player.ApplyPoisonMarsh(poisonDamagePerTick, poisonTickInterval, slowMultiplier);
         }
     }
 }

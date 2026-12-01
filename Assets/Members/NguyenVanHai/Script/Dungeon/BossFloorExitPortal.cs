@@ -22,6 +22,9 @@ namespace NguyenVanHai.Dungeon
         [Tooltip("Kéo 1 Empty GameObject đánh dấu vị trí bắt đầu ở Tầng kế tiếp")]
         [SerializeField] private Transform nextFloorSpawnPoint;
         [SerializeField] private string nextFloorName = "Tầng 2";
+        [Tooltip("Số tầng kế tiếp (2..5) để bật đúng giới hạn Camera của tầng đó. Để 0 sẽ tự đọc số từ Next Floor Name (vd: 'Tầng 2' -> 2).")]
+        [Range(0, 5)]
+        [SerializeField] private int nextFloorNumber = 0;
 
         [Header("--- Hiển thị Cổng (Tùy chọn) ---")]
         [Tooltip("Nếu hình cánh cửa/cổng nằm ở GameObject con thì kéo vào đây. Nếu để trống sẽ tự ẩn/hiện SpriteRenderer trên chính object này.")]
@@ -189,8 +192,34 @@ namespace NguyenVanHai.Dungeon
             hunter.transform.position = targetPos;
             Physics2D.SyncTransforms();
 
+            // Chuyển giới hạn Camera sang đúng tầng kế tiếp và snap ngay lập tức
+            int resolvedFloor = ResolveNextFloorNumber();
+            var camBounds = FindObjectOfType<NguyenVanHai.Common.CameraBoundsFollow2D>();
+            if (camBounds != null && resolvedFloor >= 1 && resolvedFloor <= 5)
+            {
+                camBounds.SetActiveFloor(resolvedFloor);
+            }
+
             DungeonBannerToast.FlashTeleport(new Color(0.45f, 0.9f, 1f, 0.8f), 0.35f);
             DungeonBannerToast.Show($"Đã tiến vào {nextFloorName}!", new Color(1f, 0.9f, 0.45f, 1f), 3.0f);
+        }
+
+        private int ResolveNextFloorNumber()
+        {
+            if (nextFloorNumber >= 1 && nextFloorNumber <= 5)
+                return nextFloorNumber;
+
+            if (!string.IsNullOrEmpty(nextFloorName))
+            {
+                for (int i = 0; i < nextFloorName.Length; i++)
+                {
+                    char c = nextFloorName[i];
+                    if (c >= '1' && c <= '5')
+                        return c - '0';
+                }
+            }
+
+            return 0;
         }
 
         private void SetPortalVisible(bool visible)

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using DungeonEater.Session;
+using DungeonEater.Tavern;
 using DungeonEater.TranHuuHau.Data;
 using DungeonEater.TranHuuHau.Inventory;
 
@@ -107,12 +108,31 @@ namespace DungeonEater.TranHuuHau.Upgrade
 
         // ============================== VÍ & HÒM ĐỒ ==============================
 
-        public static int Gold => VillageWallet.Instance != null ? VillageWallet.Instance.Gold : Data.gold;
-        public static int Reputation => VillageWallet.Instance != null ? VillageWallet.Instance.Reputation : Data.reputation;
+        public static int Gold =>
+            PlayerWallet.Instance != null ? PlayerWallet.Instance.Gold :
+            (VillageWallet.Instance != null ? VillageWallet.Instance.Gold : Data.gold);
+
+        public static int Reputation =>
+            PlayerWallet.Instance != null ? PlayerWallet.Instance.Reputation :
+            (VillageWallet.Instance != null ? VillageWallet.Instance.Reputation : Data.reputation);
 
         public static int CountItem(string itemId)
         {
             int total = 0;
+
+            if (PlayerInventory.Instance != null)
+            {
+                foreach (var slot in PlayerInventory.Instance.Slots)
+                {
+                    if (slot != null && !slot.IsEmpty && slot.item != null &&
+                        string.Equals(slot.item.id, itemId, StringComparison.OrdinalIgnoreCase))
+                    {
+                        total += slot.count;
+                    }
+                }
+                return total;
+            }
+
             if (VillageInventory.Instance != null)
             {
                 foreach (var slot in VillageInventory.Instance.Slots)
@@ -130,6 +150,7 @@ namespace DungeonEater.TranHuuHau.Upgrade
         private static bool SpendGold(int amount)
         {
             if (amount <= 0) return true;
+            if (PlayerWallet.Instance != null) return PlayerWallet.Instance.TrySpendGold(amount);
             if (VillageWallet.Instance != null) return VillageWallet.Instance.SpendGold(amount);
 
             var d = Data;
@@ -141,6 +162,20 @@ namespace DungeonEater.TranHuuHau.Upgrade
         private static void RemoveItems(string itemId, int amount)
         {
             if (amount <= 0) return;
+
+            if (PlayerInventory.Instance != null)
+            {
+                var inv = PlayerInventory.Instance;
+                for (int i = 0; i < inv.Slots.Count && amount > 0; i++)
+                {
+                    var slot = inv.Slots[i];
+                    if (slot == null || slot.IsEmpty || slot.item == null ||
+                        !string.Equals(slot.item.id, itemId, StringComparison.OrdinalIgnoreCase)) continue;
+                    int take = Mathf.Min(amount, slot.count);
+                    if (inv.TryRemoveAt(i, take)) amount -= take;
+                }
+                return;
+            }
 
             if (VillageInventory.Instance != null)
             {

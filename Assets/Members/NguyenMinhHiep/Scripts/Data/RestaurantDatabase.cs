@@ -101,15 +101,15 @@ namespace DungeonEater.Tavern
     }
 
     /// <summary>
-    /// Bộ nạp dữ liệu JSON trung tâm cho scene Quán ăn (cùng kiến trúc với DungeonCombatDatabase của Hải):
-    /// - Đọc từ: Assets/Members/NgoVanHien/Data/restaurant_config.json
-    ///   (fallback Resources/Data/restaurant_config.json khi đóng gói Build).
+    /// Bộ nạp dữ liệu JSON trung tâm cho scene Quán ăn (Backend NguyenMinhHiep):
+    /// - Đọc từ: Assets/Members/NguyenMinhHiep/Resources/Data/restaurant_config.json
+    ///   (fallback Resources.Load("Data/restaurant_config") khi đóng gói Build).
     /// - Cung cấp API tĩnh cho các script của Hiến và Backend của Hiệp gọi trực tiếp.
     /// Ngoài số liệu, class còn giữ sổ đăng ký ItemData (asset giữ icon) theo id để các script tra chéo.
     /// </summary>
     public static class RestaurantDatabase
     {
-        private const string DIRECT_JSON_RELATIVE_PATH = "Members/NgoVanHien/Data/restaurant_config.json";
+        private const string DIRECT_JSON_RELATIVE_PATH = "Members/NguyenMinhHiep/Resources/Data/restaurant_config.json";
         private const string RESOURCES_JSON_PATH = "Data/restaurant_config";
 
         private static bool isLoaded = false;

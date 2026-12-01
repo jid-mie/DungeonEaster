@@ -198,7 +198,26 @@ public class HunterPlayer : MonoBehaviour
 
         LoadStatsFromJson();
 
-        currentHealth = maxHealth;
+        var session = DungeonEater.Session.GameSessionManager.Instance;
+        if (session != null)
+        {
+            currentHealth = Mathf.Clamp(session.Data.currentHealth, 1f, maxHealth);
+            session.SetPlayerHealth(currentHealth, maxHealth);
+
+            // Đồng bộ số bình máu hiện có từ Session (New Game = 0)
+            int totalPotions = 0;
+            if (session.Data.bagSlots != null)
+                foreach (var s in session.Data.bagSlots)
+                    if (s != null && !s.IsEmpty && string.Equals(s.itemId, "health_potion", StringComparison.OrdinalIgnoreCase)) totalPotions += s.count;
+            if (session.Data.quickSlots != null)
+                foreach (var s in session.Data.quickSlots)
+                    if (s != null && !s.IsEmpty && string.Equals(s.itemId, "health_potion", StringComparison.OrdinalIgnoreCase)) totalPotions += s.count;
+            potionCount = totalPotions;
+        }
+        else
+        {
+            currentHealth = maxHealth;
+        }
         currentStamina = maxStamina;
         originalMoveSpeed = moveSpeed;
 
@@ -412,11 +431,22 @@ public class HunterPlayer : MonoBehaviour
         StartCoroutine(DashRoutine());
     }
 
+    private readonly List<Collider2D> dashIgnoredColliders = new List<Collider2D>();
+
     private IEnumerator DashRoutine()
     {
         combatState = HunterCombatState.Dashing;
-        isInvulnerable = true; // Kích hoạt i-frame bất tử né đòn
+        isInvulnerable = true; // Kích hoạt i-frame bất tử miễn nhiễm sát thương
         dashCooldownTimer = dashCooldown;
+
+        // Cho phép lướt xuyên qua toàn bộ Quái / Boss / Đạn quái nhưng vẫn bị chặn bởi Tường & Cửa đóng (không xuyên ra ngoài map)
+        SetDashPhaseThroughEnemies(true);
+
+        Color originalColor = spriteRenderer != null ? spriteRenderer.color : Color.white;
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = new Color(originalColor.r, originalColor.g, originalColor.b, 0.55f);
+        }
 
         if (hasParamDash)
         {
@@ -425,8 +455,73 @@ public class HunterPlayer : MonoBehaviour
 
         yield return new WaitForSeconds(dashDuration);
 
+        SetDashPhaseThroughEnemies(false);
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = originalColor;
+        }
+
         isInvulnerable = false;
         combatState = HunterCombatState.Normal;
+    }
+
+    private void SetDashPhaseThroughEnemies(bool ignore)
+    {
+        Collider2D[] playerCols = GetComponentsInChildren<Collider2D>(true);
+
+        if (ignore)
+        {
+            dashIgnoredColliders.Clear();
+
+            var enemies = FindObjectsOfType<NguyenVanHai.Enemies.EnemyBase>();
+            for (int i = 0; i < enemies.Length; i++)
+            {
+                if (enemies[i] == null) continue;
+                var cols = enemies[i].GetComponentsInChildren<Collider2D>(true);
+                for (int j = 0; j < cols.Length; j++)
+                {
+                    if (cols[j] != null) dashIgnoredColliders.Add(cols[j]);
+                }
+            }
+
+            var spores = FindObjectsOfType<NguyenVanHai.Combat.SporeProjectile>();
+            for (int i = 0; i < spores.Length; i++)
+            {
+                if (spores[i] == null) continue;
+                var cols = spores[i].GetComponentsInChildren<Collider2D>(true);
+                for (int j = 0; j < cols.Length; j++)
+                {
+                    if (cols[j] != null) dashIgnoredColliders.Add(cols[j]);
+                }
+            }
+
+            for (int p = 0; p < playerCols.Length; p++)
+            {
+                if (playerCols[p] == null) continue;
+                for (int e = 0; e < dashIgnoredColliders.Count; e++)
+                {
+                    if (dashIgnoredColliders[e] != null)
+                    {
+                        Physics2D.IgnoreCollision(playerCols[p], dashIgnoredColliders[e], true);
+                    }
+                }
+            }
+        }
+        else
+        {
+            for (int p = 0; p < playerCols.Length; p++)
+            {
+                if (playerCols[p] == null) continue;
+                for (int e = 0; e < dashIgnoredColliders.Count; e++)
+                {
+                    if (dashIgnoredColliders[e] != null)
+                    {
+                        Physics2D.IgnoreCollision(playerCols[p], dashIgnoredColliders[e], false);
+                    }
+                }
+            }
+            dashIgnoredColliders.Clear();
+        }
     }
 
     private void HandleTimers()
@@ -865,6 +960,10 @@ public class HunterPlayer : MonoBehaviour
 
         currentHealth -= damage;
         currentHealth = Mathf.Max(0, currentHealth);
+        if (DungeonEater.Session.GameSessionManager.Instance != null)
+        {
+            DungeonEater.Session.GameSessionManager.Instance.SetPlayerHealth(currentHealth, maxHealth);
+        }
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
         if (currentHealth <= 0)
@@ -938,6 +1037,11 @@ public class HunterPlayer : MonoBehaviour
 
         potionCount--;
         currentHealth = Mathf.Min(maxHealth, currentHealth + potionHealAmount);
+
+        if (DungeonEater.Session.GameSessionManager.Instance != null)
+        {
+            DungeonEater.Session.GameSessionManager.Instance.SetPlayerHealth(currentHealth, maxHealth);
+        }
 
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
         OnPotionCountChanged?.Invoke(potionCount);

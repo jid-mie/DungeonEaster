@@ -1,22 +1,15 @@
 {
   "version": "1.0.0",
-  "description": "Cấu hình scene Quán ăn (Restaurant_Hien) của Ngô Văn Hiến: ví, hòm đồ, ca phục vụ, thực khách, vật phẩm, công thức + giá bán. Bản sync: Resources/Data/restaurant_config.json.",
+  "description": "Cáº¥u hÃ¬nh scene QuÃ¡n Äƒn (Restaurant_Hien) cá»§a NgÃ´ VÄƒn Hiáº¿n: vÃ­, hÃ²m Ä‘á»“, ca phá»¥c vá»¥, thá»±c khÃ¡ch, váº­t pháº©m, cÃ´ng thá»©c + giÃ¡ bÃ¡n. Báº£n sync: Resources/Data/restaurant_config.json.",
   "wallet": {
-    "startingGold": 10000,
-    "startingReputation": 1000
+    "startingGold": 0,
+    "startingReputation": 0
   },
   "inventory": {
     "bagSlotCount": 10,
     "quickSlotCount": 5,
     "defaultMaxStack": 5,
-    "startingItems": [
-      { "itemId": "monster_meat", "amount": 10 },
-      { "itemId": "cave_mushroom", "amount": 10 },
-      { "itemId": "bomb_core", "amount": 5 },
-      { "itemId": "boss_rib", "amount": 3 },
-      { "itemId": "dish_soup", "amount": 2 },
-      { "itemId": "dish_skewer", "amount": 2 }
-    ]
+    "startingItems": []
   },
   "shift": {
     "startOnPlay": false,
@@ -36,253 +29,253 @@
     "defaultPatience": 45.0
   },
   "customerProfiles": [
-    { "id": "farmer", "displayName": "Nông dân", "patience": 50.0 },
-    { "id": "merchant", "displayName": "Thương nhân", "patience": 35.0 },
-    { "id": "adventurer", "displayName": "Mạo hiểm gia", "patience": 40.0 },
-    { "id": "villager", "displayName": "Cô gái làng", "patience": 45.0 },
-    { "id": "old_lady", "displayName": "Bà lão", "patience": 60.0 },
-    { "id": "traveler", "displayName": "Lữ khách bí ẩn", "patience": 30.0 }
+    { "id": "farmer", "displayName": "NÃ´ng dÃ¢n", "patience": 50.0 },
+    { "id": "merchant", "displayName": "ThÆ°Æ¡ng nhÃ¢n", "patience": 35.0 },
+    { "id": "adventurer", "displayName": "Máº¡o hiá»ƒm gia", "patience": 40.0 },
+    { "id": "villager", "displayName": "CÃ´ gÃ¡i lÃ ng", "patience": 45.0 },
+    { "id": "old_lady", "displayName": "BÃ  lÃ£o", "patience": 60.0 },
+    { "id": "traveler", "displayName": "Lá»¯ khÃ¡ch bÃ­ áº©n", "patience": 30.0 }
   ],
   "items": [
     {
       "id": "monster_meat",
-      "displayName": "Thịt quái dã thú",
+      "displayName": "Thá»‹t quÃ¡i dÃ£ thÃº",
       "category": "CommonIngredient",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Thịt rơi từ Slime xanh. Nguyên liệu cơ bản của mọi món nướng."
+      "description": "Thá»‹t rÆ¡i tá»« Slime xanh. NguyÃªn liá»‡u cÆ¡ báº£n cá»§a má»i mÃ³n nÆ°á»›ng."
     },
     {
       "id": "cave_mushroom",
-      "displayName": "Nấm hang sâu",
+      "displayName": "Náº¥m hang sÃ¢u",
       "category": "CommonIngredient",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Nấm bào tử phát sáng trong hầm ngục, nấu súp rất thơm."
+      "description": "Náº¥m bÃ o tá»­ phÃ¡t sÃ¡ng trong háº§m ngá»¥c, náº¥u sÃºp ráº¥t thÆ¡m."
     },
     {
       "id": "bomb_core",
-      "displayName": "Lõi bọ nổ",
+      "displayName": "LÃµi bá» ná»•",
       "category": "CommonIngredient",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Lõi nhiệt hạch của Bọ cảm tử. Tạo vị cay nổ tung trong miệng."
+      "description": "LÃµi nhiá»‡t háº¡ch cá»§a Bá» cáº£m tá»­. Táº¡o vá»‹ cay ná»• tung trong miá»‡ng."
     },
     {
       "id": "boss_rib",
-      "displayName": "Sườn Boss Hoàng Kim",
+      "displayName": "SÆ°á»n Boss HoÃ ng Kim",
       "category": "BossMaterial",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Sườn Vua Lợn Rừng cực hiếm, chỉ rơi khi hạ Boss."
+      "description": "SÆ°á»n Vua Lá»£n Rá»«ng cá»±c hiáº¿m, chá»‰ rÆ¡i khi háº¡ Boss."
     },
     {
       "id": "dish_skewer",
-      "displayName": "Thịt xiên nướng quái thú",
+      "displayName": "Thá»‹t xiÃªn nÆ°á»›ng quÃ¡i thÃº",
       "category": "Dish",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Thịt quái nướng than hồng thơm lừng béo ngậy."
+      "description": "Thá»‹t quÃ¡i nÆ°á»›ng than há»“ng thÆ¡m lá»«ng bÃ©o ngáº­y."
     },
     {
       "id": "dish_soup",
-      "displayName": "Bát súp nấm hang sâu",
+      "displayName": "BÃ¡t sÃºp náº¥m hang sÃ¢u",
       "category": "Dish",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Nước súp thanh mát từ nấm hầm ngục, ấm bụng dân làng."
+      "description": "NÆ°á»›c sÃºp thanh mÃ¡t tá»« náº¥m háº§m ngá»¥c, áº¥m bá»¥ng dÃ¢n lÃ ng."
     },
     {
       "id": "dish_steak",
-      "displayName": "Bít tết bùng nổ",
+      "displayName": "BÃ­t táº¿t bÃ¹ng ná»•",
       "category": "Dish",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Thịt quái áp chảo bằng nhiệt của lõi bọ nổ, cay tê đầu lưỡi!"
+      "description": "Thá»‹t quÃ¡i Ã¡p cháº£o báº±ng nhiá»‡t cá»§a lÃµi bá» ná»•, cay tÃª Ä‘áº§u lÆ°á»¡i!"
     },
     {
       "id": "dish_feast",
-      "displayName": "Đại tiệc Vua Thú",
+      "displayName": "Äáº¡i tiá»‡c Vua ThÃº",
       "category": "Dish",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Sườn Boss hoàng kim cùng nấm và thịt quái — món đỉnh cao của làng Dun."
+      "description": "SÆ°á»n Boss hoÃ ng kim cÃ¹ng náº¥m vÃ  thá»‹t quÃ¡i â€” mÃ³n Ä‘á»‰nh cao cá»§a lÃ ng Dun."
     },
     {
       "id": "slime_gel",
-      "displayName": "Chất nhầy dẻo",
+      "displayName": "Cháº¥t nháº§y dáº»o",
       "category": "CommonIngredient",
       "maxStack": 5,
       "sellPrice": 12,
-      "description": "Rơi từ Slime Tầng 1. Dai, đàn hồi, dùng làm chất tạo đông cho món ăn."
+      "description": "RÆ¡i tá»« Slime Táº§ng 1. Dai, Ä‘Ã n há»“i, dÃ¹ng lÃ m cháº¥t táº¡o Ä‘Ã´ng cho mÃ³n Äƒn."
     },
     {
       "id": "bone_fragment",
-      "displayName": "Mẩu xương vụn",
+      "displayName": "Máº©u xÆ°Æ¡ng vá»¥n",
       "category": "CommonIngredient",
       "maxStack": 5,
       "sellPrice": 10,
-      "description": "Rơi từ Bọ Tầng 1, 2. Đập dập ninh lấy tủy hầm xúp."
+      "description": "RÆ¡i tá»« Bá» Táº§ng 1, 2. Äáº­p dáº­p ninh láº¥y tá»§y háº§m xÃºp."
     },
     {
       "id": "snake_meat",
-      "displayName": "Thịt nạc Rắn khổng lồ",
+      "displayName": "Thá»‹t náº¡c Ráº¯n khá»•ng lá»“",
       "category": "BossMaterial",
       "maxStack": 5,
       "sellPrice": 50,
-      "description": "Rơi từ Boss Rắn Tầng 1. Thớ thịt dày, chắc, thơm nồng."
+      "description": "RÆ¡i tá»« Boss Ráº¯n Táº§ng 1. Thá»› thá»‹t dÃ y, cháº¯c, thÆ¡m ná»“ng."
     },
     {
       "id": "dried_meat",
-      "displayName": "Thớ thịt khô",
+      "displayName": "Thá»› thá»‹t khÃ´",
       "category": "CommonIngredient",
       "maxStack": 5,
       "sellPrice": 15,
-      "description": "Rơi từ Bọ Tầng 2, 4. Thịt sấy tự nhiên trong ngục tối, mằn mặn."
+      "description": "RÆ¡i tá»« Bá» Táº§ng 2, 4. Thá»‹t sáº¥y tá»± nhiÃªn trong ngá»¥c tá»‘i, máº±n máº·n."
     },
     {
       "id": "poison_moss",
-      "displayName": "Củ rêu lọc độc",
+      "displayName": "Cá»§ rÃªu lá»c Ä‘á»™c",
       "category": "CommonIngredient",
       "maxStack": 5,
       "sellPrice": 15,
-      "description": "Rơi từ Slime Tầng 2. Rễ thảo mộc đầm lầy, trung hòa ám khí độc hại."
+      "description": "RÆ¡i tá»« Slime Táº§ng 2. Rá»… tháº£o má»™c Ä‘áº§m láº§y, trung hÃ²a Ã¡m khÃ­ Ä‘á»™c háº¡i."
     },
     {
       "id": "boar_shoulder",
-      "displayName": "Nạc vai heo rừng",
+      "displayName": "Náº¡c vai heo rá»«ng",
       "category": "BossMaterial",
       "maxStack": 5,
       "sellPrice": 70,
-      "description": "Rơi từ Boss Lợn Rừng Tầng 2. Tỷ lệ mỡ nạc đan xen béo ngậy."
+      "description": "RÆ¡i tá»« Boss Lá»£n Rá»«ng Táº§ng 2. Tá»· lá»‡ má»¡ náº¡c Ä‘an xen bÃ©o ngáº­y."
     },
     {
       "id": "snow_crystal",
-      "displayName": "Tinh thể tuyết vụn",
+      "displayName": "Tinh thá»ƒ tuyáº¿t vá»¥n",
       "category": "CommonIngredient",
       "maxStack": 5,
       "sellPrice": 22,
-      "description": "Rơi từ Nấm Tầng 3. Bụi băng vĩnh cửu, giữ nhiệt lạnh cực lâu."
+      "description": "RÆ¡i tá»« Náº¥m Táº§ng 3. Bá»¥i bÄƒng vÄ©nh cá»­u, giá»¯ nhiá»‡t láº¡nh cá»±c lÃ¢u."
     },
     {
       "id": "frozen_slime",
-      "displayName": "Dịch Slime đông lạnh",
+      "displayName": "Dá»‹ch Slime Ä‘Ã´ng láº¡nh",
       "category": "CommonIngredient",
       "maxStack": 5,
       "sellPrice": 22,
-      "description": "Rơi từ Slime Tầng 3. Sền sệt, mát lạnh như kem tuyết."
+      "description": "RÆ¡i tá»« Slime Táº§ng 3. Sá»n sá»‡t, mÃ¡t láº¡nh nhÆ° kem tuyáº¿t."
     },
     {
       "id": "golem_core",
-      "displayName": "Tủy đá nguyên khối",
+      "displayName": "Tá»§y Ä‘Ã¡ nguyÃªn khá»‘i",
       "category": "BossMaterial",
       "maxStack": 5,
       "sellPrice": 95,
-      "description": "Rơi từ Boss Người Đá Tầng 3. Khoáng thạch mềm như bơ nằm trong ngực quái đá."
+      "description": "RÆ¡i tá»« Boss NgÆ°á»i ÄÃ¡ Táº§ng 3. KhoÃ¡ng tháº¡ch má»m nhÆ° bÆ¡ náº±m trong ngá»±c quÃ¡i Ä‘Ã¡."
     },
     {
       "id": "fire_shard",
-      "displayName": "Hỏa thạch vụn",
+      "displayName": "Há»a tháº¡ch vá»¥n",
       "category": "CommonIngredient",
       "maxStack": 5,
       "sellPrice": 30,
-      "description": "Rơi từ quái rực lửa Tầng 4. Tỏa nhiệt lượng cao, dùng áp chảo tái món ăn."
+      "description": "RÆ¡i tá»« quÃ¡i rá»±c lá»­a Táº§ng 4. Tá»a nhiá»‡t lÆ°á»£ng cao, dÃ¹ng Ã¡p cháº£o tÃ¡i mÃ³n Äƒn."
     },
     {
       "id": "knight_egg",
-      "displayName": "Trứng thiết giáp quái",
+      "displayName": "Trá»©ng thiáº¿t giÃ¡p quÃ¡i",
       "category": "BossMaterial",
       "maxStack": 5,
       "sellPrice": 140,
-      "description": "Rơi từ Boss Đôi Hiệp Sĩ Tầng 4. Vỏ cứng ánh kim, lòng đỏ bùi béo."
+      "description": "RÆ¡i tá»« Boss ÄÃ´i Hiá»‡p SÄ© Táº§ng 4. Vá» cá»©ng Ã¡nh kim, lÃ²ng Ä‘á» bÃ¹i bÃ©o."
     },
     {
       "id": "life_core",
-      "displayName": "Hạt nhân Sinh Mệnh",
+      "displayName": "Háº¡t nhÃ¢n Sinh Má»‡nh",
       "category": "BossMaterial",
       "maxStack": 1,
       "sellPrice": 400,
-      "description": "Rơi từ Boss Cuối Gwyn Tầng 5. Nguồn năng lượng tạo nên dungeon."
+      "description": "RÆ¡i tá»« Boss Cuá»‘i Gwyn Táº§ng 5. Nguá»“n nÄƒng lÆ°á»£ng táº¡o nÃªn dungeon."
     },
     {
       "id": "dish_mushroom_soup",
-      "displayName": "Xúp Nấm Dạ Quang",
+      "displayName": "XÃºp Náº¥m Dáº¡ Quang",
       "category": "Dish",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Món Tầng 1 từ nấm hang phát quang và mẩu xương vụn."
+      "description": "MÃ³n Táº§ng 1 tá»« náº¥m hang phÃ¡t quang vÃ  máº©u xÆ°Æ¡ng vá»¥n."
     },
     {
       "id": "dish_slime_jelly",
-      "displayName": "Thạch Slime Mềm",
+      "displayName": "Tháº¡ch Slime Má»m",
       "category": "Dish",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Món Tầng 1 thanh mát, dai giòn từ chất nhầy dẻo."
+      "description": "MÃ³n Táº§ng 1 thanh mÃ¡t, dai giÃ²n tá»« cháº¥t nháº§y dáº»o."
     },
     {
       "id": "dish_snake_grill",
-      "displayName": "Thịt Nướng Độc Mãng Xà",
+      "displayName": "Thá»‹t NÆ°á»›ng Äá»™c MÃ£ng XÃ ",
       "category": "Dish",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Món Boss Tầng 1 thơm nồng từ thịt nạc Rắn khổng lồ."
+      "description": "MÃ³n Boss Táº§ng 1 thÆ¡m ná»“ng tá»« thá»‹t náº¡c Ráº¯n khá»•ng lá»“."
     },
     {
       "id": "dish_smoked_meat",
-      "displayName": "Thịt Xông Khói Tro Tàn",
+      "displayName": "Thá»‹t XÃ´ng KhÃ³i Tro TÃ n",
       "category": "Dish",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Món Tầng 2 đậm vị từ thớ thịt khô và mẩu xương vụn."
+      "description": "MÃ³n Táº§ng 2 Ä‘áº­m vá»‹ tá»« thá»› thá»‹t khÃ´ vÃ  máº©u xÆ°Æ¡ng vá»¥n."
     },
     {
       "id": "dish_boar_stew",
-      "displayName": "Thịt Heo Rừng Hầm Đầm Lầy",
+      "displayName": "Thá»‹t Heo Rá»«ng Háº§m Äáº§m Láº§y",
       "category": "Dish",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Món Boss Tầng 2 béo ngậy từ nạc vai heo rừng và củ rêu lọc độc."
+      "description": "MÃ³n Boss Táº§ng 2 bÃ©o ngáº­y tá»« náº¡c vai heo rá»«ng vÃ  cá»§ rÃªu lá»c Ä‘á»™c."
     },
     {
       "id": "dish_ice_cream",
-      "displayName": "Kem Đá Pha Lê Băng",
+      "displayName": "Kem ÄÃ¡ Pha LÃª BÄƒng",
       "category": "Dish",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Món Tầng 3 mát lạnh từ tinh thể tuyết vụn và dịch Slime đông lạnh."
+      "description": "MÃ³n Táº§ng 3 mÃ¡t láº¡nh tá»« tinh thá»ƒ tuyáº¿t vá»¥n vÃ  dá»‹ch Slime Ä‘Ã´ng láº¡nh."
     },
     {
       "id": "dish_golem_marrow",
-      "displayName": "Tủy Đá Hấp Rêu Cổ",
+      "displayName": "Tá»§y ÄÃ¡ Háº¥p RÃªu Cá»•",
       "category": "Dish",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Món Boss Tầng 3 béo mịn từ tủy đá nguyên khối."
+      "description": "MÃ³n Boss Táº§ng 3 bÃ©o má»‹n tá»« tá»§y Ä‘Ã¡ nguyÃªn khá»‘i."
     },
     {
       "id": "dish_flame_steak",
-      "displayName": "Thịt Tái Bốc Lửa",
+      "displayName": "Thá»‹t TÃ¡i Bá»‘c Lá»­a",
       "category": "Dish",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Món Tầng 4 áp chảo tái bằng hỏa thạch vụn."
+      "description": "MÃ³n Táº§ng 4 Ã¡p cháº£o tÃ¡i báº±ng há»a tháº¡ch vá»¥n."
     },
     {
       "id": "dish_royal_feast",
-      "displayName": "Bữa Tiệc Thiết Kỵ Hoàng Gia",
+      "displayName": "Bá»¯a Tiá»‡c Thiáº¿t Ká»µ HoÃ ng Gia",
       "category": "Dish",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Món Boss Tầng 4 cao cấp từ trứng thiết giáp quái và hỏa thạch vụn."
+      "description": "MÃ³n Boss Táº§ng 4 cao cáº¥p tá»« trá»©ng thiáº¿t giÃ¡p quÃ¡i vÃ  há»a tháº¡ch vá»¥n."
     },
     {
       "id": "dish_origin_soup",
-      "displayName": "Canh Khởi Nguyên",
+      "displayName": "Canh Khá»Ÿi NguyÃªn",
       "category": "Dish",
       "maxStack": 5,
       "sellPrice": 0,
-      "description": "Mỹ vị cuối Tầng 5 hội tụ Hạt nhân Sinh Mệnh và tinh hoa 4 tầng ngục."
+      "description": "Má»¹ vá»‹ cuá»‘i Táº§ng 5 há»™i tá»¥ Háº¡t nhÃ¢n Sinh Má»‡nh vÃ  tinh hoa 4 táº§ng ngá»¥c."
     }
   ],
   "recipes": [
@@ -292,7 +285,7 @@
       "goldPrice": 35,
       "reputation": 5,
       "outputAmount": 1,
-      "unlocked": true,
+      "unlocked": false,
       "ingredients": [
         { "itemId": "monster_meat", "amount": 2 }
       ]
@@ -303,7 +296,7 @@
       "goldPrice": 45,
       "reputation": 8,
       "outputAmount": 1,
-      "unlocked": true,
+      "unlocked": false,
       "ingredients": [
         { "itemId": "cave_mushroom", "amount": 2 }
       ]
@@ -314,7 +307,7 @@
       "goldPrice": 85,
       "reputation": 15,
       "outputAmount": 1,
-      "unlocked": true,
+      "unlocked": false,
       "ingredients": [
         { "itemId": "monster_meat", "amount": 2 },
         { "itemId": "bomb_core", "amount": 1 }
@@ -326,7 +319,7 @@
       "goldPrice": 220,
       "reputation": 35,
       "outputAmount": 1,
-      "unlocked": true,
+      "unlocked": false,
       "ingredients": [
         { "itemId": "boss_rib", "amount": 1 },
         { "itemId": "cave_mushroom", "amount": 2 },
@@ -339,7 +332,7 @@
       "goldPrice": 30,
       "reputation": 5,
       "outputAmount": 1,
-      "unlocked": true,
+      "unlocked": false,
       "ingredients": [
         { "itemId": "cave_mushroom", "amount": 2 },
         { "itemId": "bone_fragment", "amount": 1 }
@@ -351,7 +344,7 @@
       "goldPrice": 45,
       "reputation": 6,
       "outputAmount": 1,
-      "unlocked": true,
+      "unlocked": false,
       "ingredients": [
         { "itemId": "slime_gel", "amount": 3 }
       ]
@@ -362,7 +355,7 @@
       "goldPrice": 130,
       "reputation": 18,
       "outputAmount": 1,
-      "unlocked": true,
+      "unlocked": false,
       "ingredients": [
         { "itemId": "snake_meat", "amount": 1 },
         { "itemId": "cave_mushroom", "amount": 2 }
@@ -374,7 +367,7 @@
       "goldPrice": 60,
       "reputation": 10,
       "outputAmount": 1,
-      "unlocked": true,
+      "unlocked": false,
       "ingredients": [
         { "itemId": "dried_meat", "amount": 2 },
         { "itemId": "bone_fragment", "amount": 1 }
@@ -386,7 +379,7 @@
       "goldPrice": 180,
       "reputation": 24,
       "outputAmount": 1,
-      "unlocked": true,
+      "unlocked": false,
       "ingredients": [
         { "itemId": "boar_shoulder", "amount": 1 },
         { "itemId": "poison_moss", "amount": 2 }
@@ -398,7 +391,7 @@
       "goldPrice": 85,
       "reputation": 12,
       "outputAmount": 1,
-      "unlocked": true,
+      "unlocked": false,
       "ingredients": [
         { "itemId": "snow_crystal", "amount": 2 },
         { "itemId": "frozen_slime", "amount": 2 }
@@ -410,7 +403,7 @@
       "goldPrice": 240,
       "reputation": 30,
       "outputAmount": 1,
-      "unlocked": true,
+      "unlocked": false,
       "ingredients": [
         { "itemId": "golem_core", "amount": 1 },
         { "itemId": "snow_crystal", "amount": 2 }
@@ -422,7 +415,7 @@
       "goldPrice": 120,
       "reputation": 16,
       "outputAmount": 1,
-      "unlocked": true,
+      "unlocked": false,
       "ingredients": [
         { "itemId": "dried_meat", "amount": 2 },
         { "itemId": "fire_shard", "amount": 1 }
@@ -434,7 +427,7 @@
       "goldPrice": 350,
       "reputation": 45,
       "outputAmount": 1,
-      "unlocked": true,
+      "unlocked": false,
       "ingredients": [
         { "itemId": "knight_egg", "amount": 1 },
         { "itemId": "fire_shard", "amount": 2 }
@@ -446,7 +439,7 @@
       "goldPrice": 1000,
       "reputation": 100,
       "outputAmount": 1,
-      "unlocked": true,
+      "unlocked": false,
       "ingredients": [
         { "itemId": "life_core", "amount": 1 },
         { "itemId": "snake_meat", "amount": 1 },
@@ -457,3 +450,4 @@
     }
   ]
 }
+

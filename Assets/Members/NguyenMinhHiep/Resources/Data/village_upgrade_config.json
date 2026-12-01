@@ -1,0 +1,255 @@
+{
+  "version": "1.0.0",
+  "description": "Cơ sở dữ liệu JSON cho Làng Londo: Tiệm Trưởng Làng (Bảng 7.7), 13 Nguyên liệu Dungeon (Bảng 7.1) và Hệ thống Nâng cấp Trang bị & Nội thất (Bảng 7.5, 7.6) - Dùng chung cho Gameplay & Backend",
+  "shopItems": [
+    {
+      "id": "health_potion",
+      "displayName": "Bình Máu Hồi Phục",
+      "category": "Hồi phục",
+      "description": "Hồi ngay 20 HP. Thời gian uống 0.3s. Vật phẩm thiết yếu khi xuống hầm ngục.",
+      "buyPrice": 25,
+      "sellPrice": 15,
+      "maxStack": 5,
+      "requiredBossFloor": 0
+    },
+    {
+      "id": "grenade_explo",
+      "displayName": "Lựu Đạn Nổ",
+      "category": "Sát thương AoE",
+      "description": "Ném tối đa 7m. Gây 50 sát thương diện rộng bán kính 2.5m, đẩy lùi quái nhỏ.",
+      "buyPrice": 40,
+      "sellPrice": 25,
+      "maxStack": 5,
+      "requiredBossFloor": 1
+    },
+    {
+      "id": "grenade_poison",
+      "displayName": "Lựu Đạn Độc",
+      "category": "DoT & Làm chậm",
+      "description": "Tạo khói độc bán kính 3m trong 4s. Làm chậm quái 40%, gây 8 sát thương mỗi 0.5s.",
+      "buyPrice": 45,
+      "sellPrice": 25,
+      "maxStack": 5,
+      "requiredBossFloor": 1
+    },
+    {
+      "id": "grenade_ice",
+      "displayName": "Lựu Đạn Băng",
+      "category": "Khống chế",
+      "description": "Phát tán khí lạnh bán kính 2.5m. Gây 15 sát thương và đóng băng quái trong 2.0s.",
+      "buyPrice": 50,
+      "sellPrice": 30,
+      "maxStack": 5,
+      "requiredBossFloor": 2
+    }
+  ],
+  "extraItems": [
+    {
+      "id": "cave_mushroom",
+      "displayName": "Nấm Hang Phát Quang",
+      "category": "Nguyên liệu T1",
+      "description": "Rơi từ Nấm Tầng 1: Tỏa sáng xanh dịu, vị ngọt giòn thanh đạm, dùng nấu xúp.",
+      "buyPrice": 15,
+      "sellPrice": 10,
+      "maxStack": 5,
+      "requiredBossFloor": 0
+    },
+    {
+      "id": "slime_gel",
+      "displayName": "Chất Nhầy Dẻo",
+      "category": "Nguyên liệu T1",
+      "description": "Rơi từ Slime Tầng 1. Dai, đàn hồi, dùng làm chất tạo đông món Thạch Slime.",
+      "buyPrice": 20,
+      "sellPrice": 12,
+      "maxStack": 5,
+      "requiredBossFloor": 0
+    },
+    {
+      "id": "bone_fragment",
+      "displayName": "Mẩu Xương Vụn",
+      "category": "Nguyên liệu T1-2",
+      "description": "Rơi từ Bọ Tầng 1, 2: Đập dập ninh lấy tủy hầm xúp bồi bổ.",
+      "buyPrice": 15,
+      "sellPrice": 10,
+      "maxStack": 5,
+      "requiredBossFloor": 0
+    },
+    {
+      "id": "snake_meat",
+      "displayName": "Thịt Nạc Rắn Khổng Lồ",
+      "category": "Nguyên liệu Boss T1",
+      "description": "Rơi từ Boss Rắn Khổng Lồ Tầng 1. Thớ thịt dày chắc thơm nồng.",
+      "buyPrice": 80,
+      "sellPrice": 50,
+      "maxStack": 5,
+      "requiredBossFloor": 0
+    },
+    {
+      "id": "dried_meat",
+      "displayName": "Thớ Thịt Khô",
+      "category": "Nguyên liệu T2-4",
+      "description": "Rơi từ Bọ Tầng 2, 4. Thịt sấy tự nhiên trong ngục tối, vị mặn đậm đà.",
+      "buyPrice": 25,
+      "sellPrice": 15,
+      "maxStack": 5,
+      "requiredBossFloor": 0
+    },
+    {
+      "id": "poison_moss",
+      "displayName": "Củ Rêu Lọc Độc",
+      "category": "Nguyên liệu T2",
+      "description": "Rơi từ Slime Tầng 2. Rễ thảo mộc đầm lầy giúp trung hòa ám khí độc hại.",
+      "buyPrice": 25,
+      "sellPrice": 15,
+      "maxStack": 5,
+      "requiredBossFloor": 0
+    },
+    {
+      "id": "boar_shoulder",
+      "displayName": "Nạc Vai Heo Rừng",
+      "category": "Nguyên liệu Boss T2",
+      "description": "Rơi từ Boss Lợn Rừng Khổng Lồ Tầng 2. Tỷ lệ mỡ nạc đan xen béo ngậy.",
+      "buyPrice": 110,
+      "sellPrice": 70,
+      "maxStack": 5,
+      "requiredBossFloor": 0
+    },
+    {
+      "id": "snow_crystal",
+      "displayName": "Tinh Thể Tuyết Vụn",
+      "category": "Nguyên liệu T3",
+      "description": "Rơi từ Nấm Tầng 3. Bụi băng vĩnh cửu, giữ nhiệt lạnh cực lâu.",
+      "buyPrice": 35,
+      "sellPrice": 22,
+      "maxStack": 5,
+      "requiredBossFloor": 0
+    },
+    {
+      "id": "frozen_slime",
+      "displayName": "Dịch Slime Đông Lạnh",
+      "category": "Nguyên liệu T3",
+      "description": "Rơi từ Slime Tầng 3. Sền sệt, mát lạnh như kem tuyết.",
+      "buyPrice": 35,
+      "sellPrice": 22,
+      "maxStack": 5,
+      "requiredBossFloor": 0
+    },
+    {
+      "id": "golem_core",
+      "displayName": "Tủy Đá Nguyên Khối",
+      "category": "Nguyên liệu Boss T3",
+      "description": "Rơi từ Boss Người Đá Khổng Lồ Tầng 3. Khoáng thạch mềm như bơ nằm trong ngực quái đá.",
+      "buyPrice": 150,
+      "sellPrice": 95,
+      "maxStack": 5,
+      "requiredBossFloor": 0
+    },
+    {
+      "id": "fire_shard",
+      "displayName": "Hỏa Thạch Vụn",
+      "category": "Nguyên liệu T4",
+      "description": "Rơi từ quái rực lửa Tầng 4. Tỏa nhiệt lượng cao, dùng áp chảo tái món ăn.",
+      "buyPrice": 45,
+      "sellPrice": 30,
+      "maxStack": 5,
+      "requiredBossFloor": 0
+    },
+    {
+      "id": "knight_egg",
+      "displayName": "Trứng Thiết Giáp Quái",
+      "category": "Nguyên liệu Boss T4",
+      "description": "Rơi từ Đôi Hiệp Sĩ Tầng 4. Vỏ cứng ánh kim, lòng đỏ bùi béo.",
+      "buyPrice": 220,
+      "sellPrice": 140,
+      "maxStack": 5,
+      "requiredBossFloor": 0
+    },
+    {
+      "id": "life_core",
+      "displayName": "Hạt Nhân Sinh Mệnh",
+      "category": "Huyền thoại T5",
+      "description": "Rơi từ Boss Cuối Gwyn Tầng 5. Nguồn năng lượng tạo nên dungeon và ký ức nhân vật chính.",
+      "buyPrice": 600,
+      "sellPrice": 400,
+      "maxStack": 1,
+      "requiredBossFloor": 0
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "Sword",
+      "displayName": "Kiếm Thợ Săn",
+      "description": "Mỗi cấp tăng sát thương đánh thường, đòn mạnh và kỹ năng.",
+      "iconName": "Upgrade_Sword",
+      "isWeapon": true,
+      "levels": [
+        { "level": 1, "goldCost": 0, "requiredBossFloor": 0, "requiredReputation": 0, "lightDamage": 20, "heavyDamage": 40, "skillDamage": 60, "skillCooldown": "60s", "unlockText": "Mặc định đầu game", "materials": [] },
+        { "level": 2, "goldCost": 150, "requiredBossFloor": 1, "requiredReputation": 0, "lightDamage": 30, "heavyDamage": 55, "skillDamage": 85, "skillCooldown": "60s", "unlockText": "Hạ Boss Tầng 1", "materials": [ { "itemId": "snake_meat", "displayName": "Thịt nạc Rắn khổng lồ", "count": 1 }, { "itemId": "bone_fragment", "displayName": "Mẩu xương vụn", "count": 3 } ] },
+        { "level": 3, "goldCost": 450, "requiredBossFloor": 2, "requiredReputation": 0, "lightDamage": 40, "heavyDamage": 80, "skillDamage": 125, "skillCooldown": "2 phút", "unlockText": "Hạ Boss Tầng 2", "materials": [ { "itemId": "boar_shoulder", "displayName": "Nạc vai heo rừng", "count": 1 }, { "itemId": "poison_moss", "displayName": "Củ rêu lọc độc", "count": 4 } ] },
+        { "level": 4, "goldCost": 950, "requiredBossFloor": 3, "requiredReputation": 0, "lightDamage": 50, "heavyDamage": 120, "skillDamage": 180, "skillCooldown": "2 phút", "unlockText": "Hạ Boss Tầng 3", "materials": [ { "itemId": "golem_core", "displayName": "Tủy đá nguyên khối", "count": 1 }, { "itemId": "snow_crystal", "displayName": "Tinh thể tuyết vụn", "count": 5 } ] }
+      ]
+    },
+    {
+      "id": "Bow",
+      "displayName": "Cung Tầm Xa",
+      "description": "Mỗi cấp tăng sát thương bắn nhanh và mũi tên kỹ năng (bắn tụ lực tăng theo kỹ năng).",
+      "iconName": "Upgrade_Bow",
+      "isWeapon": true,
+      "levels": [
+        { "level": 1, "goldCost": 0, "requiredBossFloor": 0, "requiredReputation": 0, "lightDamage": 5, "heavyDamage": 0, "skillDamage": 45, "skillCooldown": "60s", "unlockText": "Mặc định đầu game", "materials": [] },
+        { "level": 2, "goldCost": 150, "requiredBossFloor": 1, "requiredReputation": 0, "lightDamage": 10, "heavyDamage": 0, "skillDamage": 65, "skillCooldown": "60s", "unlockText": "Hạ Boss Tầng 1", "materials": [ { "itemId": "snake_meat", "displayName": "Thịt nạc Rắn khổng lồ", "count": 1 }, { "itemId": "cave_mushroom", "displayName": "Nấm hang phát quang", "count": 3 } ] },
+        { "level": 3, "goldCost": 450, "requiredBossFloor": 2, "requiredReputation": 0, "lightDamage": 15, "heavyDamage": 0, "skillDamage": 100, "skillCooldown": "2 phút", "unlockText": "Hạ Boss Tầng 2", "materials": [ { "itemId": "boar_shoulder", "displayName": "Nạc vai heo rừng", "count": 1 }, { "itemId": "poison_moss", "displayName": "Củ rêu lọc độc", "count": 4 } ] },
+        { "level": 4, "goldCost": 950, "requiredBossFloor": 3, "requiredReputation": 0, "lightDamage": 20, "heavyDamage": 0, "skillDamage": 150, "skillCooldown": "2 phút", "unlockText": "Hạ Boss Tầng 3", "materials": [ { "itemId": "golem_core", "displayName": "Tủy đá nguyên khối", "count": 1 }, { "itemId": "snow_crystal", "displayName": "Tinh thể tuyết vụn", "count": 5 } ] }
+      ]
+    },
+    {
+      "id": "Table",
+      "displayName": "Bàn ghế ăn",
+      "description": "Giảm tốc độ trừ Danh tiếng khi khách ngồi chờ món.",
+      "iconName": "Upgrade_Table",
+      "isWeapon": false,
+      "levels": [
+        { "level": 1, "goldCost": 0, "requiredBossFloor": 0, "requiredReputation": 0, "reductionPercent": 0, "unlockText": "Có sẵn 4 bộ ban đầu", "materials": [] },
+        { "level": 2, "goldCost": 250, "requiredBossFloor": 1, "requiredReputation": 0, "reductionPercent": 15, "unlockText": "Vượt qua Tầng 1 Dungeon", "materials": [] },
+        { "level": 3, "goldCost": 650, "requiredBossFloor": 3, "requiredReputation": 0, "reductionPercent": 30, "unlockText": "Vượt qua Tầng 3 Dungeon", "materials": [] }
+      ]
+    },
+    {
+      "id": "Oven",
+      "displayName": "Lò nướng",
+      "description": "Giảm Danh tiếng bị trừ khi khách chờ quá lâu rồi bỏ về.",
+      "iconName": "Upgrade_Oven",
+      "isWeapon": false,
+      "levels": [
+        { "level": 1, "goldCost": 0, "requiredBossFloor": 0, "requiredReputation": 0, "reductionPercent": 0, "unlockText": "Có sẵn 1", "materials": [] },
+        { "level": 2, "goldCost": 200, "requiredBossFloor": 1, "requiredReputation": 0, "reductionPercent": 15, "unlockText": "Vượt qua Tầng 1 Dungeon", "materials": [] },
+        { "level": 3, "goldCost": 550, "requiredBossFloor": 2, "requiredReputation": 0, "reductionPercent": 30, "unlockText": "Vượt qua Tầng 2 Dungeon", "materials": [] }
+      ]
+    },
+    {
+      "id": "Cashier",
+      "displayName": "Quầy thu ngân",
+      "description": "Giảm thêm tốc độ trừ Danh tiếng toàn quán.",
+      "iconName": "Upgrade_Counter",
+      "isWeapon": false,
+      "levels": [
+        { "level": 1, "goldCost": 0, "requiredBossFloor": 0, "requiredReputation": 0, "reductionPercent": 0, "unlockText": "Mặc định đầu game", "materials": [] },
+        { "level": 2, "goldCost": 300, "requiredBossFloor": 2, "requiredReputation": 0, "reductionPercent": 10, "unlockText": "Vượt qua Tầng 2 Dungeon", "materials": [] },
+        { "level": 3, "goldCost": 850, "requiredBossFloor": 4, "requiredReputation": 0, "reductionPercent": 20, "unlockText": "Vượt qua Tầng 4 Dungeon", "materials": [] }
+      ]
+    },
+    {
+      "id": "Space",
+      "displayName": "Không gian quán",
+      "description": "Thương nhân bớt khó tính: giảm tốc độ trừ Danh tiếng khi Thương nhân chờ.",
+      "iconName": "Upgrade_Space",
+      "isWeapon": false,
+      "levels": [
+        { "level": 1, "goldCost": 0, "requiredBossFloor": 0, "requiredReputation": 0, "merchantDrainPerSecond": 0.5, "unlockText": "Mặc định đầu game", "materials": [] },
+        { "level": 2, "goldCost": 400, "requiredBossFloor": 0, "requiredReputation": 200, "merchantDrainPerSecond": 0.35, "unlockText": "Tích lũy đạt 200 Danh tiếng", "materials": [] },
+        { "level": 3, "goldCost": 900, "requiredBossFloor": 0, "requiredReputation": 400, "merchantDrainPerSecond": 0.25, "unlockText": "Tích lũy đạt 400 Danh tiếng", "materials": [] }
+      ]
+    }
+  ]
+}
+

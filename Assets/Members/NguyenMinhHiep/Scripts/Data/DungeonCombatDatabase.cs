@@ -116,6 +116,8 @@ namespace NguyenVanHai.Data
         public string dropItemId = "snake_meat";
         public string dropItemName = "Nguyên liệu Boss";
         public int dropCount = 1;
+        public string dropRecipeId = "";
+        public string dropRecipeName = "";
         public BossSkillDto skill1 = new BossSkillDto();
         public BossSkillDto skill2 = new BossSkillDto();
         public BossSkillDto skill3 = new BossSkillDto();
@@ -134,14 +136,14 @@ namespace NguyenVanHai.Data
     }
 
     /// <summary>
-    /// Bộ nạp dữ liệu JSON trung tâm cho toàn bộ thông số chiến đấu trong Dungeon:
-    /// - Đọc từ: Assets/Members/NguyenVanHai/Data/dungeon_combat_config.json
-    ///   (và fallback qua Resources/Data/dungeon_combat_config.json khi đóng gói Build).
+    /// Bộ nạp dữ liệu JSON trung tâm cho toàn bộ thông số chiến đấu trong Dungeon (Backend NguyenMinhHiep):
+    /// - Đọc từ: Assets/Members/NguyenMinhHiep/Resources/Data/dungeon_combat_config.json
+    ///   (fallback qua Resources.Load("Data/dungeon_combat_config") khi đóng gói Build).
     /// - Cung cấp API tĩnh cho toàn bộ script của NguyenVanHai và Backend của NguyenMinhHiep gọi trực tiếp.
     /// </summary>
     public static class DungeonCombatDatabase
     {
-        private const string DIRECT_JSON_RELATIVE_PATH = "Members/NguyenVanHai/Data/dungeon_combat_config.json";
+        private const string DIRECT_JSON_RELATIVE_PATH = "Members/NguyenMinhHiep/Resources/Data/dungeon_combat_config.json";
         private const string RESOURCES_JSON_PATH = "Data/dungeon_combat_config";
 
         private static bool isLoaded = false;

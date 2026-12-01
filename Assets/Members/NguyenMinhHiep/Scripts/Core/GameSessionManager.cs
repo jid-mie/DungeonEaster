@@ -51,10 +51,14 @@ namespace DungeonEater.Session
     {
         public int currentDay = 1;
         public GameDayPhase currentPhase = GameDayPhase.MorningBreak;
-        public int gold = 10000;
-        public int reputation = 1000;
+        public int gold = 0;
+        public int reputation = 0;
         public int unlockedFloor = 1;
         public int bagSlotCapacity = 10;
+
+        // Máu xuyên suốt các scene (chỉ hồi đầy 100% khi ngủ dậy tại Giường; chết ở Dungeon dậy còn 20 HP)
+        public float currentHealth = 100f;
+        public float maxHealth = 100f;
 
         public List<SessionItemSlot> bagSlots = new List<SessionItemSlot>();
         public List<SessionItemSlot> quickSlots = new List<SessionItemSlot>();
@@ -68,9 +72,36 @@ namespace DungeonEater.Session
         public int spaceLevel = 1;
         public List<int> defeatedBossFloors = new List<int>();
 
+        // Tiến trình công thức & rương công thức cố định trong Dungeon
+        public List<string> unlockedRecipeIds = new List<string>();
+        public List<string> openedChestIds = new List<string>();
+
         // Cutscene mở đầu (TranHuuHau.Prologue.PrologueDirector). Mặc định true để save cũ không phải xem lại.
         public bool prologueCompleted = true;
         public int prologueStage = 0;
+
+        // Hệ thống nhiều file save (3 Slot) & Kết thúc Boss cuối Gwyn
+        public int slotIndex = 1;
+        public string savedTimestamp = "";
+        public long savedUnixSeconds = 0;
+        public bool isGameEnded = false;
+        public string endingTitle = "";
+        public int gwynSealedCount = 0;
+    }
+
+    public class SaveSlotSummary
+    {
+        public int slotIndex;
+        public bool exists;
+        public bool isGameEnded;
+        public string endingTitle;
+        public int currentDay;
+        public int gold;
+        public int reputation;
+        public int unlockedFloor;
+        public int gwynSealedCount;
+        public string savedTimestamp;
+        public long savedUnixSeconds;
     }
 
     /// <summary>
@@ -88,32 +119,72 @@ namespace DungeonEater.Session
         [Header("--- Kho Icon dùng chung 3 Scene ---")]
         [SerializeField] private SharedItemIconCatalog iconCatalog;
 
-        [Header("--- Cấu hình mặc định khi chơi mới ---")]
-        [SerializeField] private int startingGold = 10000;
-        [SerializeField] private int startingReputation = 1000;
+        [Header("--- Cấu hình mặc định khi chơi mới (New Game trắng tinh) ---")]
+        [SerializeField] private int startingGold = 0;
+        [SerializeField] private int startingReputation = 0;
         [SerializeField] private bool autoLoadSaveOnStart = true;
 
         [Header("--- Hiển thị thẻ Ngày / Buổi trên HUD ---")]
         [SerializeField] private bool showDayPhaseBadge = true;
 
+        public const int MaxSaveSlots = 3;
+
         public SessionSaveData Data { get; private set; } = new SessionSaveData();
         public SharedItemIconCatalog IconCatalog => iconCatalog;
         public string PendingSpawnPointId { get; private set; } = "";
         public bool HasInitializedInventory { get; private set; } = false;
+        public int ActiveSlotIndex { get; private set; } = 1;
 
         public event Action OnSessionChanged;
 
         private GameObject dayBadgePanel;
         private Text dayBadgeText;
 
-        private static string SaveFilePath => Path.Combine(Application.persistentDataPath, "dungeon_eater_save.json");
-        public static bool HasSaveFile => File.Exists(SaveFilePath);
+        private static string LegacySaveFilePath => Path.Combine(Application.persistentDataPath, "dungeon_eater_save.json");
+        public static string GetSlotFilePath(int slotIndex) =>
+            Path.Combine(Application.persistentDataPath, $"dungeon_eater_slot_{Mathf.Clamp(slotIndex, 1, MaxSaveSlots)}.json");
+        private string ActiveSaveFilePath => GetSlotFilePath(ActiveSlotIndex);
+
+        public static bool HasAnyPlayableSave => GetLatestPlayableSlot() > 0;
+        public static bool HasAnySaveFile
+        {
+            get
+            {
+                MigrateLegacySaveIfNeeded();
+                for (int i = 1; i <= MaxSaveSlots; i++)
+                {
+                    if (File.Exists(GetSlotFilePath(i))) return true;
+                }
+                return false;
+            }
+        }
+        public static bool HasSaveFile => HasAnyPlayableSave;
 
         // Các ID nguyên liệu có thể bị mất 50% khi chết trong Dungeon (không trừ Bình máu / Lựu đạn)
         private static readonly HashSet<string> ConsumableIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "health_potion", "grenade_explo", "grenade_ice", "grenade_poison"
         };
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void HookBossRecipeDrops()
+        {
+            NguyenVanHai.Enemies.BossGiantSnakeAI.OnBossDefeated += () => UnlockBossRecipeFromJson("boss_giant_snake");
+            NguyenVanHai.Enemies.BossKingBoarAI.OnBossDefeated += () => UnlockBossRecipeFromJson("boss_king_boar");
+            NguyenVanHai.Enemies.BossStoneGolemAI.OnBossDefeated += () => UnlockBossRecipeFromJson("boss_stone_golem");
+            NguyenVanHai.Enemies.BossSwordKnightAI.OnDualBossDefeated += () => UnlockBossRecipeFromJson("boss_sword_knight");
+            NguyenVanHai.Enemies.BossGwynAI.OnBossDefeated += () => UnlockBossRecipeFromJson("boss_gwyn");
+        }
+
+        private static void UnlockBossRecipeFromJson(string bossId)
+        {
+            if (Instance == null) return;
+            var cfg = NguyenVanHai.Data.DungeonCombatDatabase.GetBoss(bossId);
+            if (cfg != null && !string.IsNullOrEmpty(cfg.dropRecipeId))
+            {
+                Instance.UnlockRecipe(cfg.dropRecipeId, cfg.dropRecipeName);
+            }
+        }
 
         private void Awake()
         {
@@ -125,13 +196,16 @@ namespace DungeonEater.Session
             Instance = this;
             if (transform.parent == null) DontDestroyOnLoad(gameObject);
 
-            if (autoLoadSaveOnStart && File.Exists(SaveFilePath))
+            MigrateLegacySaveIfNeeded();
+
+            int latestSlot = GetLatestPlayableSlot();
+            if (autoLoadSaveOnStart && latestSlot > 0)
             {
-                LoadFromDisk();
+                LoadFromSlot(latestSlot);
             }
             else
             {
-                InitializeNewSessionData();
+                InitializeNewSessionData(1);
             }
 
             if (showDayPhaseBadge)
@@ -149,21 +223,31 @@ namespace DungeonEater.Session
             if (Instance == this) Instance = null;
         }
 
-        private void InitializeNewSessionData()
+        private void InitializeNewSessionData(int slotIndex = 1)
         {
+            ActiveSlotIndex = Mathf.Clamp(slotIndex, 1, MaxSaveSlots);
+            var playerCfg = NguyenVanHai.Data.DungeonCombatDatabase.GetPlayerConfig();
+            float maxHp = playerCfg != null && playerCfg.maxHealth > 0f ? playerCfg.maxHealth : 100f;
+
             Data = new SessionSaveData
             {
+                slotIndex = ActiveSlotIndex,
                 currentDay = 1,
                 currentPhase = GameDayPhase.MorningBreak,
                 gold = startingGold,
                 reputation = startingReputation,
                 unlockedFloor = 1,
-                bagSlotCapacity = 10
+                bagSlotCapacity = 10,
+                currentHealth = maxHp,
+                maxHealth = maxHp,
+                isGameEnded = false,
+                endingTitle = "",
+                gwynSealedCount = 0
             };
             EnsureSlotArrays();
-            // Khởi đầu có 3 bình máu ở Quick Slot 1
-            Data.quickSlots[0] = new SessionItemSlot { itemId = "health_potion", displayName = "Bình Máu Hồi Phục", count = 3 };
+            // New Game trắng tinh: không có bất kỳ vật phẩm init nào
             HasInitializedInventory = true;
+            SyncHealthToSharedHud();
         }
 
         private void EnsureSlotArrays()
@@ -179,6 +263,12 @@ namespace DungeonEater.Session
             {
                 Data.quickSlots.Add(new SessionItemSlot());
             }
+
+            if (Data.defeatedBossFloors == null) Data.defeatedBossFloors = new List<int>();
+            if (Data.unlockedRecipeIds == null) Data.unlockedRecipeIds = new List<string>();
+            if (Data.openedChestIds == null) Data.openedChestIds = new List<string>();
+            if (Data.maxHealth <= 0f) Data.maxHealth = 100f;
+            if (Data.currentHealth <= 0f) Data.currentHealth = 20f;
         }
 
         // ========================== CHUYỂN SCENE & ĐỊNH VỊ SPAWN ==========================
@@ -290,11 +380,15 @@ namespace DungeonEater.Session
                 if (slot.count <= 0) slot.Clear();
             }
 
+            // Chết trong Dungeon: tỉnh dậy ở Làng buổi chiều với đúng 20 HP (chỉ ngủ dậy mới hồi đầy 100%)
+            Data.currentHealth = Mathf.Min(20f, Data.maxHealth);
+            SyncHealthToSharedHud();
+
             OnSessionChanged?.Invoke();
             DungeonBannerToast.Show(
                 lostTotal > 0
-                    ? $"Bạn đã gục ngã! Mất {lostTotal} nguyên liệu, tỉnh dậy trước cổng Dungeon..."
-                    : "Bạn đã gục ngã! Tỉnh dậy trước cổng Dungeon vào buổi chiều...",
+                    ? $"Bạn đã gục ngã! Mất {lostTotal} nguyên liệu, tỉnh dậy trước cổng Dungeon (20 HP)..."
+                    : "Bạn đã gục ngã! Tỉnh dậy trước cổng Dungeon vào buổi chiều (20 HP)...",
                 UIKit.Bad, 3.2f);
 
             TransitionToScene(villageSceneName, spawnId, GameDayPhase.AfternoonBreak);
@@ -302,18 +396,175 @@ namespace DungeonEater.Session
 
         /// <summary>
         /// Ngủ tại Giường ở Giai đoạn 5 (Buổi Tối):
-        /// Tăng ngày mới, reset về Giai đoạn 1 (Buổi Sáng), ghi file JSON save_game xuống ổ cứng.
+        /// Tăng ngày mới, hồi đầy 100% HP, reset về Giai đoạn 1 (Buổi Sáng), ghi file JSON save_game xuống ổ cứng.
         /// </summary>
         public void SleepAndSaveGame()
         {
             Data.currentDay++;
             Data.currentPhase = GameDayPhase.MorningBreak;
+            Data.currentHealth = Data.maxHealth > 0f ? Data.maxHealth : 100f;
+            SyncHealthToSharedHud();
             SaveToDisk();
             RefreshDayPhaseBadge();
             OnSessionChanged?.Invoke();
 
             DungeonBannerToast.FlashTeleport(new Color(0.05f, 0.05f, 0.1f, 0.92f), 0.7f);
-            DungeonBannerToast.Show($"Đã lưu tiến trình! Chào buổi sáng Ngày {Data.currentDay}.", UIKit.Good, 3.2f);
+            DungeonBannerToast.Show($"Đã lưu tiến trình & hồi đầy máu! Chào buổi sáng Ngày {Data.currentDay}.", UIKit.Good, 3.2f);
+        }
+
+        public void SetPlayerHealth(float current, float max)
+        {
+            if (max > 0f) Data.maxHealth = max;
+            Data.currentHealth = Mathf.Clamp(current, 0f, Data.maxHealth);
+            SyncHealthToSharedHud();
+        }
+
+        private void SyncHealthToSharedHud()
+        {
+            var status = FindObjectOfType<HudStatusPanel>();
+            if (status != null)
+            {
+                status.SetHealth(Data.currentHealth, Data.maxHealth);
+            }
+        }
+
+        // ========================== TIẾN TRÌNH CÔNG THỨC & RƯƠNG ==========================
+
+        public bool IsRecipeUnlocked(string recipeId)
+        {
+            if (string.IsNullOrEmpty(recipeId)) return false;
+            EnsureSlotArrays();
+            string key = recipeId.Trim();
+            for (int i = 0; i < Data.unlockedRecipeIds.Count; i++)
+            {
+                if (string.Equals(Data.unlockedRecipeIds[i], key, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
+        }
+
+        public bool UnlockRecipe(string recipeId, string displayName = null)
+        {
+            if (string.IsNullOrEmpty(recipeId)) return false;
+            EnsureSlotArrays();
+            string key = recipeId.Trim();
+            if (IsRecipeUnlocked(key)) return false;
+
+            Data.unlockedRecipeIds.Add(key);
+            OnSessionChanged?.Invoke();
+
+            string shown = string.IsNullOrEmpty(displayName) ? key : displayName;
+            DungeonBannerToast.Show($"Đã mở khóa Công thức mới: {shown}!", UIKit.Highlight, 3.5f);
+            return true;
+        }
+
+        public bool IsChestOpened(string chestId)
+        {
+            if (string.IsNullOrEmpty(chestId)) return false;
+            EnsureSlotArrays();
+            string key = chestId.Trim();
+            for (int i = 0; i < Data.openedChestIds.Count; i++)
+            {
+                if (string.Equals(Data.openedChestIds[i], key, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
+        }
+
+        public void MarkChestOpened(string chestId)
+        {
+            if (string.IsNullOrEmpty(chestId) || IsChestOpened(chestId)) return;
+            EnsureSlotArrays();
+            Data.openedChestIds.Add(chestId.Trim());
+            OnSessionChanged?.Invoke();
+        }
+
+        public static void MigrateLegacySaveIfNeeded()
+        {
+            try
+            {
+                string slot1 = GetSlotFilePath(1);
+                if (File.Exists(LegacySaveFilePath) && !File.Exists(slot1))
+                {
+                    File.Move(LegacySaveFilePath, slot1);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[GameSessionManager] Không thể chuyển save cũ sang Slot 1: {ex.Message}");
+            }
+        }
+
+        public static List<SaveSlotSummary> GetAllSlotSummaries()
+        {
+            MigrateLegacySaveIfNeeded();
+            var list = new List<SaveSlotSummary>(MaxSaveSlots);
+
+            for (int i = 1; i <= MaxSaveSlots; i++)
+            {
+                var summary = new SaveSlotSummary { slotIndex = i, exists = false };
+                string path = GetSlotFilePath(i);
+
+                if (File.Exists(path))
+                {
+                    try
+                    {
+                        string json = File.ReadAllText(path);
+                        var loaded = JsonUtility.FromJson<SessionSaveData>(json);
+                        if (loaded != null)
+                        {
+                            summary.exists = true;
+                            summary.isGameEnded = loaded.isGameEnded;
+                            summary.endingTitle = loaded.endingTitle;
+                            summary.currentDay = Mathf.Max(1, loaded.currentDay);
+                            summary.gold = loaded.gold;
+                            summary.reputation = loaded.reputation;
+                            summary.unlockedFloor = Mathf.Max(1, loaded.unlockedFloor);
+                            summary.gwynSealedCount = loaded.gwynSealedCount;
+                            summary.savedTimestamp = string.IsNullOrEmpty(loaded.savedTimestamp)
+                                ? File.GetLastWriteTime(path).ToString("dd/MM/yyyy HH:mm")
+                                : loaded.savedTimestamp;
+                            summary.savedUnixSeconds = loaded.savedUnixSeconds > 0
+                                ? loaded.savedUnixSeconds
+                                : new DateTimeOffset(File.GetLastWriteTimeUtc(path)).ToUnixTimeSeconds();
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.LogWarning($"[GameSessionManager] Lỗi đọc tóm tắt Slot {i}: {ex.Message}");
+                    }
+                }
+
+                list.Add(summary);
+            }
+
+            return list;
+        }
+
+        public static int GetLatestPlayableSlot()
+        {
+            var summaries = GetAllSlotSummaries();
+            int bestSlot = 0;
+            long bestTime = -1;
+
+            for (int i = 0; i < summaries.Count; i++)
+            {
+                var s = summaries[i];
+                if (!s.exists || s.isGameEnded) continue;
+                if (s.savedUnixSeconds >= bestTime)
+                {
+                    bestTime = s.savedUnixSeconds;
+                    bestSlot = s.slotIndex;
+                }
+            }
+
+            return bestSlot;
+        }
+
+        public void SetActiveSlot(int slotIndex)
+        {
+            ActiveSlotIndex = Mathf.Clamp(slotIndex, 1, MaxSaveSlots);
+            if (Data != null) Data.slotIndex = ActiveSlotIndex;
         }
 
         public void SaveToDisk()
@@ -321,25 +572,38 @@ namespace DungeonEater.Session
             try
             {
                 EnsureSlotArrays();
+                Data.slotIndex = ActiveSlotIndex;
+                Data.savedTimestamp = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
+                Data.savedUnixSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
                 string json = JsonUtility.ToJson(Data, true);
-                File.WriteAllText(SaveFilePath, json);
+                File.WriteAllText(ActiveSaveFilePath, json);
             }
             catch (Exception ex)
             {
-                Debug.LogWarning($"[GameSessionManager] Lỗi lưu file save: {ex.Message}");
+                Debug.LogWarning($"[GameSessionManager] Lỗi lưu file save Slot {ActiveSlotIndex}: {ex.Message}");
             }
         }
 
         public bool LoadFromDisk()
         {
+            return LoadFromSlot(ActiveSlotIndex);
+        }
+
+        public bool LoadFromSlot(int slotIndex)
+        {
             try
             {
-                if (!File.Exists(SaveFilePath)) return false;
-                string json = File.ReadAllText(SaveFilePath);
+                int targetSlot = Mathf.Clamp(slotIndex, 1, MaxSaveSlots);
+                string path = GetSlotFilePath(targetSlot);
+                if (!File.Exists(path)) return false;
+
+                string json = File.ReadAllText(path);
                 var loaded = JsonUtility.FromJson<SessionSaveData>(json);
                 if (loaded != null)
                 {
+                    ActiveSlotIndex = targetSlot;
                     Data = loaded;
+                    Data.slotIndex = targetSlot;
                     EnsureSlotArrays();
                     HasInitializedInventory = true;
                     RefreshDayPhaseBadge();
@@ -349,9 +613,50 @@ namespace DungeonEater.Session
             }
             catch (Exception ex)
             {
-                Debug.LogWarning($"[GameSessionManager] Lỗi đọc file save: {ex.Message}");
+                Debug.LogWarning($"[GameSessionManager] Lỗi đọc file save Slot {slotIndex}: {ex.Message}");
             }
             return false;
+        }
+
+        public void DeleteSlot(int slotIndex)
+        {
+            try
+            {
+                string path = GetSlotFilePath(slotIndex);
+                if (File.Exists(path)) File.Delete(path);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[GameSessionManager] Không thể xóa Slot {slotIndex}: {ex.Message}");
+            }
+        }
+
+        // ========================== KẾT THÚC BOSS CUỐI GWYN (TIÊU DIỆT / PHONG ẤN) ==========================
+
+        /// <summary>
+        /// Lựa chọn 1 sau khi hạ Gwyn: TIÊU DIỆT GWYN -> Kết thúc game, khóa vĩnh viễn file save này và quay về Main Menu.
+        /// </summary>
+        public void CompleteGameByKillingGwyn(string titleSceneName = "TitleScreen")
+        {
+            Time.timeScale = 1f;
+            Data.isGameEnded = true;
+            Data.endingTitle = "ĐÃ KẾT THÚC — TIÊU DIỆT GWYN";
+            SaveToDisk();
+            OnSessionChanged?.Invoke();
+            TransitionToScene(titleSceneName, "", null);
+        }
+
+        /// <summary>
+        /// Lựa chọn 2 sau khi hạ Gwyn: PHONG ẤN GWYN -> Lưu tiến trình & đưa về Làng tiếp tục vòng lặp game.
+        /// </summary>
+        public void SealGwynAndContinue(string villageSceneName = "Village_Hau", string spawnId = "FromDungeon")
+        {
+            Time.timeScale = 1f;
+            Data.gwynSealedCount++;
+            Data.isGameEnded = false;
+            SaveToDisk();
+            OnSessionChanged?.Invoke();
+            TransitionToScene(villageSceneName, spawnId, GameDayPhase.AfternoonBreak);
         }
 
         // ========================== API ĐỒNG BỘ WALLET & INVENTORY ==========================
@@ -419,16 +724,15 @@ namespace DungeonEater.Session
 
         public void StartNewGame(string firstSceneName = "Restaurant_Hien", string spawnId = "Bed")
         {
-            try
-            {
-                if (File.Exists(SaveFilePath)) File.Delete(SaveFilePath);
-            }
-            catch (Exception ex)
-            {
-                Debug.LogWarning($"[GameSessionManager] Không thể xóa save cũ: {ex.Message}");
-            }
+            StartNewGameInSlot(ActiveSlotIndex, firstSceneName, spawnId);
+        }
 
-            InitializeNewSessionData();
+        public void StartNewGameInSlot(int slotIndex, string firstSceneName = "Restaurant_Hien", string spawnId = "Bed")
+        {
+            int targetSlot = Mathf.Clamp(slotIndex, 1, MaxSaveSlots);
+            DeleteSlot(targetSlot);
+            InitializeNewSessionData(targetSlot);
+            SaveToDisk();
             RefreshDayPhaseBadge();
             OnSessionChanged?.Invoke();
             TransitionToScene(firstSceneName, spawnId, GameDayPhase.MorningBreak);
@@ -436,11 +740,27 @@ namespace DungeonEater.Session
 
         public void ContinueSavedGame(string firstSceneName = "Restaurant_Hien", string spawnId = "Bed")
         {
-            if (!LoadFromDisk())
+            int latest = GetLatestPlayableSlot();
+            if (latest > 0)
             {
-                InitializeNewSessionData();
+                ContinueSavedGameFromSlot(latest, firstSceneName, spawnId);
+                return;
+            }
+
+            InitializeNewSessionData(1);
+            TransitionToScene(firstSceneName, spawnId, GameDayPhase.MorningBreak);
+        }
+
+        public bool ContinueSavedGameFromSlot(int slotIndex, string firstSceneName = "Restaurant_Hien", string spawnId = "Bed")
+        {
+            if (!LoadFromSlot(slotIndex)) return false;
+            if (Data.isGameEnded)
+            {
+                Debug.LogWarning($"[GameSessionManager] Slot {slotIndex} đã kết thúc game (Tiêu diệt Gwyn), không thể chơi tiếp.");
+                return false;
             }
             TransitionToScene(firstSceneName, spawnId, null);
+            return true;
         }
 
         private void BuildDayPhaseBadgeUI()

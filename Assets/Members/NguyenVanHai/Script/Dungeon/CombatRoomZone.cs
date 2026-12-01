@@ -28,6 +28,8 @@ namespace NguyenVanHai.Dungeon
         [SerializeField] private List<EnemyBase> explicitEnemies = new List<EnemyBase>();
 
         [Header("--- Hành vi & Thông báo ---")]
+        [Tooltip("Tự động cho toàn bộ Quái & Boss nằm trong khung phòng này 'ngủ đông' cho tới khi Player bước hẳn vào phòng (chống dụ quái ra ngoài hành lang và chống kẹt cửa). Không cần kéo từng con quái vào Explicit Enemies.")]
+        [SerializeField] private bool sleepEnemiesUntilPlayerEnters = true;
         [Tooltip("Tự động mở rộng cửa khi dọn xong phòng. Nếu bỏ tick, cửa chuyển về trạng thái Đóng bình thường (nhấn F để mở).")]
         [SerializeField] private bool openDoorsOnClear = true;
         [SerializeField] private string roomDisplayName = "";
@@ -35,6 +37,7 @@ namespace NguyenVanHai.Dungeon
 
         private BoxCollider2D zoneCollider;
         private readonly List<EnemyBase> trackedEnemies = new List<EnemyBase>();
+        private readonly List<EnemyBase> sleepingEnemies = new List<EnemyBase>();
         private bool isCombatActive = false;
         private bool isCleared = false;
         private float nextPollTime = 0f;
@@ -51,6 +54,49 @@ namespace NguyenVanHai.Dungeon
             if (zoneCollider != null)
             {
                 zoneCollider.isTrigger = true;
+            }
+        }
+
+        private System.Collections.IEnumerator Start()
+        {
+            if (!sleepEnemiesUntilPlayerEnters) yield break;
+
+            // Chờ 1 frame để tất cả Quái / Boss trong phòng hoàn tất Start() (nạp JSON máu, Animator...) rồi mới ngủ đông
+            yield return null;
+
+            if (isCombatActive || isCleared) yield break;
+            PutRoomEnemiesToSleep();
+        }
+
+        private void PutRoomEnemiesToSleep()
+        {
+            CollectAliveEnemiesInRoom();
+            sleepingEnemies.Clear();
+
+            for (int i = 0; i < trackedEnemies.Count; i++)
+            {
+                var enemy = trackedEnemies[i];
+                if (enemy == null || !enemy.IsAlive) continue;
+
+                enemy.enabled = false;
+                var rb = enemy.GetComponent<Rigidbody2D>();
+                if (rb != null) rb.velocity = Vector2.zero;
+
+                sleepingEnemies.Add(enemy);
+            }
+
+            trackedEnemies.Clear();
+        }
+
+        private void WakeUpSleepingEnemies()
+        {
+            for (int i = 0; i < sleepingEnemies.Count; i++)
+            {
+                var enemy = sleepingEnemies[i];
+                if (enemy != null && enemy.gameObject.activeInHierarchy && enemy.IsAlive)
+                {
+                    enemy.enabled = true;
+                }
             }
         }
 
@@ -87,7 +133,13 @@ namespace NguyenVanHai.Dungeon
             var player = other.GetComponent<HunterPlayer>() ?? other.GetComponentInParent<HunterPlayer>();
             if (player == null || !player.isActiveAndEnabled) return;
 
+            WakeUpSleepingEnemies();
             CollectAliveEnemiesInRoom();
+            for (int i = 0; i < sleepingEnemies.Count; i++)
+            {
+                AddEnemyIfAlive(sleepingEnemies[i]);
+            }
+            sleepingEnemies.Clear();
 
             if (trackedEnemies.Count == 0)
             {

@@ -54,6 +54,22 @@ namespace DungeonEater.Tavern
                 foreach (var ing in recipe.ingredients) RestaurantDatabase.RegisterItemAsset(ing.item);
             }
             foreach (var recipe in recipes) RestaurantDatabase.ApplyRecipe(recipe);
+            SyncUnlockedRecipesFromSession();
+        }
+
+        /// <summary>Đồng bộ trạng thái mở khóa công thức từ GameSessionManager (chỉ mở các món đã nhặt từ Rương / Boss).</summary>
+        public void SyncUnlockedRecipesFromSession()
+        {
+            var session = DungeonEater.Session.GameSessionManager.Instance;
+            if (session == null) return;
+
+            foreach (var recipe in recipes)
+            {
+                if (recipe == null || recipe.dish == null) continue;
+                var dto = RestaurantDatabase.GetRecipe(recipe.dish.id);
+                string recipeId = dto != null && !string.IsNullOrEmpty(dto.id) ? dto.id : recipe.dish.id;
+                recipe.unlocked = session.IsRecipeUnlocked(recipeId) || session.IsRecipeUnlocked(recipe.dish.id);
+            }
         }
 
         private void OnDestroy()
