@@ -26,6 +26,14 @@ namespace NguyenVanHai.Dungeon
         [Range(0, 5)]
         [SerializeField] private int nextFloorNumber = 0;
 
+        [Header("--- Tự động Bật Tầng Mới / Tắt Tầng Cũ ---")]
+        [Tooltip("Tự động SetActive(true) tầng kế tiếp và SetActive(false) tầng hiện tại khi qua cổng")]
+        [SerializeField] private bool switchFloorObjectsOnTeleport = true;
+        [Tooltip("Tùy chọn: Kéo root tầng hiện tại (VD: Dungeon1). Để trống sẽ tự lấy transform.root của cổng này.")]
+        [SerializeField] private GameObject currentFloorObject;
+        [Tooltip("Tùy chọn: Kéo root tầng kế tiếp (VD: Dungeon2). Để trống sẽ tự lấy nextFloorSpawnPoint.root.")]
+        [SerializeField] private GameObject nextFloorObject;
+
         [Header("--- Hiển thị Cổng (Tùy chọn) ---")]
         [Tooltip("Nếu hình cánh cửa/cổng nằm ở GameObject con thì kéo vào đây. Nếu để trống sẽ tự ẩn/hiện SpriteRenderer trên chính object này.")]
         [SerializeField] private GameObject portalVisualObject;
@@ -48,6 +56,12 @@ namespace NguyenVanHai.Dungeon
 
         private void Awake()
         {
+            // Chống lỗi tự tắt chính mình nếu lỡ kéo chính GameObject Gate vào ô Portal Visual Object
+            if (portalVisualObject == gameObject)
+            {
+                portalVisualObject = null;
+            }
+
             if (portalVisualObject == null)
             {
                 ownRenderers = GetComponentsInChildren<SpriteRenderer>(true);
@@ -114,13 +128,32 @@ namespace NguyenVanHai.Dungeon
                 if (hunter == null) return;
             }
 
-            float dist = Vector2.Distance(transform.position, hunter.transform.position);
+            float dist = GetDistanceToPlayer(hunter.transform.position);
             isPlayerNearby = dist <= interactRadius;
 
             if (isPlayerNearby && Input.GetKeyDown(interactKey))
             {
                 TeleportToNextFloor();
             }
+        }
+
+        private float GetDistanceToPlayer(Vector3 playerPos)
+        {
+            // Đo tới mép gần nhất của Collider trên Gate (nếu có) để Gate scale to (VD: 3x) không bị cản mất tầm tương tác
+            if (ownColliders != null)
+            {
+                float minDist = float.MaxValue;
+                for (int i = 0; i < ownColliders.Length; i++)
+                {
+                    var col = ownColliders[i];
+                    if (col == null || !col.enabled) continue;
+                    Vector2 closest = col.ClosestPoint(playerPos);
+                    float d = Vector2.Distance(closest, playerPos);
+                    if (d < minDist) minDist = d;
+                }
+                if (minDist < float.MaxValue) return minDist;
+            }
+            return Vector2.Distance(transform.position, playerPos);
         }
 
         private void HandleBossDeath(EnemyBase deadBoss)
@@ -154,6 +187,19 @@ namespace NguyenVanHai.Dungeon
             isPortalUnlocked = true;
             SetPortalVisible(true);
 
+            // Đánh dấu đã vượt tầng hiện tại (VD: cổng sang Tầng 2 -> đã hạ Boss Tầng 1) để mở khóa nâng cấp & tiến trình chuẩn theo scene
+            int nextFloor = ResolveNextFloorNumber();
+            if (nextFloor >= 2 && nextFloor <= 5)
+            {
+                int clearedFloor = nextFloor - 1;
+                DungeonEater.TranHuuHau.Upgrade.UpgradeSystem.MarkFloorCleared(clearedFloor);
+                if (DungeonEater.Session.GameSessionManager.Instance != null)
+                {
+                    var data = DungeonEater.Session.GameSessionManager.Instance.Data;
+                    if (data.unlockedFloor < nextFloor) data.unlockedFloor = nextFloor;
+                }
+            }
+
             if (showToast)
             {
                 DungeonBannerToast.Show(
@@ -176,6 +222,19 @@ namespace NguyenVanHai.Dungeon
             nextAllowedUseTime = Time.time + teleportCooldown;
             isPlayerNearby = false;
 
+            GameObject currentFloorRoot = currentFloorObject != null ? currentFloorObject : transform.root.gameObject;
+            GameObject nextFloorRoot = nextFloorObject != null ? nextFloorObject : nextFloorSpawnPoint.root.gameObject;
+
+            // 1. BẬT tầng kế tiếp TRƯỚC (VD: Dungeon2) để SpawnPoint, Tilemap, Quái và Controller tầng mới sẵn sàng
+            if (switchFloorObjectsOnTeleport && nextFloorRoot != null && nextFloorRoot != currentFloorRoot)
+            {
+                if (!nextFloorRoot.activeSelf)
+                {
+                    nextFloorRoot.SetActive(true);
+                }
+            }
+
+            // 2. Dịch chuyển HunterPlayer tới điểm Spawn của tầng kế tiếp
             Vector3 targetPos = new Vector3(
                 nextFloorSpawnPoint.position.x,
                 nextFloorSpawnPoint.position.y,
@@ -192,7 +251,7 @@ namespace NguyenVanHai.Dungeon
             hunter.transform.position = targetPos;
             Physics2D.SyncTransforms();
 
-            // Chuyển giới hạn Camera sang đúng tầng kế tiếp và snap ngay lập tức
+            // 3. Chuyển giới hạn Camera sang đúng tầng kế tiếp và snap ngay lập tức
             int resolvedFloor = ResolveNextFloorNumber();
             var camBounds = FindObjectOfType<NguyenVanHai.Common.CameraBoundsFollow2D>();
             if (camBounds != null && resolvedFloor >= 1 && resolvedFloor <= 5)
@@ -200,8 +259,18 @@ namespace NguyenVanHai.Dungeon
                 camBounds.SetActiveFloor(resolvedFloor);
             }
 
+            // 4. Thông báo chuyển tầng
             DungeonBannerToast.FlashTeleport(new Color(0.45f, 0.9f, 1f, 0.8f), 0.35f);
             DungeonBannerToast.Show($"Đã tiến vào {nextFloorName}!", new Color(1f, 0.9f, 0.45f, 1f), 3.0f);
+
+            // 5. TẮT tầng cũ (VD: Dungeon1) sau khi đã dịch chuyển xong (tránh tắt nhầm nếu Player là con của tầng cũ)
+            if (switchFloorObjectsOnTeleport
+                && currentFloorRoot != null
+                && currentFloorRoot != nextFloorRoot
+                && !hunter.transform.IsChildOf(currentFloorRoot.transform))
+            {
+                currentFloorRoot.SetActive(false);
+            }
         }
 
         private int ResolveNextFloorNumber()
@@ -224,7 +293,7 @@ namespace NguyenVanHai.Dungeon
 
         private void SetPortalVisible(bool visible)
         {
-            if (portalVisualObject != null)
+            if (portalVisualObject != null && portalVisualObject != gameObject)
             {
                 portalVisualObject.SetActive(visible);
                 return;
