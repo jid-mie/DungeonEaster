@@ -54,6 +54,7 @@ namespace NguyenVanHai.Enemies
         protected Color baseTintColor = Color.white;
 
         public bool IsAlive => !isDead && currentHealth > 0;
+        public bool IsBoss => isBoss;
         public float HealthPercent => Mathf.Clamp01(currentHealth / maxHealth);
         public event Action<EnemyBase> OnDeath;
 
@@ -292,6 +293,7 @@ namespace NguyenVanHai.Enemies
 
             currentHealth -= dmg;
             if (flash != null) flash.Flash();
+            DungeonEater.Polish.GameJuice.EnemyHit(this, dmg, currentHealth <= 0);
 
             // Boss miễn nhiễm 100% với đẩy lùi (Knockback). Quái thường chỉ bị đẩy nhẹ khi không đang gồng chiêu.
             if (!isBoss && !isAttacking && knockback != Vector2.zero && rb != null)
@@ -337,6 +339,7 @@ namespace NguyenVanHai.Enemies
             if (flash != null) flash.IsWarningActive = false;
 
             SpawnLoot();
+            DungeonEater.Polish.GameJuice.EnemyDied(this);
 
             OnDeath?.Invoke(this);
 

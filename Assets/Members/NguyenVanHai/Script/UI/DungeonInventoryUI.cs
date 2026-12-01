@@ -73,6 +73,16 @@ namespace NguyenVanHai.UI
             cachedPlayer = FindObjectOfType<HunterPlayer>();
             if (cachedPlayer != null)
             {
+                if (GameSessionManager.Instance != null)
+                {
+                    // Số bình máu thật lấy từ túi đồ trong save (mua ở làng / dùng dở từ lần trước)
+                    int sessionPotions = 0;
+                    for (int i = 0; i < TotalSlotsCount; i++)
+                    {
+                        if (!allSlots[i].IsEmpty && allSlots[i].id == "health_potion") sessionPotions += allSlots[i].count;
+                    }
+                    cachedPlayer.SetPotionCount(sessionPotions);
+                }
                 cachedPlayer.OnPotionCountChanged += SyncPotionCountFromPlayer;
                 if (GameSessionManager.Instance == null)
                 {

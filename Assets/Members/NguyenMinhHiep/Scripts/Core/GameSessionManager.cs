@@ -35,6 +35,8 @@ namespace DungeonEater.Session
         public string itemId = "";
         public string displayName = "";
         public int count = 0;
+        /// <summary>Chất lượng món ăn (DishQuality: 0 Tệ, 1 Tốt, 2 Hoàn hảo) khi đồ là món đã nấu ở quán.</summary>
+        public int quality = 1;
 
         public bool IsEmpty => string.IsNullOrEmpty(itemId) || count <= 0;
 
@@ -43,6 +45,7 @@ namespace DungeonEater.Session
             itemId = "";
             displayName = "";
             count = 0;
+            quality = 1;
         }
     }
 
@@ -87,6 +90,10 @@ namespace DungeonEater.Session
         public bool isGameEnded = false;
         public string endingTitle = "";
         public int gwynSealedCount = 0;
+        /// <summary>Đã xong hướng dẫn nấu ăn &amp; phục vụ ở quán (ngày đầu tiên).</summary>
+        public bool tavernTutorialDone = false;
+        /// <summary>Đã tặng gói nguyên liệu cho ngày hướng dẫn (chỉ tặng 1 lần).</summary>
+        public bool tavernTutorialItemsGiven = false;
     }
 
     public class SaveSlotSummary
@@ -273,9 +280,11 @@ namespace DungeonEater.Session
 
         // ========================== CHUYỂN SCENE & ĐỊNH VỊ SPAWN ==========================
 
-        public void TransitionToScene(string sceneName, string targetSpawnId = "", GameDayPhase? nextPhase = null)
+        /// <returns>false nếu không chuyển được (đang có 1 lần chuyển cảnh khác) - khi đó không đổi buổi / điểm spawn.</returns>
+        public bool TransitionToScene(string sceneName, string targetSpawnId = "", GameDayPhase? nextPhase = null)
         {
-            if (string.IsNullOrEmpty(sceneName)) return;
+            if (string.IsNullOrEmpty(sceneName)) return false;
+            if (SceneTransitionManager.Instance != null && SceneTransitionManager.Instance.IsTransitioning) return false;
 
             PendingSpawnPointId = targetSpawnId ?? "";
             if (nextPhase.HasValue)
@@ -293,6 +302,7 @@ namespace DungeonEater.Session
             {
                 SceneManager.LoadScene(sceneName);
             }
+            return true;
         }
 
         private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -365,25 +375,12 @@ namespace DungeonEater.Session
         /// </summary>
         public void HandleDungeonDeath(string villageSceneName = "Village_Hau", string spawnId = "FromDungeon")
         {
-            EnsureSlotArrays();
-            int lostTotal = 0;
-
-            for (int i = 0; i < Data.bagSlots.Count; i++)
-            {
-                var slot = Data.bagSlots[i];
-                if (slot == null || slot.IsEmpty) continue;
-                if (ConsumableIds.Contains(slot.itemId)) continue;
-
-                int lose = Mathf.CeilToInt(slot.count * 0.5f);
-                slot.count -= lose;
-                lostTotal += lose;
-                if (slot.count <= 0) slot.Clear();
-            }
+            // Phạt chết: trừ 50% nguyên liệu ở cả Balo lẫn Quick Slot (xem ApplyDeathPenalty)
+            int lostTotal = ApplyDeathPenalty();
 
             // Chết trong Dungeon: tỉnh dậy ở Làng buổi chiều với đúng 20 HP (chỉ ngủ dậy mới hồi đầy 100%)
             Data.currentHealth = Mathf.Min(20f, Data.maxHealth);
             SyncHealthToSharedHud();
-
             OnSessionChanged?.Invoke();
             DungeonBannerToast.Show(
                 lostTotal > 0
@@ -392,6 +389,32 @@ namespace DungeonEater.Session
                 UIKit.Bad, 3.2f);
 
             TransitionToScene(villageSceneName, spawnId, GameDayPhase.AfternoonBreak);
+        }
+
+        /// <summary>
+        /// Trừ 50% mỗi ô nguyên liệu (cả Balo lẫn Quick Slot, trừ bình máu / lựu đạn). Trả về tổng số đã mất.
+        /// Trước đây chỉ trừ Balo nên để nguyên liệu ở Quick Slot là né được hình phạt.
+        /// </summary>
+        public int ApplyDeathPenalty()
+        {
+            EnsureSlotArrays();
+            int lostTotal = 0;
+            foreach (var list in new[] { Data.bagSlots, Data.quickSlots })
+            {
+                for (int i = 0; i < list.Count; i++)
+                {
+                    var slot = list[i];
+                    if (slot == null || slot.IsEmpty) continue;
+                    if (ConsumableIds.Contains(slot.itemId)) continue;
+
+                    int lose = Mathf.CeilToInt(slot.count * 0.5f);
+                    slot.count -= lose;
+                    lostTotal += lose;
+                    if (slot.count <= 0) slot.Clear();
+                }
+            }
+            OnSessionChanged?.Invoke();
+            return lostTotal;
         }
 
         /// <summary>

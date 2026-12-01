@@ -5,14 +5,20 @@ using UnityEngine.UI;
 
 namespace DungeonEater.Tavern
 {
+    // Hỏi đáp: Đóng bảng giữa lúc QTE thì sao? — Close() gọi minigame.Cancel(), callback bị huỷ nên Kitchen.Cook không chạy
+    // và nguyên liệu không bị trừ.
     /// <summary>
     /// Bảng chọn món ở quầy nấu (GDD 3.2.2 + guideline UI nhà hàng):
     /// - Danh sách recipe phân biệt rõ: chưa mở khóa / thiếu nguyên liệu / hòm đồ đầy / nấu được.
     /// - Chọn số lượng, xem trước nguyên liệu tiêu hao, số món nhận được và doanh thu dự kiến.
     /// - Bấm NẤU: trừ nguyên liệu, món vào hòm đồ ngay (chưa có minigame).
+    /// Cập nhật: nút NẤU giờ mở CookingMinigameUI (QTE); nguyên liệu chỉ bị trừ sau khi QTE chốt xong, món vào hòm đồ kèm chất lượng.
+    /// Mở từ CookingStation (F ở bếp) qua TavernUI.OpenCooking. Mọi kiểm tra đủ nguyên liệu / chỗ trống đều hỏi Kitchen
+    /// (Check, MaxCookable) nên UI không tự tính luật nấu.
     /// </summary>
     public class CookingPanel : MonoBehaviour
     {
+        // Kích thước cửa sổ; tối đa 4 dòng nguyên liệu hiển thị cho 1 recipe.
         private const float Width = 1040f;
         private const float Height = 720f;
         private const int MaxIngredientRows = 4;
@@ -38,8 +44,10 @@ namespace DungeonEater.Tavern
         private RecipeData selected;
         private int quantity = 1;
 
+        /// <summary>Bảng nấu đang mở (TavernUI dùng để khoá di chuyển, khoá phím I và phím số).</summary>
         public bool IsOpen => window != null && window.gameObject.activeSelf;
 
+        // View-model nhỏ cho 1 dòng recipe bên trái: giữ tham chiếu để Refresh đổi chữ/màu mà không phải tìm lại GameObject.
         private class RecipeRow
         {
             public RecipeData recipe;
@@ -57,6 +65,7 @@ namespace DungeonEater.Tavern
             public Text amount;
         }
 
+        /// <summary>Dựng cửa sổ 2 cột: trái = danh sách recipe từ Kitchen.Instance.Recipes, phải = chi tiết + số lượng + xem trước + nút NẤU.</summary>
         public void Build(TavernUI ui)
         {
             owner = ui;
@@ -71,6 +80,7 @@ namespace DungeonEater.Tavern
             UIKit.Place((RectTransform)close.transform, new Vector2(1f, 1f), new Vector2(-20f, -20f), new Vector2(52f, 52f));
 
             // --- cột trái: danh sách recipe
+            // Danh sách recipe dựng 1 lần lúc Build; Kitchen có DefaultExecutionOrder(-100) nên đã sẵn sàng (không có Kitchen -> bảng rỗng).
             var recipes = Kitchen.Instance != null ? Kitchen.Instance.Recipes : (IReadOnlyList<RecipeData>)new List<RecipeData>();
             for (int i = 0; i < recipes.Count; i++)
             {
@@ -118,6 +128,7 @@ namespace DungeonEater.Tavern
             cookButton = UIKit.Button(detail, "Cook", "NẤU", 28, UIKit.ButtonGreen, CookSelected, out cookLabel);
             UIKit.Place((RectTransform)cookButton.transform, new Vector2(0f, 0f), new Vector2(18f, 18f), new Vector2(Width - 480f, 60f));
 
+            // QTE gắn ngay trên CookingPanel, dựng cùng cha nên overlay phủ kín được cả màn hình.
             minigame = gameObject.AddComponent<CookingMinigameUI>();
             minigame.Build(transform);
 
@@ -128,6 +139,7 @@ namespace DungeonEater.Tavern
         {
             var row = new RecipeRow { recipe = recipe };
             row.frame = UIKit.Panel(window, "Recipe_" + recipe.name, UIKit.Slot);
+            // Mỗi dòng cao 100 + cách 8 = 108, xếp từ trên xuống bắt đầu ở y = -84 (dưới tiêu đề).
             UIKit.Place(row.frame.rectTransform, new Vector2(0f, 1f), new Vector2(24f, -84f - index * 108f), new Vector2(380f, 100f));
             var button = row.frame.gameObject.AddComponent<Button>();
             button.targetGraphic = row.frame;
@@ -148,6 +160,7 @@ namespace DungeonEater.Tavern
         {
             var row = new IngredientRow();
             var rt = UIKit.Rect("Ingredient" + index, parent);
+            // Dòng nguyên liệu cao 46 + cách 4 = 50, bắt đầu ngay dưới tiêu đề NGUYÊN LIỆU CẦN.
             UIKit.Place(rt, new Vector2(0f, 1f), new Vector2(18f, -180f - index * 50f), new Vector2(Width - 480f, 46f));
             row.go = rt.gameObject;
             var bg = UIKit.Panel(rt, "Bg", UIKit.Slot);
@@ -161,6 +174,7 @@ namespace DungeonEater.Tavern
             return row;
         }
 
+        /// <summary>Mở bảng nấu: giữ món đã chọn lần trước nếu còn, đặt số lượng = 1 và báo TavernUI khoá di chuyển.</summary>
         public void Open()
         {
             window.gameObject.SetActive(true);
@@ -174,6 +188,7 @@ namespace DungeonEater.Tavern
             owner.NotifyModalChanged();
         }
 
+        /// <summary>Đóng bảng; huỷ QTE nếu đang chạy để không nấu khi bảng đã đóng.</summary>
         public void Close()
         {
             if (minigame != null && minigame.IsActive) minigame.Cancel();
@@ -181,6 +196,7 @@ namespace DungeonEater.Tavern
             owner.NotifyModalChanged();
         }
 
+        /// <summary>Món của khách đầu tiên đang chờ (đã mở khóa) trong TavernShift — gợi ý nấu đúng thứ khách cần.</summary>
         private static RecipeData FindRequestedRecipe()
         {
             var shift = TavernShift.Instance;
@@ -199,6 +215,7 @@ namespace DungeonEater.Tavern
             Refresh();
         }
 
+        /// <summary>Nút -/+: kẹp số lượng trong [1, số phần tối đa nấu được].</summary>
         private void ChangeQuantity(int delta)
         {
             if (selected == null || Kitchen.Instance == null) return;
@@ -214,10 +231,12 @@ namespace DungeonEater.Tavern
             Refresh();
         }
 
+        /// <summary>Nút NẤU: kiểm tra lại bằng Kitchen.Check, hợp lệ thì mở QTE; nguyên liệu chỉ bị trừ khi QTE gọi callback.</summary>
         private void CookSelected()
         {
             var kitchen = Kitchen.Instance;
             if (selected == null || kitchen == null) return;
+            // Đang QTE thì bỏ qua để không mở 2 lượt nấu cùng lúc.
             if (minigame != null && minigame.IsActive) return;
 
             var check = kitchen.Check(selected, quantity);
@@ -227,6 +246,7 @@ namespace DungeonEater.Tavern
                 return;
             }
 
+            // Chụp recipe/số lượng vào biến cục bộ cho lambda: mẻ đang nấu cố định dù lựa chọn trên bảng có đổi.
             var targetRecipe = selected;
             int targetQty = quantity;
 
@@ -236,15 +256,18 @@ namespace DungeonEater.Tavern
             }
             else
             {
+                // Dự phòng khi không có QTE: coi như chất lượng Tốt.
                 CompleteCookWithQuality(targetRecipe, targetQty, DishQuality.Good);
             }
         }
 
+        /// <summary>Callback sau QTE: Kitchen.Cook trừ nguyên liệu và thêm món (kèm chất lượng) vào hòm đồ, rồi báo toast. Chất lượng áp cho cả mẻ.</summary>
         private void CompleteCookWithQuality(RecipeData recipe, int qty, DishQuality quality)
         {
             var kitchen = Kitchen.Instance;
             if (recipe == null || kitchen == null) return;
 
+            // Kitchen.Cook tự Check lại: nếu hòm đồ thay đổi trong lúc QTE thì trả false và không nấu.
             if (kitchen.Cook(recipe, qty, quality))
             {
                 int made = recipe.outputAmount * qty;
@@ -258,9 +281,12 @@ namespace DungeonEater.Tavern
         private void Update()
         {
             // nguyên liệu/hòm đồ có thể đổi khi đang mở (vd khách bỏ về không ảnh hưởng, nhưng giữ đồng bộ)
+            // Hỏi đáp: Sao không nghe event PlayerInventory.OnChanged? — bảng chỉ refresh khi đang mở và 10 frame/lần, đủ rẻ,
+            // tự bắt mọi thay đổi mà không phải đăng ký/huỷ đăng ký event.
             if (IsOpen && Time.frameCount % 10 == 0) Refresh();
         }
 
+        /// <summary>Vẽ lại toàn bộ: trạng thái từng recipe (khóa / thiếu / đủ), chi tiết món chọn, nguyên liệu có/cần, nút số lượng và nút NẤU.</summary>
         private void Refresh()
         {
             var kitchen = Kitchen.Instance;
@@ -288,6 +314,7 @@ namespace DungeonEater.Tavern
                     row.status.text = Kitchen.Describe(check);
                     row.status.color = UIKit.Bad;
                 }
+                // Recipe chưa mở khóa: icon tối gần đen để nhìn là biết.
                 row.icon.color = r.unlocked ? Color.white : new Color(0.2f, 0.2f, 0.2f, 0.8f);
                 row.frame.color = isSelected ? UIKit.WoodLight : UIKit.Slot;
             }
@@ -300,6 +327,7 @@ namespace DungeonEater.Tavern
             }
 
             int maxCook = kitchen.MaxCookable(selected);
+            // Nguyên liệu có thể vừa giảm -> kẹp lại số lượng để không vượt mức nấu được.
             quantity = Mathf.Clamp(quantity, 1, Mathf.Max(1, maxCook));
             var selectedCheck = kitchen.Check(selected, quantity);
 
@@ -335,11 +363,14 @@ namespace DungeonEater.Tavern
             previewText.text = BuildPreview(selected, quantity, selectedCheck);
 
             cookButton.interactable = selectedCheck == CookCheck.Ok;
+            // Không nấu được thì chữ trên nút ghi luôn lý do (từ Kitchen.Describe) thay vì chỉ bị xám.
             cookLabel.text = selectedCheck == CookCheck.Ok
                 ? $"NẤU {quantity} PHẦN"
                 : Kitchen.Describe(selectedCheck).ToUpperInvariant();
         }
 
+        /// <summary>Đoạn xem trước: nguyên liệu tiêu hao (đã nhân số lượng), số món nhận được, doanh thu và danh tiếng dự kiến
+        /// (theo giá gốc, chưa tính chất lượng QTE / tiền boa).</summary>
         private static string BuildPreview(RecipeData recipe, int qty, CookCheck check)
         {
             var sb = new StringBuilder();

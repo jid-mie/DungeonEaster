@@ -5,6 +5,8 @@ namespace DungeonEater.Tavern
     /// <summary>
     /// Thanh quick item của quán (giao diện dùng chung HudQuickBarView): hiện các ô quick item của hòm đồ
     /// kèm phím số. Ô chứa món mà khách ở bàn trước mặt đang gọi được viền vàng.
+    /// Lớp này giữ logic quán (đọc PlayerInventory, tìm bàn trước mặt); phần vẽ ô nằm trong HudQuickBarView dùng chung với Village/Dungeon.
+    /// Phím số được xử lý trong TavernUI.Update -> UseQuickSlot; QuickBar chỉ hiển thị và nháy ô (Flash).
     /// </summary>
     public class QuickBar : MonoBehaviour
     {
@@ -14,6 +16,7 @@ namespace DungeonEater.Tavern
         public void Build(TavernUI ui)
         {
             owner = ui;
+            // Số ô lấy từ PlayerInventory; chưa có thì dùng cấu hình mặc định trong RestaurantDatabase.
             int count = PlayerInventory.Instance != null ? PlayerInventory.Instance.QuickSlotCount : RestaurantDatabase.Inventory.quickSlotCount;
             view = HudQuickBarView.Create(transform, count);
         }
@@ -35,6 +38,7 @@ namespace DungeonEater.Tavern
             var customer = facingTable != null ? facingTable.Customer : null;
             if (customer != null && customer.State == CustomerState.Waiting) wanted = customer.Order.dish;
 
+            // Ô quick item k nằm ở chỉ số bagSlotCount + k trong PlayerInventory.Slots (QuickSlotIndex).
             for (int k = 0; k < view.Count; k++)
             {
                 int index = inv.QuickSlotIndex(k);

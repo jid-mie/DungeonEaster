@@ -182,6 +182,13 @@ public class HunterPlayer : MonoBehaviour
     public float CurrentStamina => currentStamina;
     public WeaponType CurrentWeapon => currentWeapon;
     public int PotionCount => potionCount;
+
+    /// <summary>Đặt số bình máu theo túi đồ trong save (thay vì luôn được 3 bình mỗi lần vào Dungeon).</summary>
+    public void SetPotionCount(int count)
+    {
+        potionCount = Mathf.Max(0, count);
+        OnPotionCountChanged?.Invoke(potionCount);
+    }
     public bool IsInvulnerable => isInvulnerable;
     public Vector2 FacingDirection => lastFacingDirection;
 
@@ -427,6 +434,7 @@ public class HunterPlayer : MonoBehaviour
 
         // Hướng Dash: theo hướng đang di chuyển, nếu đứng yên thì theo hướng đang nhìn
         dashDirection = moveInput.sqrMagnitude > 0.01f ? moveInput.normalized : lastFacingDirection;
+        DungeonEater.Polish.GameJuice.PlayerDash(transform.position, dashDirection);
 
         StartCoroutine(DashRoutine());
     }
@@ -586,6 +594,7 @@ public class HunterPlayer : MonoBehaviour
         // Gây sát thương theo combo hit
         // Nâng cấp Kiếm (Bảng 7.5): nhân hệ số theo cấp hiện tại
         float damage = (swordLightDamage + (comboIndex - 1) * 5f) * DungeonEater.TranHuuHau.Upgrade.UpgradeSystem.SwordLightMultiplier;
+        DungeonEater.Polish.GameJuice.PlayerSwing(comboIndex == 3);
         DealMeleeDamage(swordAttackRange, damage, swordArcAngle);
 
         StartCoroutine(ResetAttackState(0.25f));
@@ -597,6 +606,7 @@ public class HunterPlayer : MonoBehaviour
         TriggerAttackAnimation();
 
         // Cleave quét hình bán nguyệt rộng hơn, sát thương lớn
+        DungeonEater.Polish.GameJuice.PlayerSwing(true);
         DealMeleeDamage(swordAttackRange * 1.35f, swordHeavyDamage * DungeonEater.TranHuuHau.Upgrade.UpgradeSystem.SwordHeavyMultiplier, 200f);
 
         StartCoroutine(ResetAttackState(0.45f));
@@ -608,6 +618,7 @@ public class HunterPlayer : MonoBehaviour
         TriggerAttackAnimation();
 
         // Whirlwind quét tròn 360 độ xung quanh người
+        DungeonEater.Polish.GameJuice.PlayerSpin();
         Collider2D[] hits = enemyLayer.value != 0 
             ? Physics2D.OverlapCircleAll(transform.position, swordAttackRange * 1.5f, enemyLayer)
             : Physics2D.OverlapCircleAll(transform.position, swordAttackRange * 1.5f);
@@ -645,6 +656,7 @@ public class HunterPlayer : MonoBehaviour
         float quickDmg = (cfg != null ? cfg.bowQuickDamage : 15f) * DungeonEater.TranHuuHau.Upgrade.UpgradeSystem.BowLightMultiplier;
 
         SpawnArrow(shootDir, arrowSpeed, quickDmg, false);
+        DungeonEater.Polish.GameJuice.PlayerShoot(false);
         StartCoroutine(ResetAttackState(0.3f));
     }
 
@@ -664,6 +676,7 @@ public class HunterPlayer : MonoBehaviour
         float speed = Mathf.Lerp(arrowSpeed, arrowSpeed * 1.5f, chargeRatio);
 
         SpawnArrow(shootDir, speed, damage, chargeRatio >= 0.8f);
+        DungeonEater.Polish.GameJuice.PlayerShoot(chargeRatio >= 0.8f);
         StartCoroutine(ResetAttackState(0.35f));
     }
 
@@ -679,6 +692,7 @@ public class HunterPlayer : MonoBehaviour
 
         // Mũi tên phép xuyên thấu
         SpawnArrow(shootDir, arrowSpeed * 1.4f, skillDmg, true);
+        DungeonEater.Polish.GameJuice.PlayerShoot(true);
         StartCoroutine(ResetAttackState(0.4f));
     }
 
@@ -965,6 +979,7 @@ public class HunterPlayer : MonoBehaviour
             DungeonEater.Session.GameSessionManager.Instance.SetPlayerHealth(currentHealth, maxHealth);
         }
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        DungeonEater.Polish.GameJuice.PlayerHurt(transform.position, damage);
 
         if (currentHealth <= 0)
         {
@@ -1036,7 +1051,9 @@ public class HunterPlayer : MonoBehaviour
         if (currentHealth >= maxHealth) return;
 
         potionCount--;
+        float healed = Mathf.Min(maxHealth, currentHealth + potionHealAmount) - currentHealth;
         currentHealth = Mathf.Min(maxHealth, currentHealth + potionHealAmount);
+        DungeonEater.Polish.GameJuice.PlayerHealed(transform.position, healed);
 
         if (DungeonEater.Session.GameSessionManager.Instance != null)
         {
@@ -1051,6 +1068,7 @@ public class HunterPlayer : MonoBehaviour
     {
         combatState = HunterCombatState.Dead;
         rb.velocity = Vector2.zero;
+        DungeonEater.Polish.GameJuice.PlayerDied(transform.position);
         if (bowHolder != null) bowHolder.gameObject.SetActive(false);
 
         // Thông báo Game Loop Manager (Mất 50% nguyên liệu, hồi sinh ở cổng dungeon theo đặc tả)

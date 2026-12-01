@@ -314,6 +314,11 @@ namespace DungeonEater.UI
         {
             var root = UIKit.Canvas(transform, "TitleScreen_UI_Canvas", 100);
 
+            // Dải gỗ tối che dòng "PRESS ANY KEY TO START" in sẵn trong ảnh nền (game dùng nút bấm, không phải "any key")
+            // để dòng giới thiệu không bị chồng chữ.
+            var promptStrip = UIKit.Panel(root, "PromptStrip", UIKit.WoodDark);
+            UIKit.Place(promptStrip.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 100f), new Vector2(880f, 64f));
+
             // Dòng nhắc nhẹ phía trên thanh nút
             promptLabel = UIKit.Label(root, "Prompt", "SĂN QUÁI  ·  NẤU ĂN  ·  PHÁT TRIỂN NHÀ HÀNG", 22, UIKit.Highlight, TextAnchor.MiddleCenter, FontStyle.Bold);
             UIKit.Place(promptLabel.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 118f), new Vector2(820f, 34f));

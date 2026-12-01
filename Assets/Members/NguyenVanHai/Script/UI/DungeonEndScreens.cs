@@ -113,6 +113,22 @@ namespace NguyenVanHai.UI
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
+        /// <summary>
+        /// "Thử lại màn" sau khi gục: vẫn chịu hình phạt mất 50% nguyên liệu như GDD (trước đây thử lại là
+        /// không mất gì, máu đầy và bình máu được nạp lại miễn phí).
+        /// </summary>
+        public void RetryAfterDeath()
+        {
+            Time.timeScale = 1f;
+            var session = GameSessionManager.Instance;
+            if (session != null)
+            {
+                int lost = session.ApplyDeathPenalty();
+                if (lost > 0) NguyenVanHai.Dungeon.DungeonBannerToast.Show($"Bạn đã gục ngã! Mất {lost} nguyên liệu, thử lại từ đầu tầng...", DungeonEater.Tavern.UIKit.Bad, 3.2f);
+            }
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+
         public void ReturnToVillage()
         {
             Time.timeScale = 1f;
@@ -169,7 +185,7 @@ namespace NguyenVanHai.UI
 
             var desc = UIKit.Label(body.transform, "Desc",
                 "Sức lực đã cạn kiệt trong Hầm Ngục...\n\n" +
-                "• Bạn sẽ mất <b>50% nguyên liệu</b> trong Balo.\n" +
+                "• Bạn sẽ mất <b>50% nguyên liệu</b> trong Balo và ô nhanh.\n" +
                 "• Vàng, Danh tiếng và Công thức vẫn được giữ nguyên.\n" +
                 "• Tỉnh dậy trước cổng Dungeon tại Làng với <b>20 HP</b>.",
                 20, UIKit.Text, TextAnchor.MiddleCenter);

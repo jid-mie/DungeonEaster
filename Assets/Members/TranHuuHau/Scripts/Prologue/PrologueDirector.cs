@@ -127,6 +127,9 @@ namespace DungeonEater.TranHuuHau.Prologue
             var portals = FindObjectsOfType<ScenePortalTrigger>();
             SetPortalsEnabled(portals, CurrentStage >= Stage.ExitDungeon);
 
+            // Tỉnh dậy dưới gốc cây giữa Tầng 1 thay vì ngay cổng ra (Floor1_Start nằm sát cổng "Thoát về Làng"),
+            // rồi phải đi một mạch xuống phía Nam: hành lang (đồ ăn) → sảnh lớn → hành lang cổng ra.
+            if (CurrentStage < Stage.ExitDungeon) TeleportHunter(hunter, WakePoint);
             Vector3 start = hunter.transform.position;
 
             if (CurrentStage <= Stage.WakeUp)
@@ -155,14 +158,14 @@ namespace DungeonEater.TranHuuHau.Prologue
                 int taken = 0;
                 ui.SetObjective("Nhặt vũ khí dưới sàn (0/2)");
 
-                ProloguePickup.Spawn(start + new Vector3(-0.75f, 2.2f, 0f), LoadIcon("Upgrade_Sword"), "Kiếm", 0.9f, hunter.transform, () =>
+                ProloguePickup.Spawn(start + new Vector3(-1.4f, 0.6f, 0f), LoadIcon("Upgrade_Sword"), "Kiếm", 0.9f, hunter.transform, () =>
                 {
                     HunterPlayer.SwordUnlocked = true;
                     taken++;
                     ui.SetObjective($"Nhặt vũ khí dưới sàn ({taken}/2)");
                     ui.Toast("Đã nhặt KIẾM", "[Chuột trái]/[J] chém liên hoàn  ·  [Chuột phải]/[K] chém mạnh  ·  [E] lốc xoáy. Cảm giác quen tay lạ thường...");
                 });
-                ProloguePickup.Spawn(start + new Vector3(0.75f, 3.2f, 0f), LoadIcon("Upgrade_Bow"), "Cung", 0.9f, hunter.transform, () =>
+                ProloguePickup.Spawn(start + new Vector3(1.4f, 0.6f, 0f), LoadIcon("Upgrade_Bow"), "Cung", 0.9f, hunter.transform, () =>
                 {
                     HunterPlayer.BowUnlocked = true;
                     taken++;
@@ -181,11 +184,11 @@ namespace DungeonEater.TranHuuHau.Prologue
             if (CurrentStage == Stage.TakeFood)
             {
                 bool gotFood = false;
-                ui.SetObjective("Có mùi thơm lạ... Nhặt đồ ăn trong hầm ngục");
-                yield return ui.Say("???", "Mùi gì thơm thế nhỉ? Hình như là thịt quái và nấm hang...");
+                ui.SetObjective("Có mùi thơm lạ từ hành lang phía Nam... Đi xuống nhặt đồ ăn");
+                yield return ui.Say("???", "Mùi gì thơm thế nhỉ? Hình như là thịt quái và nấm hang... ở hành lang phía dưới kia.");
 
                 var foodIcon = GameSessionManager.Instance != null ? GameSessionManager.Instance.GetIcon("monster_meat") : null;
-                ProloguePickup.Spawn(start + new Vector3(0f, 4.4f, 0f), foodIcon, "Đồ ăn hầm ngục", 0.8f, hunter.transform, () => gotFood = true);
+                ProloguePickup.Spawn(FoodPoint, foodIcon, "Đồ ăn hầm ngục", 0.8f, hunter.transform, () => gotFood = true);
                 while (!gotFood) yield return null;
 
                 GiveDungeonFood();
@@ -201,7 +204,28 @@ namespace DungeonEater.TranHuuHau.Prologue
 
             // --- Tìm lối ra ---
             SetPortalsEnabled(portals, true);
-            ui.SetObjective("Tìm lối ra: tới cổng \"Thoát về Làng\" và nhấn [F]");
+            ui.SetObjective("Đi xuống phía Nam qua sảnh lớn, tới cổng \"Thoát về Làng\" nhấn [F]");
+        }
+
+        // Toạ độ trong scene Dungeon (Tầng 1): phòng có cây ở giữa bản đồ và hành lang dẫn xuống sảnh lớn.
+        private static readonly Vector3 WakePoint = new Vector3(1.9f, 30.2f, 0f);
+        private static readonly Vector3 FoodPoint = new Vector3(1.9f, 12f, 0f);
+
+        private static void TeleportHunter(HunterPlayer hunter, Vector3 pos)
+        {
+            pos.z = hunter.transform.position.z;
+            var rb = hunter.GetComponent<Rigidbody2D>();
+            if (rb != null)
+            {
+                rb.velocity = Vector2.zero;
+                rb.position = pos;
+            }
+            hunter.transform.position = pos;
+            Physics2D.SyncTransforms();
+
+            // Camera nhảy theo luôn, không trượt dài qua nửa bản đồ
+            var cam = Camera.main;
+            if (cam != null) cam.transform.position = new Vector3(pos.x, pos.y, cam.transform.position.z);
         }
 
         private static void GiveDungeonFood()
@@ -411,7 +435,7 @@ namespace DungeonEater.TranHuuHau.Prologue
             ui.SetBlack(1f);   // giữ màn đen, sẽ tự mờ đi khi Restaurant_Hien tải xong (HandleSceneLoaded)
             if (GameSessionManager.Instance != null)
             {
-                GameSessionManager.Instance.TransitionToScene(RestaurantScene, "Bed", GameDayPhase.MorningBreak);
+                GameSessionManager.Instance.TransitionToScene(RestaurantScene, "Bed", GameDayPhase.AfternoonBreak);
             }
             else
             {
@@ -450,6 +474,11 @@ namespace DungeonEater.TranHuuHau.Prologue
             {
                 session.Data.prologueCompleted = true;
                 session.Data.prologueStage = 99;
+                // Lưu ngay khi nhận quán: trước đây phải ngủ hết Ngày 1 mới có save,
+                // thoát giữa chừng là "Tiếp tục" bị khóa và phải xem lại cả phần mở đầu.
+                // Ngày 1 đã đi hầm ngục trong phần mở đầu → tới quán là buổi chiều, mở quán được ngay (hướng dẫn nấu ăn)
+                session.Data.currentPhase = GameDayPhase.AfternoonBreak;
+                session.SaveToDisk();
             }
             VillageNPC.InteractOverride = null;
             HunterPlayer.SwordUnlocked = true;

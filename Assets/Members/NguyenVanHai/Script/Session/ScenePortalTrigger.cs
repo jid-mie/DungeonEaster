@@ -86,7 +86,10 @@ namespace DungeonEater.Session
             if (session != null)
             {
                 GameDayPhase? next = changePhaseOnEnter ? nextPhaseOnEnter : (GameDayPhase?)null;
-                session.TransitionToScene(targetSceneName, targetSpawnId, next);
+                if (!session.TransitionToScene(targetSceneName, targetSpawnId, next))
+                {
+                    isTransitioning = false; // đang có chuyển cảnh khác: cho phép bấm lại thay vì kẹt cổng
+                }
             }
             else if (SceneTransitionManager.Instance != null)
             {

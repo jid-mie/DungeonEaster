@@ -8,6 +8,8 @@ namespace DungeonEater.Tavern
     /// thanh Máu, thanh Thể lực và (tùy scene) Vàng + Danh tiếng. Style gốc: HUD quán của Hiến.
     /// Scene nào có nguồn số liệu thật (Dungeon) thì gọi SetHealth/SetStamina; scene không chiến đấu
     /// gọi ShowLastKnownVitals để hiện giá trị gần nhất (mặc định đầy theo dungeon_combat_config.json).
+    /// Được tạo từ TavernHUD (quán), VillageHUD (làng) và DungeonHUD (dungeon, showWallet = false).
+    /// Width/Margin/Bottom để public cho các HUD khác xếp panel của mình ngay bên dưới khung này.
     /// </summary>
     public class HudStatusPanel : MonoBehaviour
     {
@@ -17,6 +19,8 @@ namespace DungeonEater.Tavern
         private const float WalletHeight = 46f;
 
         // Giá trị gần nhất, giữ qua các lần chuyển scene trong cùng phiên chơi
+        // Hỏi đáp: Sao dùng biến static? — static sống qua các lần LoadScene, nên ra khỏi Dungeon còn bao nhiêu máu
+        // thì về làng/quán vẫn hiện đúng con số đó mà không cần DontDestroyOnLoad.
         private static bool hasVitals;
         private static float lastHealth, lastMaxHealth, lastStamina, lastMaxStamina;
 
@@ -26,13 +30,16 @@ namespace DungeonEater.Tavern
         private Text staminaText;
         private Text goldText;
         private Text repText;
+        // Giá trị đang hiển thị: SetWallet chỉ tạo chuỗi mới khi số thay đổi (TavernHUD gọi mỗi frame), tránh rác GC.
         private int shownGold = int.MinValue;
         private int shownRep = int.MinValue;
 
+        /// <summary>Chiều cao khung: 82 cho máu/thể lực + 46 nếu có dòng vàng/danh tiếng.</summary>
         public float Height { get; private set; }
         /// <summary>Mép dưới của khung tính từ đỉnh màn hình (để xếp panel khác ngay bên dưới).</summary>
         public float Bottom => Margin + Height;
 
+        /// <summary>Factory: tạo khung góc trên trái và dựng nội dung. showWallet = false thì không có dòng vàng/danh tiếng.</summary>
         public static HudStatusPanel Create(Transform parent, bool showWallet, Sprite goldIcon = null, Sprite reputationIcon = null)
         {
             var panel = UIKit.Panel(parent, "PlayerStatus", UIKit.Wood);
@@ -48,18 +55,21 @@ namespace DungeonEater.Tavern
             Height = VitalsHeight + (showWallet ? WalletHeight : 0f);
             UIKit.Place(self, new Vector2(0f, 1f), new Vector2(Margin, -Margin), new Vector2(Width, Height));
 
+            // HP: thanh cao 26 ở y = -14; TL (thể lực): thanh cao 20 ở y = -48.
             healthFill = VitalRow("Health", "HP", UIKit.Health, -14f, 26f, 18, out healthText);
             staminaFill = VitalRow("Stamina", "TL", UIKit.Stamina, -48f, 20f, 15, out staminaText);
 
             if (showWallet)
             {
                 goldText = WalletCell(goldIcon, "Gold", UIKit.Gold, 16f);
+                // Danh tiếng đặt ở nửa phải khung.
                 repText = WalletCell(reputationIcon, "Reputation", UIKit.Rep, 16f + (Width - 32f) * 0.5f);
             }
 
             ShowLastKnownVitals();
         }
 
+        /// <summary>1 dòng chỉ số: chữ viết tắt bên trái, thanh tiến độ, số "hiện tại / tối đa" đè giữa thanh.</summary>
         private Image VitalRow(string objName, string caption, Color color, float y, float height, int fontSize, out Text valueText)
         {
             var cap = UIKit.Label(transform, objName + "Caption", caption, 20, color, TextAnchor.MiddleLeft, FontStyle.Bold);
@@ -73,6 +83,7 @@ namespace DungeonEater.Tavern
             return fill;
         }
 
+        /// <summary>1 ô ví (icon + số) ở đáy khung tại vị trí x.</summary>
         private Text WalletCell(Sprite icon, string objName, Color color, float x)
         {
             var img = UIKit.Icon(transform, objName + "Icon", icon);
@@ -90,6 +101,7 @@ namespace DungeonEater.Tavern
             return value;
         }
 
+        /// <summary>Đặt máu hiện tại/tối đa và lưu vào biến static cho scene sau.</summary>
         public void SetHealth(float current, float max)
         {
             lastHealth = current;
@@ -98,6 +110,7 @@ namespace DungeonEater.Tavern
             ApplyVital(healthFill, healthText, current, max);
         }
 
+        /// <summary>Như SetHealth nhưng cho thể lực.</summary>
         public void SetStamina(float current, float max)
         {
             lastStamina = current;
@@ -106,6 +119,7 @@ namespace DungeonEater.Tavern
             ApplyVital(staminaFill, staminaText, current, max);
         }
 
+        /// <summary>Cập nhật vàng/danh tiếng; chỉ đổi Text khi giá trị khác lần trước.</summary>
         public void SetWallet(int gold, int reputation)
         {
             if (goldText != null && gold != shownGold)
@@ -140,6 +154,7 @@ namespace DungeonEater.Tavern
         {
             if (fill == null) return;
             UIKit.SetBar(fill, max > 0f ? current / max : 0f);
+            // Làm tròn lên và không hiện số âm.
             text.text = $"{Mathf.CeilToInt(Mathf.Max(0f, current))} / {Mathf.CeilToInt(max)}";
         }
     }

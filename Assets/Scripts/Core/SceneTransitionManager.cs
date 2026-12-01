@@ -18,6 +18,7 @@ namespace DungeonEater.Core
 
         private float currentAlpha = 0f;
         private bool isTransitioning = false;
+        public bool IsTransitioning => isTransitioning;
         private Texture2D fadeTexture;
 
         private void Awake()
