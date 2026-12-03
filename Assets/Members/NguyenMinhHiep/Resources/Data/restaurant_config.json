@@ -13,7 +13,7 @@
   },
   "shift": {
     "startOnPlay": false,
-    "durationSeconds": 600.0,
+    "durationSeconds": 120.0,
     "maxCustomers": 20,
     "spawnIntervalMin": 6.0,
     "spawnIntervalMax": 12.0,

@@ -48,12 +48,18 @@ namespace DungeonEater.Tavern
             ApplyConfig();
         }
 
-        // 4 công thức test cũ không nằm trong 10 món chuẩn GDD Mục 7.2
-        private static readonly HashSet<string> LegacyMockRecipeIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        // 4 công thức cơ bản (Xiên thịt, Súp, Bít tết, Đại tiệc): luôn mở sẵn từ đầu game để hướng dẫn nấu ăn Ngày 1
+        // (TavernTutorial tặng đúng nguyên liệu cho 4 món này). 10 món chuẩn GDD Mục 7.2 vẫn phải mở bằng Rương / Boss.
+        private static readonly HashSet<string> StarterRecipeIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "recipe_skewer", "recipe_soup", "recipe_steak", "recipe_feast",
             "dish_skewer", "dish_soup", "dish_steak", "dish_feast"
         };
+
+        public static bool IsStarterRecipe(string recipeOrDishId)
+        {
+            return !string.IsNullOrEmpty(recipeOrDishId) && StarterRecipeIds.Contains(recipeOrDishId.Trim());
+        }
 
         /// <summary>
         /// Ghi đè số liệu của ItemData / RecipeData (tên, mô tả, stack, giá bán, danh tiếng, nguyên liệu)
@@ -73,13 +79,8 @@ namespace DungeonEater.Tavern
                 foreach (var ing in recipe.ingredients) RestaurantDatabase.RegisterItemAsset(ing.item);
             }
 
-            // 2. Loại bỏ 4 công thức mock cũ để chỉ hiển thị đúng 10 món chuẩn theo báo cáo GDD
-            recipes.RemoveAll(r =>
-            {
-                if (r == null) return true;
-                string dishId = r.dish != null ? r.dish.id : "";
-                return LegacyMockRecipeIds.Contains(dishId);
-            });
+            // 2. Bỏ các ô recipe rỗng trong Inspector
+            recipes.RemoveAll(r => r == null);
 
             foreach (var recipe in recipes) RestaurantDatabase.ApplyRecipe(recipe);
 
@@ -91,8 +92,6 @@ namespace DungeonEater.Tavern
                 {
                     var dto = jsonRecipes[i];
                     if (dto == null || string.IsNullOrEmpty(dto.id)) continue;
-                    if (LegacyMockRecipeIds.Contains(dto.id) || LegacyMockRecipeIds.Contains(dto.dishId)) continue;
-
                     bool exists = recipes.Exists(r => r != null && r.dish != null &&
                         (string.Equals(r.dish.id, dto.dishId, StringComparison.OrdinalIgnoreCase) ||
                          string.Equals(r.name, dto.id, StringComparison.OrdinalIgnoreCase)));
@@ -172,17 +171,22 @@ namespace DungeonEater.Tavern
             return recipe;
         }
 
-        /// <summary>Đồng bộ trạng thái mở khóa công thức từ GameSessionManager (chỉ mở các món đã nhặt từ Rương / Boss).</summary>
+        /// <summary>Đồng bộ trạng thái mở khóa công thức từ GameSessionManager: 4 món cơ bản luôn mở, còn lại chỉ mở các món đã nhặt từ Rương / Boss.</summary>
         public void SyncUnlockedRecipesFromSession()
         {
             var session = DungeonEater.Session.GameSessionManager.Instance;
-            if (session == null) return;
 
             foreach (var recipe in recipes)
             {
                 if (recipe == null || recipe.dish == null) continue;
                 var dto = RestaurantDatabase.GetRecipe(recipe.dish.id);
                 string recipeId = dto != null && !string.IsNullOrEmpty(dto.id) ? dto.id : recipe.dish.id;
+                if (IsStarterRecipe(recipeId) || IsStarterRecipe(recipe.dish.id))
+                {
+                    recipe.unlocked = true;
+                    continue;
+                }
+                if (session == null) continue;
                 recipe.unlocked = session.IsRecipeUnlocked(recipeId) || session.IsRecipeUnlocked(recipe.dish.id);
             }
         }
