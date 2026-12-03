@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using UnityEngine;
 using DungeonEater.TranHuuHau.Data;
@@ -26,15 +27,31 @@ namespace DungeonEater.TranHuuHau.NPC
         [Header("Tương tác")]
         [SerializeField] private float interactRange = 2.2f;
 
+        public enum RouteLoopMode
+        {
+            Loop = 0,     // Đi tới điểm cuối rồi vòng về điểm đầu (1 -> 2 -> 3 -> 1)
+            PingPong = 1  // Đi tới điểm cuối rồi quay ngược lại (1 -> 2 -> 3 -> 2 -> 1)
+        }
+
         [Header("Đi lại quanh nhà")]
         [Tooltip("Bỏ tích để NPC đứng yên một chỗ (ví dụ Trưởng làng đứng trông tiệm)")]
         [SerializeField] private bool canWander = true;
-        [Tooltip("Bán kính đi lại theo trục X / Y tính từ vị trí ban đầu")]
+        [Tooltip("Bán kính đi lại theo trục X / Y tính từ vị trí ban đầu (dùng khi tắt Follow Fixed Route)")]
         [SerializeField] private float wanderRadiusX = 2.2f;
         [SerializeField] private float wanderRadiusY = 0.6f;
         [SerializeField] private float walkSpeed = 1.1f;
         [SerializeField] private float idleTimeMin = 1.5f;
         [SerializeField] private float idleTimeMax = 4.5f;
+
+        [Header("Lộ trình cố định (Waypoints)")]
+        [Tooltip("Tích chọn để NPC đi theo đúng lộ trình Waypoints bên dưới thay vì đi ngẫu nhiên")]
+        [SerializeField] private bool followFixedRoute = false;
+        [Tooltip("Kéo các Empty GameObject đánh dấu điểm dừng theo thứ tự vào đây")]
+        [SerializeField] private List<Transform> waypoints = new List<Transform>();
+        [Tooltip("Loop: vòng lại điểm đầu | PingPong: đi ngược lại khi tới cuối")]
+        [SerializeField] private RouteLoopMode routeLoopMode = RouteLoopMode.Loop;
+        [Tooltip("Thời gian NPC đứng nghỉ tại mỗi điểm dừng (giây)")]
+        [SerializeField] private float waypointWaitTime = 1.2f;
 
         [Header("Animation đi lại (procedural, không cần sprite sheet)")]
         [Tooltip("Độ dài 1 bước chân (đơn vị thế giới) — càng nhỏ bước càng dày")]
@@ -67,6 +84,8 @@ namespace DungeonEater.TranHuuHau.NPC
         private Vector2 wanderTarget;
         private bool isWalking;
         private float idleTimer;
+        private int currentWaypointIndex = 0;
+        private int waypointStepDir = 1;
         private Vector2 walkDirection;
         private ContactFilter2D obstacleFilter;
         private readonly RaycastHit2D[] castHits = new RaycastHit2D[4];
@@ -580,7 +599,16 @@ namespace DungeonEater.TranHuuHau.NPC
             if (body.Cast(walkDirection, obstacleFilter, castHits, step + 0.03f) > 0)
             {
                 currentSpeed = 0f;
-                StopWalking(0.4f, 1.2f);
+                if (followFixedRoute)
+                {
+                    // Khi đi theo lộ trình cố định mà bị kẹt ngắn, đứng chờ 0.5s rồi đi tiếp tới đúng điểm đang nhắm
+                    isWalking = false;
+                    idleTimer = 0.5f;
+                }
+                else
+                {
+                    StopWalking(0.4f, 1.2f);
+                }
                 return;
             }
 
@@ -596,7 +624,7 @@ namespace DungeonEater.TranHuuHau.NPC
         private void LateUpdate()
         {
             // NPC di chuyển nên cần cập nhật lại độ sâu Y-Sort liên tục
-            if (canWander && spriteRenderer != null)
+            if ((canWander || followFixedRoute) && spriteRenderer != null)
             {
                 spriteRenderer.sortingOrder = 5000 + Mathf.RoundToInt(-transform.position.y * 100);
                 if (shadow != null)
@@ -609,8 +637,71 @@ namespace DungeonEater.TranHuuHau.NPC
 
         private void PickWanderTarget()
         {
+            if (followFixedRoute && HasValidWaypoints())
+            {
+                AdvanceAndPickWaypoint();
+                return;
+            }
+
             Vector2 offset = Random.insideUnitCircle;
             wanderTarget = homePosition + new Vector2(offset.x * wanderRadiusX, offset.y * wanderRadiusY);
+            isWalking = true;
+            currentSpeed = 0f;
+        }
+
+        private bool HasValidWaypoints()
+        {
+            if (waypoints == null || waypoints.Count == 0) return false;
+            for (int i = 0; i < waypoints.Count; i++)
+            {
+                if (waypoints[i] != null) return true;
+            }
+            return false;
+        }
+
+        private void AdvanceAndPickWaypoint()
+        {
+            int count = waypoints.Count;
+            if (count == 0) return;
+
+            currentWaypointIndex = Mathf.Clamp(currentWaypointIndex, 0, count - 1);
+
+            // Nếu đã đứng ngay tại điểm hiện tại -> chuyển sang điểm kế tiếp
+            Transform cur = waypoints[currentWaypointIndex];
+            if (cur == null || Vector2.Distance(body != null ? body.position : (Vector2)transform.position, cur.position) <= 0.12f)
+            {
+                for (int step = 0; step < count; step++)
+                {
+                    if (routeLoopMode == RouteLoopMode.Loop)
+                    {
+                        currentWaypointIndex = (currentWaypointIndex + 1) % count;
+                    }
+                    else
+                    {
+                        if (count > 1)
+                        {
+                            currentWaypointIndex += waypointStepDir;
+                            if (currentWaypointIndex >= count)
+                            {
+                                currentWaypointIndex = count - 2;
+                                waypointStepDir = -1;
+                            }
+                            else if (currentWaypointIndex < 0)
+                            {
+                                currentWaypointIndex = 1;
+                                waypointStepDir = 1;
+                            }
+                        }
+                    }
+
+                    if (waypoints[currentWaypointIndex] != null) break;
+                }
+            }
+
+            Transform targetWp = waypoints[currentWaypointIndex];
+            if (targetWp == null) return;
+
+            wanderTarget = targetWp.position;
             isWalking = true;
             currentSpeed = 0f;
         }
@@ -618,7 +709,7 @@ namespace DungeonEater.TranHuuHau.NPC
         private void StopWalking(float minIdle, float maxIdle)
         {
             isWalking = false;
-            idleTimer = Random.Range(minIdle, maxIdle);
+            idleTimer = followFixedRoute ? Mathf.Max(0f, waypointWaitTime) : Random.Range(minIdle, maxIdle);
         }
 
         public void Setup(string name, string role, string[] lines, Sprite portrait = null)
@@ -653,7 +744,29 @@ namespace DungeonEater.TranHuuHau.NPC
             Gizmos.color = Color.cyan;
             Gizmos.DrawWireSphere(transform.position, interactRange);
 
-            if (canWander)
+            if (followFixedRoute && waypoints != null && waypoints.Count > 0)
+            {
+                Gizmos.color = new Color(0.25f, 1f, 0.45f, 0.9f);
+                Transform firstValid = null;
+                Transform prevValid = null;
+
+                for (int i = 0; i < waypoints.Count; i++)
+                {
+                    var wp = waypoints[i];
+                    if (wp == null) continue;
+                    Gizmos.DrawWireSphere(wp.position, 0.22f);
+
+                    if (firstValid == null) firstValid = wp;
+                    if (prevValid != null) Gizmos.DrawLine(prevValid.position, wp.position);
+                    prevValid = wp;
+                }
+
+                if (routeLoopMode == RouteLoopMode.Loop && firstValid != null && prevValid != null && firstValid != prevValid)
+                {
+                    Gizmos.DrawLine(prevValid.position, firstValid.position);
+                }
+            }
+            else if (canWander)
             {
                 Vector3 home = Application.isPlaying ? (Vector3)homePosition : transform.position;
                 Gizmos.color = Color.yellow;

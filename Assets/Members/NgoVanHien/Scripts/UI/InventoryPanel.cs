@@ -122,7 +122,24 @@ namespace DungeonEater.Tavern
             }
 
             view.SetInfo(BuildInfo(inv, serving));
+            bool canDiscard = !serving && selectedIndex >= 0 && selectedIndex < inv.Slots.Count && !inv.Slots[selectedIndex].IsEmpty;
+            view.SetDiscardActions(canDiscard, () => DiscardSelected(inv, false), () => DiscardSelected(inv, true));
             if (PlayerWallet.Instance != null) view.SetWallet(PlayerWallet.Instance.Gold, PlayerWallet.Instance.Reputation);
+        }
+
+        private void DiscardSelected(PlayerInventory inv, bool dropAll)
+        {
+            if (inv == null || selectedIndex < 0 || selectedIndex >= inv.Slots.Count) return;
+            var slot = inv.Slots[selectedIndex];
+            if (slot == null || slot.IsEmpty) return;
+
+            int amount = dropAll ? slot.count : 1;
+            if (inv.TryRemoveAt(selectedIndex, amount))
+            {
+                if (inv.Slots[selectedIndex].IsEmpty) selectedIndex = -1;
+                DungeonEater.Core.SoundManager.Instance?.PlayPickup();
+                Refresh();
+            }
         }
 
         /// <summary>Khung thông tin: chi tiết vật phẩm đang chọn (kèm nhãn chất lượng nếu là món ăn) hoặc câu hướng dẫn theo chế độ.</summary>

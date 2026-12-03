@@ -770,9 +770,13 @@ public class HunterPlayer : MonoBehaviour
         if (vfxGo != null) Destroy(vfxGo);
     }
 
+    public static bool CheatOneHitKillEnabled { get; set; } = false;
+    public const float CheatOneHitDamage = 999999f;
+
     private void ApplyDamageToTarget(Collider2D targetCollider, float damage)
     {
         if (targetCollider == null || targetCollider.gameObject == gameObject) return;
+        if (CheatOneHitKillEnabled) damage = CheatOneHitDamage;
 
         // Gây sát thương trực tiếp cho EnemyBase nếu có
         var enemy = targetCollider.GetComponentInParent<NguyenVanHai.Enemies.EnemyBase>();
@@ -788,6 +792,7 @@ public class HunterPlayer : MonoBehaviour
 
     private void SpawnArrow(Vector2 direction, float speed, float damage, bool isPiercing)
     {
+        if (CheatOneHitKillEnabled) damage = CheatOneHitDamage;
         // Vị trí xuất phát dịch ra ngoài tâm nhân vật 0.6m theo hướng bắn để không bị kẹt
         Vector3 spawnPos = firePoint != null ? firePoint.position : transform.position + (Vector3)(direction * 0.6f);
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;

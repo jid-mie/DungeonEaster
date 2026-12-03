@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using DungeonEater.Core;
 using DungeonEater.Session;
 using DungeonEater.Shared;
 using DungeonEater.Tavern;
@@ -450,6 +451,7 @@ namespace NguyenVanHai.UI
                     $"Đang chọn <b>{sel.name}</b>\n<color=#{UIKit.Hex(UIKit.TextDim)}>Bấm ô khác để chuyển / gán vào Quick Item, bấm lại để hủy.</color>");
                 inventoryWindow.SetInfo(
                     $"<b>{sel.name}</b>  <color=#{UIKit.Hex(UIKit.Gold)}>(x{sel.count}/{sel.maxStack})</color>\n{sel.description}");
+                inventoryWindow.SetDiscardActions(true, () => DropSelectedItem(false), () => DropSelectedItem(true));
             }
             else
             {
@@ -457,6 +459,7 @@ namespace NguyenVanHai.UI
                     "<b>Hành trang thám hiểm</b>\n<color=#" + UIKit.Hex(UIKit.TextDim) + ">Bấm 1 ô rồi bấm ô khác để sắp xếp hoặc gán vào Quick Item [1-4].</color>");
                 inventoryWindow.SetInfo(
                     "Thu thập nguyên liệu từ quái vật và Boss để mang về nấu ăn tại Nhà hàng hoặc bán ở Làng.\nKhông thể mở hòm đồ khi đang bị quái truy đuổi.");
+                inventoryWindow.SetDiscardActions(false);
             }
 
             for (int i = 0; i < TotalSlotsCount; i++)
@@ -470,6 +473,36 @@ namespace NguyenVanHai.UI
                 bool isSelected = i == selectedIndex;
                 inventoryWindow.SetSlotState(i, isSelected, UIKit.Highlight, false);
             }
+        }
+
+        private void DropSelectedItem(bool dropAll)
+        {
+            if (selectedIndex < 0 || selectedIndex >= TotalSlotsCount) return;
+            var slot = allSlots[selectedIndex];
+            if (slot.IsEmpty) return;
+
+            bool isPotion = slot.id == "health_potion";
+            int removeCount = dropAll ? slot.count : 1;
+            slot.count -= removeCount;
+            if (slot.count <= 0)
+            {
+                slot.Clear();
+                selectedIndex = -1;
+            }
+
+            if (isPotion && cachedPlayer != null)
+            {
+                int totalPotions = 0;
+                for (int i = 0; i < TotalSlotsCount; i++)
+                {
+                    if (!allSlots[i].IsEmpty && allSlots[i].id == "health_potion")
+                        totalPotions += allSlots[i].count;
+                }
+                cachedPlayer.SetPotionCount(totalPotions);
+            }
+
+            SoundManager.Instance?.PlayPickup();
+            RefreshUI();
         }
 
         private Sprite ResolveIcon(string id, Sprite providedIcon)

@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -7,7 +6,8 @@ using UnityEngine;
 /// 1. FloorSpikes : Bẫy gai sàn chồi lên theo chu kỳ gây sát thương.
 /// 2. PoisonMarsh : Vũng đầm lầy độc — làm chậm x2 lần và trừ máu định kỳ (kể cả khi đứng yên).
 /// 3. Lava        : Dung nham / Nham thạch (Tầng 4) — gây sát thương bỏng ngay khi dẫm vào và đốt liên tục khi đứng trên đó.
-/// Hỗ trợ gắn trực tiếp lên GameObject (BoxCollider2D) hoặc Tilemap (TilemapCollider2D / CompositeCollider2D).
+/// Tối ưu hiệu năng cao: Kiểm tra hình học trực tiếp 1-1 giữa Collider của Trap và Collider của HunterPlayer
+/// (không quét toàn bộ collider xung quanh, không phụ thuộc Rigidbody Sleep).
 /// </summary>
 public class Trap : MonoBehaviour
 {
@@ -50,24 +50,26 @@ public class Trap : MonoBehaviour
     [SerializeField] private float lavaTickInterval = 0.6f;
     [SerializeField] private float lavaSlowMultiplier = 0.75f;
 
+    // Cache chung HunterPlayer cho toàn bộ Trap trong scene để tránh FindObjectOfType lặp lại
+    private static HunterPlayer cachedPlayer;
+    private static Collider2D cachedPlayerCol;
+    private static int cachedPlayerFrame = -1;
+
     private bool isSpikeActive = false;
     private Collider2D trapCol;
     private SpriteRenderer sr;
-    private readonly Collider2D[] overlapResults = new Collider2D[24];
-    private ContactFilter2D contactFilter;
+    private Coroutine spikeRoutine;
 
     // Theo dõi timer riêng cho từng Player đang đứng trên Poison / Lava (không bị lỗi Rigidbody Sleep)
     private bool wasPlayerInside = false;
     private float hazardTickTimer = 0f;
+    private float nextHazardPollTime = 0f;
 
     private void Awake()
     {
         trapCol = GetComponent<Collider2D>();
         sr = GetComponent<SpriteRenderer>();
         if (trapCol != null) trapCol.isTrigger = true;
-
-        contactFilter = new ContactFilter2D();
-        contactFilter.useTriggers = true;
 
         LoadStatsFromJson();
     }
@@ -87,31 +89,51 @@ public class Trap : MonoBehaviour
         slowMultiplier = cfg.slowMultiplier;
     }
 
-    private void Start()
+    private void OnEnable()
     {
+        wasPlayerInside = false;
+        hazardTickTimer = 0f;
+        nextHazardPollTime = 0f;
+
         if (type == TrapType.FloorSpikes)
         {
-            StartCoroutine(SpikeCycleRoutine());
+            if (spikeRoutine != null) StopCoroutine(spikeRoutine);
+            spikeRoutine = StartCoroutine(SpikeCycleRoutine());
         }
+    }
+
+    private void OnDisable()
+    {
+        if (spikeRoutine != null)
+        {
+            StopCoroutine(spikeRoutine);
+            spikeRoutine = null;
+        }
+        isSpikeActive = false;
+        wasPlayerInside = false;
     }
 
     private void Update()
     {
-        if (type == TrapType.PoisonMarsh || type == TrapType.Lava)
-        {
-            UpdateContinuousHazard();
-        }
+        if (type != TrapType.PoisonMarsh && type != TrapType.Lava) return;
+
+        // Giữ hiệu ứng làm chậm mượt mỗi frame nếu Player đang đứng trong bẫy,
+        // nhưng chỉ kiểm tra lại va chạm hình học mỗi 0.08s khi Player không ở trong hoặc ở xa để tiết kiệm CPU.
+        if (!wasPlayerInside && Time.time < nextHazardPollTime) return;
+        nextHazardPollTime = Time.time + 0.08f;
+
+        UpdateContinuousHazard();
     }
 
     /// <summary>
-    /// Quét trực tiếp OverlapCollider mỗi frame cho PoisonMarsh và Lava.
-    /// Hoạt động 100% trên cả BoxCollider2D, TilemapCollider2D, CompositeCollider2D và kể cả khi Player đứng yên (không sợ Rigidbody Sleep).
+    /// Kiểm tra va chạm hình học trực tiếp 1-1 giữa Trap và HunterPlayer.
+    /// Hoạt động chuẩn trên BoxCollider2D, TilemapCollider2D, CompositeCollider2D kể cả khi Player đứng yên.
     /// </summary>
     private void UpdateContinuousHazard()
     {
         if (trapCol == null || !trapCol.enabled) return;
 
-        HunterPlayer player = FindOverlappingPlayer();
+        HunterPlayer player = GetOverlappingPlayerDirect();
         if (player == null)
         {
             wasPlayerInside = false;
@@ -121,7 +143,6 @@ public class Trap : MonoBehaviour
 
         if (type == TrapType.PoisonMarsh)
         {
-            // Làm chậm liên tục khi đứng trong đầm lầy độc
             player.ApplyPoisonMarsh(0f, 999f, slowMultiplier);
 
             if (!wasPlayerInside)
@@ -168,21 +189,43 @@ public class Trap : MonoBehaviour
         }
     }
 
-    private HunterPlayer FindOverlappingPlayer()
+    private static bool EnsureCachedPlayer()
     {
-        int count = trapCol.OverlapCollider(contactFilter, overlapResults);
-        for (int i = 0; i < count; i++)
+        if (cachedPlayer != null && cachedPlayer.isActiveAndEnabled && cachedPlayerCol != null && cachedPlayerCol.enabled)
         {
-            Collider2D col = overlapResults[i];
-            if (col == null || col == trapCol) continue;
-
-            var player = col.GetComponent<HunterPlayer>() ?? col.GetComponentInParent<HunterPlayer>();
-            if (player != null && player.isActiveAndEnabled)
-            {
-                return player;
-            }
+            return true;
         }
-        return null;
+
+        // Tránh gọi FindObjectOfType nhiều lần trong cùng 1 frame khi hàng chục Trap cùng kiểm tra
+        if (cachedPlayerFrame == Time.frameCount) return false;
+        cachedPlayerFrame = Time.frameCount;
+
+        cachedPlayer = FindObjectOfType<HunterPlayer>();
+        if (cachedPlayer != null)
+        {
+            cachedPlayerCol = cachedPlayer.GetComponent<Collider2D>();
+            if (cachedPlayerCol == null) cachedPlayerCol = cachedPlayer.GetComponentInChildren<Collider2D>();
+        }
+        else
+        {
+            cachedPlayerCol = null;
+        }
+
+        return cachedPlayer != null && cachedPlayer.isActiveAndEnabled && cachedPlayerCol != null;
+    }
+
+    private HunterPlayer GetOverlappingPlayerDirect()
+    {
+        if (trapCol == null || !trapCol.enabled) return null;
+        if (!EnsureCachedPlayer()) return null;
+
+        // Lọc nhanh bằng AABB Bounds trước khi tính Distance hình học (tốn gần như 0 CPU)
+        Bounds trapBounds = trapCol.bounds;
+        Bounds playerBounds = cachedPlayerCol.bounds;
+        if (!trapBounds.Intersects(playerBounds)) return null;
+
+        ColliderDistance2D dist = Physics2D.Distance(cachedPlayerCol, trapCol);
+        return (dist.isValid && dist.isOverlapped) ? cachedPlayer : null;
     }
 
     private IEnumerator SpikeCycleRoutine()
@@ -191,10 +234,20 @@ public class Trap : MonoBehaviour
         {
             // 1. Trạng thái thụt gai (An toàn)
             isSpikeActive = false;
-            if (retractedSprite != null && sr != null) sr.sprite = retractedSprite;
-            else if (sr != null) sr.color = new Color(0.7f, 0.7f, 0.7f, 0.6f);
+            if (IsNearPlayer(18f))
+            {
+                if (retractedSprite != null && sr != null) sr.sprite = retractedSprite;
+                else if (sr != null) sr.color = new Color(0.7f, 0.7f, 0.7f, 0.6f);
+            }
 
             yield return new WaitForSeconds(spikeCycleTime);
+
+            // Nếu ở rất xa màn hình Camera thì bỏ qua bước nháy cảnh báo/chồi gai để tiết kiệm CPU ở Tầng 3
+            if (!IsNearPlayer(18f))
+            {
+                yield return new WaitForSeconds(0.4f + spikeActiveTime);
+                continue;
+            }
 
             // 2. Báo hiệu chuẩn bị chồi gai (Warning 0.4s)
             if (warningSprite != null && sr != null) sr.sprite = warningSprite;
@@ -240,11 +293,18 @@ public class Trap : MonoBehaviour
         }
     }
 
+    private bool IsNearPlayer(float maxRange)
+    {
+        if (!EnsureCachedPlayer()) return true;
+        Vector2 delta = (Vector2)cachedPlayer.transform.position - (Vector2)transform.position;
+        return delta.sqrMagnitude <= maxRange * maxRange;
+    }
+
     private void DamageAnyoneStandingOnTrap()
     {
         if (trapCol == null || !isSpikeActive) return;
 
-        var player = FindOverlappingPlayer();
+        var player = GetOverlappingPlayerDirect();
         if (player != null)
         {
             player.TakeDamage(spikeDamage);
@@ -253,10 +313,9 @@ public class Trap : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (type != TrapType.FloorSpikes || !isSpikeActive) return;
         var player = other.GetComponent<HunterPlayer>() ?? other.GetComponentInParent<HunterPlayer>();
-        if (player == null) return;
-
-        if (type == TrapType.FloorSpikes && isSpikeActive)
+        if (player != null)
         {
             player.TakeDamage(spikeDamage);
         }

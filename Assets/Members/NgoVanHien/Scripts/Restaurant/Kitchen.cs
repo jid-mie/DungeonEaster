@@ -48,25 +48,128 @@ namespace DungeonEater.Tavern
             ApplyConfig();
         }
 
+        // 4 công thức test cũ không nằm trong 10 món chuẩn GDD Mục 7.2
+        private static readonly HashSet<string> LegacyMockRecipeIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "recipe_skewer", "recipe_soup", "recipe_steak", "recipe_feast",
+            "dish_skewer", "dish_soup", "dish_steak", "dish_feast"
+        };
+
         /// <summary>
         /// Ghi đè số liệu của ItemData / RecipeData (tên, mô tả, stack, giá bán, danh tiếng, nguyên liệu)
         /// bằng dữ liệu trong restaurant_config.json, thay cho giá trị cũ đã lưu trong asset.
+        /// Đồng thời tự động sinh runtime các công thức GDD từ JSON (10 món) nếu chưa có asset kéo sẵn.
         /// </summary>
         public void ApplyConfig()
         {
             if (configApplied) return; // chỉ áp dụng 1 lần dù được gọi nhiều nơi
             configApplied = true;
 
-            // 2 vòng lặp: đăng ký hết asset món + nguyên liệu trước, sau đó mới ApplyRecipe
-            // (để khi áp dụng recipe, các item mà nó tham chiếu đều đã được database biết tới)
+            // 1. Đăng ký hết asset món + nguyên liệu hiện có trong scene trước
             foreach (var recipe in recipes)
             {
                 if (recipe == null) continue;
                 RestaurantDatabase.RegisterItemAsset(recipe.dish);
                 foreach (var ing in recipe.ingredients) RestaurantDatabase.RegisterItemAsset(ing.item);
             }
+
+            // 2. Loại bỏ 4 công thức mock cũ để chỉ hiển thị đúng 10 món chuẩn theo báo cáo GDD
+            recipes.RemoveAll(r =>
+            {
+                if (r == null) return true;
+                string dishId = r.dish != null ? r.dish.id : "";
+                return LegacyMockRecipeIds.Contains(dishId);
+            });
+
             foreach (var recipe in recipes) RestaurantDatabase.ApplyRecipe(recipe);
+
+            // 3. Tự động nạp bổ sung toàn bộ các công thức chuẩn từ restaurant_config.json chưa có trong danh sách
+            var jsonRecipes = RestaurantDatabase.Catalog != null ? RestaurantDatabase.Catalog.recipes : null;
+            if (jsonRecipes != null)
+            {
+                for (int i = 0; i < jsonRecipes.Count; i++)
+                {
+                    var dto = jsonRecipes[i];
+                    if (dto == null || string.IsNullOrEmpty(dto.id)) continue;
+                    if (LegacyMockRecipeIds.Contains(dto.id) || LegacyMockRecipeIds.Contains(dto.dishId)) continue;
+
+                    bool exists = recipes.Exists(r => r != null && r.dish != null &&
+                        (string.Equals(r.dish.id, dto.dishId, StringComparison.OrdinalIgnoreCase) ||
+                         string.Equals(r.name, dto.id, StringComparison.OrdinalIgnoreCase)));
+                    if (exists) continue;
+
+                    var runtimeRecipe = BuildRuntimeRecipe(dto);
+                    if (runtimeRecipe != null)
+                    {
+                        recipes.Add(runtimeRecipe);
+                    }
+                }
+            }
+
             SyncUnlockedRecipesFromSession();
+        }
+
+        private static ItemData GetOrCreateRuntimeItem(string itemId)
+        {
+            if (string.IsNullOrEmpty(itemId)) return null;
+            string key = itemId.Trim();
+
+            var existing = RestaurantDatabase.GetItemAsset(key);
+            if (existing != null)
+            {
+                EnsureItemIcon(existing);
+                return existing;
+            }
+
+            var item = ScriptableObject.CreateInstance<ItemData>();
+            item.name = key;
+            item.id = key;
+            item.displayName = key;
+            item.maxStack = 99;
+            RestaurantDatabase.RegisterItemAsset(item);
+            EnsureItemIcon(item);
+            return item;
+        }
+
+        private static void EnsureItemIcon(ItemData item)
+        {
+            if (item == null || item.icon != null) return;
+            var session = DungeonEater.Session.GameSessionManager.Instance;
+            if (session != null)
+            {
+                item.icon = session.GetIcon(item.id);
+            }
+        }
+
+        private static RecipeData BuildRuntimeRecipe(RestaurantRecipeConfigDto dto)
+        {
+            var dish = GetOrCreateRuntimeItem(dto.dishId);
+            if (dish == null) return null;
+
+            var recipe = ScriptableObject.CreateInstance<RecipeData>();
+            recipe.name = dto.id;
+            recipe.dish = dish;
+            recipe.outputAmount = Mathf.Max(1, dto.outputAmount);
+            recipe.goldPrice = Mathf.Max(0, dto.goldPrice);
+            recipe.reputation = Mathf.Max(0, dto.reputation);
+            recipe.unlocked = dto.unlocked;
+            recipe.ingredients = new List<ItemAmount>();
+
+            if (dto.ingredients != null)
+            {
+                for (int i = 0; i < dto.ingredients.Count; i++)
+                {
+                    var ingDto = dto.ingredients[i];
+                    if (ingDto == null || string.IsNullOrEmpty(ingDto.itemId) || ingDto.amount <= 0) continue;
+                    var ingItem = GetOrCreateRuntimeItem(ingDto.itemId);
+                    if (ingItem != null)
+                    {
+                        recipe.ingredients.Add(new ItemAmount(ingItem, ingDto.amount));
+                    }
+                }
+            }
+
+            return recipe;
         }
 
         /// <summary>Đồng bộ trạng thái mở khóa công thức từ GameSessionManager (chỉ mở các món đã nhặt từ Rương / Boss).</summary>

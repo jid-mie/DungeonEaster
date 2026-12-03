@@ -342508,7 +342508,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -2091076917
   m_SortingLayer: 4
-  m_SortingOrder: 20
+  m_SortingOrder: 7665
   m_Sprite: {fileID: -2931386236869399594, guid: 25bb286d978567c4e977a30d85bb08d3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -342529,7 +342529,7 @@ Transform:
   m_GameObject: {fileID: 1959094097}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.8, y: 49.8, z: 0}
+  m_LocalPosition: {x: 1.56, y: -26.65, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -342560,7 +342560,7 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 64
-  swordAttackRange: 1.13
+  swordAttackRange: 1.71
   swordArcAngle: 180
   swordLightDamage: 20
   swordHeavyDamage: 40

@@ -29,7 +29,7 @@ namespace DungeonEater.Tavern
     public class RestaurantInventoryConfigDto
     {
         public int bagSlotCount = 10;
-        public int quickSlotCount = 5;
+        public int quickSlotCount = 4;
         public int defaultMaxStack = 5;
         public List<RestaurantItemAmountDto> startingItems = new List<RestaurantItemAmountDto>();
     }

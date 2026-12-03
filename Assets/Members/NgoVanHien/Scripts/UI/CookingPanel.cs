@@ -18,13 +18,15 @@ namespace DungeonEater.Tavern
     /// </summary>
     public class CookingPanel : MonoBehaviour
     {
-        // Kích thước cửa sổ; tối đa 4 dòng nguyên liệu hiển thị cho 1 recipe.
+        // Kích thước cửa sổ; tối đa 5 dòng nguyên liệu hiển thị cho 1 recipe (Canh Khởi Nguyên cần 5 nguyên liệu).
         private const float Width = 1040f;
         private const float Height = 720f;
-        private const int MaxIngredientRows = 4;
+        private const int MaxIngredientRows = 5;
 
         private TavernUI owner;
         private RectTransform window;
+        private RectTransform recipeListContent;
+        private ScrollRect recipeScrollRect;
         private CookingMinigameUI minigame;
         private readonly List<RecipeRow> rows = new List<RecipeRow>();
         private readonly List<IngredientRow> ingredientRows = new List<IngredientRow>();
@@ -79,14 +81,30 @@ namespace DungeonEater.Tavern
             var close = UIKit.Button(window, "Close", "X", 26, UIKit.ButtonRed, Close);
             UIKit.Place((RectTransform)close.transform, new Vector2(1f, 1f), new Vector2(-20f, -20f), new Vector2(52f, 52f));
 
-            // --- cột trái: danh sách recipe
-            // Danh sách recipe dựng 1 lần lúc Build; Kitchen có DefaultExecutionOrder(-100) nên đã sẵn sàng (không có Kitchen -> bảng rỗng).
-            var recipes = Kitchen.Instance != null ? Kitchen.Instance.Recipes : (IReadOnlyList<RecipeData>)new List<RecipeData>();
-            for (int i = 0; i < recipes.Count; i++)
-            {
-                if (recipes[i] == null) continue;
-                rows.Add(CreateRecipeRow(recipes[i], rows.Count));
-            }
+            // --- cột trái: danh sách recipe có thanh cuộn (ScrollRect) để hiển thị đủ 10 món
+            var listViewport = UIKit.Rect("RecipeScrollView", window);
+            UIKit.Place(listViewport, new Vector2(0f, 1f), new Vector2(20f, -84f), new Vector2(388f, Height - 108f));
+            var vpImg = listViewport.gameObject.AddComponent<Image>();
+            vpImg.color = new Color(0f, 0f, 0f, 0.01f);
+            listViewport.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+
+            recipeScrollRect = listViewport.gameObject.AddComponent<ScrollRect>();
+            recipeScrollRect.horizontal = false;
+            recipeScrollRect.vertical = true;
+            recipeScrollRect.movementType = ScrollRect.MovementType.Clamped;
+            recipeScrollRect.scrollSensitivity = 32f;
+
+            recipeListContent = UIKit.Rect("Content", listViewport);
+            recipeListContent.anchorMin = new Vector2(0f, 1f);
+            recipeListContent.anchorMax = new Vector2(1f, 1f);
+            recipeListContent.pivot = new Vector2(0.5f, 1f);
+            recipeListContent.anchoredPosition = Vector2.zero;
+            recipeListContent.sizeDelta = new Vector2(0f, 0f);
+
+            recipeScrollRect.viewport = listViewport;
+            recipeScrollRect.content = recipeListContent;
+
+            RebuildRecipeRows();
 
             // --- cột phải: chi tiết
             var detail = UIKit.Panel(window, "Detail", UIKit.WoodDark).rectTransform;
@@ -135,12 +153,36 @@ namespace DungeonEater.Tavern
             window.gameObject.SetActive(false);
         }
 
+        private void RebuildRecipeRows()
+        {
+            if (recipeListContent == null) return;
+
+            for (int i = 0; i < rows.Count; i++)
+            {
+                if (rows[i] != null && rows[i].frame != null)
+                {
+                    Destroy(rows[i].frame.gameObject);
+                }
+            }
+            rows.Clear();
+
+            var recipes = Kitchen.Instance != null ? Kitchen.Instance.Recipes : (IReadOnlyList<RecipeData>)new List<RecipeData>();
+            for (int i = 0; i < recipes.Count; i++)
+            {
+                if (recipes[i] == null) continue;
+                rows.Add(CreateRecipeRow(recipes[i], rows.Count));
+            }
+
+            float totalHeight = Mathf.Max(Height - 108f, rows.Count * 108f);
+            recipeListContent.sizeDelta = new Vector2(0f, totalHeight);
+        }
+
         private RecipeRow CreateRecipeRow(RecipeData recipe, int index)
         {
             var row = new RecipeRow { recipe = recipe };
-            row.frame = UIKit.Panel(window, "Recipe_" + recipe.name, UIKit.Slot);
-            // Mỗi dòng cao 100 + cách 8 = 108, xếp từ trên xuống bắt đầu ở y = -84 (dưới tiêu đề).
-            UIKit.Place(row.frame.rectTransform, new Vector2(0f, 1f), new Vector2(24f, -84f - index * 108f), new Vector2(380f, 100f));
+            row.frame = UIKit.Panel(recipeListContent, "Recipe_" + recipe.name, UIKit.Slot);
+            // Mỗi dòng cao 100 + cách 8 = 108, xếp từ trên xuống trong Viewport cuộn dọc.
+            UIKit.Place(row.frame.rectTransform, new Vector2(0f, 1f), new Vector2(4f, -index * 108f), new Vector2(380f, 100f));
             var button = row.frame.gameObject.AddComponent<Button>();
             button.targetGraphic = row.frame;
             button.onClick.AddListener(() => Select(recipe));
@@ -160,28 +202,47 @@ namespace DungeonEater.Tavern
         {
             var row = new IngredientRow();
             var rt = UIKit.Rect("Ingredient" + index, parent);
-            // Dòng nguyên liệu cao 46 + cách 4 = 50, bắt đầu ngay dưới tiêu đề NGUYÊN LIỆU CẦN.
-            UIKit.Place(rt, new Vector2(0f, 1f), new Vector2(18f, -180f - index * 50f), new Vector2(Width - 480f, 46f));
+            // Dòng nguyên liệu cao 38 + cách 4 = 42, đủ chỗ cho tối đa 5 dòng (y = -176 .. -386) trước mục Số lượng (y = -396).
+            UIKit.Place(rt, new Vector2(0f, 1f), new Vector2(18f, -176f - index * 42f), new Vector2(Width - 480f, 38f));
             row.go = rt.gameObject;
             var bg = UIKit.Panel(rt, "Bg", UIKit.Slot);
             UIKit.Stretch(bg.rectTransform, 0, 0, 0, 0);
             row.icon = UIKit.Icon(rt, "Icon", null);
-            UIKit.Place(row.icon.rectTransform, new Vector2(0f, 0.5f), new Vector2(6f, 0f), new Vector2(38f, 38f));
-            row.name = UIKit.Label(rt, "Name", "", 20, UIKit.Text, TextAnchor.MiddleLeft);
-            UIKit.Place(row.name.rectTransform, new Vector2(0f, 0.5f), new Vector2(54f, 0f), new Vector2(340f, 40f));
-            row.amount = UIKit.Label(rt, "Amount", "", 20, UIKit.Text, TextAnchor.MiddleRight, FontStyle.Bold);
-            UIKit.Place(row.amount.rectTransform, new Vector2(1f, 0.5f), new Vector2(-12f, 0f), new Vector2(200f, 40f));
+            UIKit.Place(row.icon.rectTransform, new Vector2(0f, 0.5f), new Vector2(6f, 0f), new Vector2(32f, 32f));
+            row.name = UIKit.Label(rt, "Name", "", 19, UIKit.Text, TextAnchor.MiddleLeft);
+            UIKit.Place(row.name.rectTransform, new Vector2(0f, 0.5f), new Vector2(48f, 0f), new Vector2(340f, 36f));
+            row.amount = UIKit.Label(rt, "Amount", "", 19, UIKit.Text, TextAnchor.MiddleRight, FontStyle.Bold);
+            UIKit.Place(row.amount.rectTransform, new Vector2(1f, 0.5f), new Vector2(-12f, 0f), new Vector2(200f, 36f));
             return row;
         }
 
-        /// <summary>Mở bảng nấu: giữ món đã chọn lần trước nếu còn, đặt số lượng = 1 và báo TavernUI khoá di chuyển.</summary>
+        /// <summary>Mở bảng nấu: luôn đồng bộ công thức đã mở khóa từ GameSessionManager, dựng lại nếu danh sách thay đổi.</summary>
         public void Open()
         {
+            if (Kitchen.Instance != null)
+            {
+                Kitchen.Instance.SyncUnlockedRecipesFromSession();
+                if (rows.Count != Kitchen.Instance.Recipes.Count)
+                {
+                    RebuildRecipeRows();
+                }
+            }
+
             window.gameObject.SetActive(true);
             if (selected == null || !rows.Exists(r => r.recipe == selected))
             {
-                // ưu tiên chọn sẵn món đang có khách gọi, không thì món đầu tiên
-                selected = FindRequestedRecipe() ?? (rows.Count > 0 ? rows[0].recipe : null);
+                // ưu tiên chọn sẵn món đang có khách gọi, không thì món đã mở khóa đầu tiên
+                selected = FindRequestedRecipe();
+                if (selected == null)
+                {
+                    var unlockedRow = rows.Find(r => r.recipe != null && r.recipe.unlocked);
+                    selected = unlockedRow != null ? unlockedRow.recipe : (rows.Count > 0 ? rows[0].recipe : null);
+                }
+            }
+            if (recipeScrollRect != null)
+            {
+                Canvas.ForceUpdateCanvases();
+                recipeScrollRect.verticalNormalizedPosition = 1f;
             }
             quantity = 1;
             Refresh();

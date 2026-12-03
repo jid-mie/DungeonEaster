@@ -31,6 +31,10 @@ namespace DungeonEater.Tavern
         private RectTransform bannerBarBack;
         private Image bannerBar;
         private Text infoText;
+        private Button dropOneButton;
+        private Button dropAllButton;
+        private Action onDropOneAction;
+        private Action onDropAllAction;
         private Text goldText;
         private Text repText;
         private int bagCount;
@@ -126,11 +130,19 @@ namespace DungeonEater.Tavern
             // Ô quick item có chỉ số nối tiếp sau túi (bagSlots + k) và nhãn phím 1..n.
             for (int k = 0; k < quickSlots; k++) AddSlot(quickGrid, bagSlots + k, (k + 1).ToString(), UIKit.WoodLight, onSlotClicked);
 
-            // --- thông tin
+            // --- thông tin + nút Vứt đồ (hiện khi có vật phẩm được chọn)
             var info = UIKit.Panel(window, "Info", UIKit.WoodDark);
             UIKit.Place(info.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, infoY), new Vector2(gridWidth, infoHeight));
             infoText = UIKit.Label(info.transform, "Text", "", 19, UIKit.Text, TextAnchor.UpperLeft);
             UIKit.Stretch(infoText.rectTransform, 14, 8, 14, 10);
+
+            dropOneButton = UIKit.Button(info.transform, "DropOneBtn", "Vứt 1", 16, UIKit.ButtonBrown, () => onDropOneAction?.Invoke());
+            UIKit.Place((RectTransform)dropOneButton.transform, new Vector2(1f, 1f), new Vector2(-10f, -10f), new Vector2(114f, 34f));
+            dropOneButton.gameObject.SetActive(false);
+
+            dropAllButton = UIKit.Button(info.transform, "DropAllBtn", "Vứt hết", 16, UIKit.ButtonRed, () => onDropAllAction?.Invoke());
+            UIKit.Place((RectTransform)dropAllButton.transform, new Vector2(1f, 0f), new Vector2(-10f, 10f), new Vector2(114f, 34f));
+            dropAllButton.gameObject.SetActive(false);
 
             // --- vàng & danh tiếng
             if (showWallet)
@@ -240,6 +252,21 @@ namespace DungeonEater.Tavern
         public void SetInfo(string text)
         {
             infoText.text = text;
+        }
+
+        /// <summary>Bật/tắt 2 nút Vứt 1 & Vứt hết ở góc phải khung Info khi đang chọn vật phẩm.</summary>
+        public void SetDiscardActions(bool visible, Action onDropOne = null, Action onDropAll = null)
+        {
+            onDropOneAction = onDropOne;
+            onDropAllAction = onDropAll;
+
+            if (dropOneButton != null) dropOneButton.gameObject.SetActive(visible && onDropOne != null);
+            if (dropAllButton != null) dropAllButton.gameObject.SetActive(visible && onDropAll != null);
+
+            if (infoText != null)
+            {
+                infoText.rectTransform.offsetMax = new Vector2(visible ? -134f : -14f, -10f);
+            }
         }
 
         /// <summary>Cập nhật vàng/danh tiếng ở chân cửa sổ (bỏ qua nếu tạo với showWallet = false).</summary>
