@@ -182,6 +182,8 @@ public class HunterPlayer : MonoBehaviour
     public float CurrentStamina => currentStamina;
     public WeaponType CurrentWeapon => currentWeapon;
     public int PotionCount => potionCount;
+    /// <summary>Đang đứng bình thường (không đánh / lướt / bị thương) → được dùng vật phẩm như ném lựu đạn.</summary>
+    public bool CanUseItems => combatState == HunterCombatState.Normal && currentHealth > 0f;
 
     /// <summary>Đặt số bình máu theo túi đồ trong save (thay vì luôn được 3 bình mỗi lần vào Dungeon).</summary>
     public void SetPotionCount(int count)
@@ -346,8 +348,8 @@ public class HunterPlayer : MonoBehaviour
             SwapWeapon();
         }
 
-        // 4. Dùng bình máu (Phím R)
-        if (Input.GetKeyDown(KeyCode.R) && combatState == HunterCombatState.Normal)
+        // 4. Dùng bình máu (Phím R) — khi có hòm đồ Dungeon thì phím R do nó xử lý (dùng ô Quick Item đang chọn: máu hoặc lựu đạn)
+        if (Input.GetKeyDown(KeyCode.R) && combatState == HunterCombatState.Normal && !NguyenVanHai.UI.DungeonInventoryUI.HandlesUseKey)
         {
             UseHealthPotion();
         }

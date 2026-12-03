@@ -445,7 +445,7 @@ namespace NguyenVanHai.UI
                 "<b>[E]</b>   Kỹ năng vũ khí\n" +
                 "<b>[Space]</b>   Lướt né đòn (Dash)\n" +
                 "<b>[Q]</b>   Đổi Kiếm / Cung\n" +
-                "<b>[R]</b>   Uống Bình máu (+20 HP)\n" +
+                "<b>[Tab] / [R]</b>   Chọn ô Quick Item / Dùng - Ném\n" +
                 "<b>[1 - 4]</b>   Dùng nhanh Quick Item",
                 18, UIKit.Text, TextAnchor.UpperLeft);
             UIKit.Place(leftBody.rectTransform, new Vector2(0f, 1f), new Vector2(16f, -50f), new Vector2(368f, 290f));

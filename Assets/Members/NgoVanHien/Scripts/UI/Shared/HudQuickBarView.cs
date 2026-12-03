@@ -72,6 +72,12 @@ namespace DungeonEater.Tavern
             if (k >= 0 && k < wanted.Count) wanted[k] = on;
         }
 
+        // Ô đang được chọn để dùng bằng phím [R] (Dungeon: [Tab] đổi ô). -1 = không hiển thị ô chọn (vd ở Quán).
+        private int selected = -1;
+
+        /// <summary>Đánh dấu ô k là ô đang chọn (viền trắng cố định); -1 để tắt.</summary>
+        public void SetSelected(int k) => selected = k;
+
         /// <summary>Nháy sáng ô k khi người chơi bấm phím tương ứng.</summary>
         public void Flash(int k)
         {
@@ -88,8 +94,12 @@ namespace DungeonEater.Tavern
                 bool flashing = Time.unscaledTime < flashUntil[k];
                 bool isWanted = wanted[k] && !empty[k];
                 // Nháy do bấm phím ưu tiên hơn viền vàng; ô trống thì khung mờ đi (alpha 0.55).
-                views[k].SetHighlight(flashing || isWanted,
-                    flashing ? UIKit.Text : new Color(UIKit.Highlight.r, UIKit.Highlight.g, UIKit.Highlight.b, pulse));
+                bool isSelected = k == selected;
+                // Thứ tự ưu tiên màu viền: nháy do bấm phím > ô đang chọn (trắng xanh) > viền vàng "khách đang gọi"
+                views[k].SetHighlight(flashing || isSelected || isWanted,
+                    flashing ? UIKit.Text
+                    : isSelected ? new Color(0.75f, 0.95f, 1f, 0.95f)
+                    : new Color(UIKit.Highlight.r, UIKit.Highlight.g, UIKit.Highlight.b, pulse));
                 views[k].SetFrameColor(UIKit.WoodLight, empty[k] ? 0.55f : 1f);
             }
         }

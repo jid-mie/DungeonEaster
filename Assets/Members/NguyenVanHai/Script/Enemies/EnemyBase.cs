@@ -58,6 +58,16 @@ namespace NguyenVanHai.Enemies
         public float HealthPercent => Mathf.Clamp01(currentHealth / maxHealth);
         public event Action<EnemyBase> OnDeath;
 
+        // Đóng băng do Lựu Đạn Băng (DungeonEater.Tavern.Combat.ThrowableItems): quái đứng im, không đuổi, không ra đòn mới.
+        private float frozenUntil = -1f;
+        private bool animPausedByFreeze;
+        public bool IsFrozen => Time.time < frozenUntil;
+        public void Freeze(float seconds)
+        {
+            if (isDead) return;
+            frozenUntil = Mathf.Max(frozenUntil, Time.time + seconds);
+        }
+
         protected virtual void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
@@ -156,6 +166,19 @@ namespace NguyenVanHai.Enemies
         protected virtual void Update()
         {
             if (isDead) return;
+
+            // Đang bị đóng băng: dừng AI và đứng hình animation; hết băng thì chạy lại animation
+            if (IsFrozen)
+            {
+                if (rb != null) rb.velocity = Vector2.zero;
+                if (anim != null && anim.speed != 0f) { anim.speed = 0f; animPausedByFreeze = true; }
+                return;
+            }
+            if (animPausedByFreeze)
+            {
+                if (anim != null) anim.speed = 1f;
+                animPausedByFreeze = false;
+            }
 
             if (targetPlayer == null || !targetPlayer.isActiveAndEnabled)
             {

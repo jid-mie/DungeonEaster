@@ -3,6 +3,7 @@ using UnityEngine;
 using DungeonEater.Session;
 using DungeonEater.Shared;
 using DungeonEater.Tavern;
+using DungeonEater.Tavern.Combat;
 using NguyenVanHai.Dungeon;
 using NguyenVanHai.Enemies;
 
@@ -48,6 +49,11 @@ namespace NguyenVanHai.UI
         private HudInventoryWindow inventoryWindow;
         private HunterPlayer cachedPlayer;
         private int selectedIndex = -1;
+        // Ô Quick Item đang chọn: [Tab] đổi ô, [R] dùng ô này (theo báo cáo mục 7.7)
+        private int selectedQuick = 0;
+
+        /// <summary>true khi hòm đồ Dungeon đang quản lý phím R (HunterPlayer khi đó không tự uống bình máu nữa).</summary>
+        public static bool HandlesUseKey { get; private set; }
 
         public bool IsOpen => inventoryWindow != null && inventoryWindow.IsOpen;
 
@@ -147,6 +153,9 @@ namespace NguyenVanHai.UI
             }
         }
 
+        private void OnEnable() => HandlesUseKey = true;
+        private void OnDisable() => HandlesUseKey = false;
+
         private void OnDestroy()
         {
             if (cachedPlayer != null)
@@ -175,6 +184,19 @@ namespace NguyenVanHai.UI
                 {
                     UseQuickItem(k);
                 }
+            }
+
+            // [Tab] chuyển ô Quick Item đang chọn, [R] dùng / ném vật phẩm ở ô đó
+            if (Input.GetKeyDown(KeyCode.Tab) && !IsOpen)
+            {
+                selectedQuick = (selectedQuick + 1) % QuickSlotsCount;
+                if (quickBarView != null) quickBarView.SetSelected(selectedQuick);
+                var sel = allSlots[BagSlotsCount + selectedQuick];
+                DungeonBannerToast.Show(sel.IsEmpty ? $"Ô nhanh {selectedQuick + 1}: trống" : $"Ô nhanh {selectedQuick + 1}: {sel.name} x{sel.count}", UIKit.Text, 1.0f);
+            }
+            if (Input.GetKeyDown(KeyCode.R) && !IsOpen)
+            {
+                UseQuickItem(selectedQuick);
             }
         }
 
@@ -311,6 +333,20 @@ namespace NguyenVanHai.UI
 
             var slot = allSlots[BagSlotsCount + quickIndex];
             if (slot.IsEmpty) return;
+
+            if (ThrowableItems.IsThrowable(slot.id))
+            {
+                // Lựu đạn: chỉ ném khi đang đứng bình thường (không giữa đòn đánh / lướt / đang chết) và không mở hòm đồ
+                var thrower = cachedPlayer != null ? cachedPlayer : FindObjectOfType<HunterPlayer>();
+                if (thrower == null || !thrower.CanUseItems || IsOpen) return;
+                if (ThrowableItems.TryThrow(slot.id, thrower, slot.icon))
+                {
+                    slot.count--;
+                    if (slot.count <= 0) slot.Clear();
+                    RefreshUI(); // RefreshUI ghi luôn hòm đồ về save chung (PushSlotsToSession)
+                }
+                return;
+            }
 
             if (slot.id == "health_potion")
             {
@@ -449,6 +485,7 @@ namespace NguyenVanHai.UI
 
             // 1. Thanh Quick Bar 4 ô giữa dưới màn hình (dùng chung HudQuickBarView của Hiến)
             quickBarView = HudQuickBarView.Create(canvasRoot, QuickSlotsCount);
+            quickBarView.SetSelected(selectedQuick);
 
             // 2. Cửa sổ Hòm đồ lệch phải (dùng chung HudInventoryWindow của Hiến)
             inventoryWindow = HudInventoryWindow.Create(

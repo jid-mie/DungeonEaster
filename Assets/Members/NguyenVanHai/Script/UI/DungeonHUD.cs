@@ -217,7 +217,7 @@ namespace NguyenVanHai.UI
             if (potionText != null)
             {
                 Color countColor = count > 0 ? UIKit.Good : UIKit.Bad;
-                potionText.text = $"Bình máu: <color=#{UIKit.Hex(countColor)}>x{count}</color>   <color=#{UIKit.Hex(UIKit.TextDim)}>([R] hồi 20 HP)</color>";
+                potionText.text = $"Bình máu: <color=#{UIKit.Hex(countColor)}>x{count}</color>   <color=#{UIKit.Hex(UIKit.TextDim)}>([R] dùng ô chọn)</color>";
             }
         }
 
@@ -286,7 +286,7 @@ namespace NguyenVanHai.UI
             UIKit.Place(potionIconImg.rectTransform, new Vector2(0f, 0.5f), new Vector2(12f, 0f), new Vector2(30f, 30f));
 
             float potTextX = HealthPotionIcon != null ? 50f : 16f;
-            potionText = UIKit.Label(potionPanel.transform, "PotionText", "Bình máu: x3  ([R] hồi 20 HP)", 19, UIKit.Text, TextAnchor.MiddleLeft, FontStyle.Bold);
+            potionText = UIKit.Label(potionPanel.transform, "PotionText", "Bình máu: x3  ([R] dùng ô chọn)", 19, UIKit.Text, TextAnchor.MiddleLeft, FontStyle.Bold);
             UIKit.Place(potionText.rectTransform, new Vector2(0f, 0.5f), new Vector2(potTextX, 0f), new Vector2(HudStatusPanel.Width - potTextX - 14f, 34f));
 
             // 3. Góc dưới trái: Khung Vũ khí đang trang bị
@@ -314,7 +314,7 @@ namespace NguyenVanHai.UI
 
             // 4. Góc trên phải: Dòng nhắc phím tắt (cùng style TavernHUD)
             var hint = UIKit.Label(canvasRoot, "Hint",
-                "<b>[WASD]</b> Di chuyển   <b>[Space]</b> Lướt   <b>[Q]</b> Đổi vũ khí   <b>[F]</b> Tương tác   <b>[I]</b> Hòm đồ   <b>[1-4]</b> Dùng nhanh",
+                "<b>[WASD]</b> Di chuyển   <b>[Space]</b> Lướt   <b>[Q]</b> Đổi vũ khí   <b>[F]</b> Tương tác   <b>[I]</b> Hòm đồ   <b>[Tab]</b> Chọn ô   <b>[R]</b> Dùng/Ném",
                 19, UIKit.Text, TextAnchor.UpperRight);
             UIKit.Place(hint.rectTransform, new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(980f, 30f));
 
