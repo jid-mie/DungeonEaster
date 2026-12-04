@@ -37,6 +37,12 @@ namespace NguyenVanHai.Dungeon
         [Tooltip("Dòng chú thích nhỏ dưới tên công thức")]
         [SerializeField] private string recipeSubtitle = "Đã ghi vào Sổ Công Thức Quán Ăn!";
 
+        [Header("--- 2B. Thưởng thay thế nếu Công thức đã mở sẵn ---")]
+        [Tooltip("Số vàng tặng thay thế khi công thức đã được mở sẵn (VD: 2 món Tầng 1)")]
+        [SerializeField] private int fallbackGoldReward = 80;
+        [Tooltip("Hồi đầy HP và Thể lực cho Player khi nhận thưởng thay thế")]
+        [SerializeField] private bool fallbackFullHeal = true;
+
         [Header("--- 2B. Cấu hình Lore Game (khi Content Type = LoreNote) ---")]
         [Tooltip("Tiêu đề trang giấy Lore")]
         [SerializeField] private string loreTitle = "Nhật Ký Thợ Săn — Tầng 1";
@@ -223,18 +229,40 @@ namespace NguyenVanHai.Dungeon
 
             if (contentType == ChestContentType.Recipe)
             {
-                bool newlyUnlocked = true;
-                if (session != null && !string.IsNullOrEmpty(recipeId))
-                {
-                    newlyUnlocked = session.UnlockRecipe(recipeId, recipeDisplayName);
-                }
-
+                bool alreadyUnlocked = IsRecipeAlreadyUnlocked();
                 Sprite dishIcon = ResolveRecipeIcon();
-                string sub = newlyUnlocked
-                    ? recipeSubtitle
-                    : $"Bạn đã sở hữu công thức {recipeDisplayName}.";
 
-                DungeonNoteViewerUI.ShowRecipe(recipeDisplayName, sub, dishIcon, BeginDisappear);
+                if (alreadyUnlocked)
+                {
+                    if (session != null && session.Data != null && fallbackGoldReward > 0)
+                    {
+                        session.SetWallet(session.Data.gold + fallbackGoldReward, session.Data.reputation);
+                    }
+                    if (fallbackFullHeal && hunter != null)
+                    {
+                        hunter.RestoreFullHealthAndStamina();
+                    }
+
+                    string rewardText = $"Công thức {recipeDisplayName} đã mở sẵn!\nNhận thay: +{fallbackGoldReward} Gold";
+                    if (fallbackFullHeal) rewardText += " & Hồi đầy Máu / Thể lực";
+                    rewardText += "!";
+
+                    DungeonNoteViewerUI.ShowRecipe("Rương Tiếp Tế", rewardText, dishIcon, BeginDisappear);
+                }
+                else
+                {
+                    bool newlyUnlocked = true;
+                    if (session != null && !string.IsNullOrEmpty(recipeId))
+                    {
+                        newlyUnlocked = session.UnlockRecipe(recipeId, recipeDisplayName);
+                    }
+
+                    string sub = newlyUnlocked
+                        ? recipeSubtitle
+                        : $"Bạn đã sở hữu công thức {recipeDisplayName}.";
+
+                    DungeonNoteViewerUI.ShowRecipe(recipeDisplayName, sub, dishIcon, BeginDisappear);
+                }
             }
             else
             {
@@ -388,6 +416,14 @@ namespace NguyenVanHai.Dungeon
             return openedSprite;
         }
 
+        private bool IsRecipeAlreadyUnlocked()
+        {
+            if (string.IsNullOrEmpty(recipeId)) return false;
+            if (Kitchen.IsStarterRecipe(recipeId)) return true;
+            var session = GameSessionManager.Instance;
+            return session != null && session.IsRecipeUnlocked(recipeId);
+        }
+
         private void OnGUI()
         {
             if (!isPlayerNearby || isAnimating || DungeonNoteViewerUI.IsOpen || Camera.main == null) return;
@@ -398,7 +434,9 @@ namespace NguyenVanHai.Dungeon
 
             string label;
             if (contentType == ChestContentType.Recipe)
-                label = $"Nhấn [{interactKey}] Mở Rương Công Thức";
+                label = IsRecipeAlreadyUnlocked()
+                    ? $"Nhấn [{interactKey}] Mở Rương Tiếp Tế"
+                    : $"Nhấn [{interactKey}] Mở Rương Công Thức";
             else if (isOpened)
                 label = $"Nhấn [{interactKey}] Đọc Lại Ghi Chép";
             else

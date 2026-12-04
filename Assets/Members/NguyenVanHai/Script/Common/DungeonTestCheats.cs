@@ -2,15 +2,19 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using DungeonEater.Session;
+using DungeonEater.Tavern;
+using DungeonEater.TranHuuHau.Inventory;
 using NguyenVanHai.Dungeon;
 using NguyenVanHai.UI;
 
 namespace NguyenVanHai.Common
 {
     /// <summary>
-    /// Bộ Cheat hỗ trợ test nhanh trong Dungeon (tự động khởi tạo, không cần gắn tay vào Scene):
-    /// - Phím [F1]: Bật / Tắt chế độ One-Hit Kill (999,999 sát thương cho cả Kiếm & Cung).
-    /// - Phím [F2]: Nhảy nhanh sang tầng Dungeon tiếp theo (1 -> 2 -> 3 -> 4 -> 5 -> 1), tự bật/tắt tầng và kẹp Camera đúng tầng mới.
+    /// Bộ Cheat hỗ trợ test nhanh (tự động khởi tạo, không cần gắn tay vào Scene):
+    /// - Phím [F1]: Bật / Tắt chế độ One-Hit Kill (999,999 sát thương cho cả Kiếm & Cung, trong Dungeon).
+    /// - Phím [F2]: Nhảy nhanh sang tầng Dungeon tiếp theo (1 -> 2 -> 3 -> 4 -> 5 -> 1, trong Dungeon).
+    /// - Phím [F3]: Cộng +1,000 Vàng (hoạt động ở mọi scene: Quán ăn, Làng, Dungeon).
+    /// - Phím [F4]: Cộng +1,000 Danh tiếng / Reputation (hoạt động ở mọi scene: Quán ăn, Làng, Dungeon).
     /// Đã tối ưu cache HunterPlayer và CameraBoundsFollow2D, không chạy FindObjectOfType mỗi frame.
     /// </summary>
     public class DungeonTestCheats : MonoBehaviour
@@ -54,20 +58,81 @@ namespace NguyenVanHai.Common
 
         private void Update()
         {
-            if (!Input.GetKeyDown(KeyCode.F1) && !Input.GetKeyDown(KeyCode.F2)) return;
+            bool f1 = Input.GetKeyDown(KeyCode.F1);
+            bool f2 = Input.GetKeyDown(KeyCode.F2);
+            bool f3 = Input.GetKeyDown(KeyCode.F3);
+            bool f4 = Input.GetKeyDown(KeyCode.F4);
+            if (!f1 && !f2 && !f3 && !f4) return;
             if ((GameSettingsMenuUI.Instance != null && GameSettingsMenuUI.Instance.IsOpen) || DungeonNoteViewerUI.IsOpen) return;
+
+            if (f3) AddCheatGold(1000);
+            if (f4) AddCheatReputation(1000);
+
+            if (!f1 && !f2) return;
 
             var hunter = GetCachedHunter();
             if (hunter == null || !hunter.isActiveAndEnabled) return;
 
-            if (Input.GetKeyDown(KeyCode.F1))
+            if (f1)
             {
                 ToggleOneHitCheat();
             }
 
-            if (Input.GetKeyDown(KeyCode.F2))
+            if (f2)
             {
                 JumpToNextDungeonFloor(hunter);
+            }
+        }
+
+        private void AddCheatGold(int amount)
+        {
+            int newTotal = -1;
+            if (VillageWallet.Instance != null)
+            {
+                VillageWallet.Instance.AddGold(amount);
+                newTotal = VillageWallet.Instance.Gold;
+            }
+            else if (PlayerWallet.Instance != null)
+            {
+                PlayerWallet.Instance.AddGold(amount);
+                newTotal = PlayerWallet.Instance.Gold;
+            }
+            else if (GameSessionManager.Instance != null && GameSessionManager.Instance.Data != null)
+            {
+                var session = GameSessionManager.Instance;
+                newTotal = session.Data.gold + amount;
+                session.SetWallet(newTotal, session.Data.reputation);
+            }
+
+            if (newTotal >= 0)
+            {
+                DungeonBannerToast.Show($"[CHEAT F3] +{amount} Vàng (Tổng: {newTotal:N0})!", new Color(1f, 0.85f, 0.25f, 1f), 2.5f);
+            }
+        }
+
+        private void AddCheatReputation(int amount)
+        {
+            int newTotal = -1;
+            if (VillageWallet.Instance != null)
+            {
+                VillageWallet.Instance.AddReputation(amount);
+                newTotal = VillageWallet.Instance.Reputation;
+            }
+            else if (PlayerWallet.Instance != null)
+            {
+                PlayerWallet.Instance.AddReputation(amount);
+                newTotal = PlayerWallet.Instance.Reputation;
+            }
+            else if (GameSessionManager.Instance != null && GameSessionManager.Instance.Data != null)
+            {
+                var session = GameSessionManager.Instance;
+                newTotal = session.Data.reputation + amount;
+                session.SetWallet(session.Data.gold, newTotal);
+            }
+
+            if (newTotal >= 0)
+            {
+                DungeonBannerToast.Show($"[CHEAT F4] +{amount} Danh tiếng (Tổng: {newTotal:N0})!", new Color(0.55f, 0.9f, 1f, 1f), 2.5f);
             }
         }
 

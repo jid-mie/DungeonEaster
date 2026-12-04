@@ -1154,6 +1154,30 @@ public class HunterPlayer : MonoBehaviour
         OnPotionCountChanged?.Invoke(potionCount);
     }
 
+    /// <summary>
+    /// Hồi đầy Máu và Thể lực (dùng cho Rương Tiếp Tế / Suối hồi phục trong Dungeon).
+    /// </summary>
+    public float RestoreFullHealthAndStamina()
+    {
+        float healed = Mathf.Max(0f, maxHealth - currentHealth);
+        currentHealth = maxHealth;
+        currentStamina = maxStamina;
+
+        if (healed > 0f)
+        {
+            DungeonEater.Polish.GameJuice.PlayerHealed(transform.position, healed);
+        }
+
+        if (DungeonEater.Session.GameSessionManager.Instance != null)
+        {
+            DungeonEater.Session.GameSessionManager.Instance.SetPlayerHealth(currentHealth, maxHealth);
+        }
+
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        OnStaminaChanged?.Invoke(currentStamina, maxStamina);
+        return healed;
+    }
+
     private void Die()
     {
         combatState = HunterCombatState.Dead;

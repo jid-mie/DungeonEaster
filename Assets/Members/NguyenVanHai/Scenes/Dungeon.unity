@@ -50071,6 +50071,8 @@ MonoBehaviour:
   recipeId: recipe_mushroom_soup
   recipeDisplayName: "X\xFAp N\u1EA5m D\u1EA1 Quang"
   recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  fallbackGoldReward: 80
+  fallbackFullHeal: 1
   loreTitle: "L\u1EDDi Kh\u1EAFc Tr\u01B0\u1EDBc Ngai V\xE0ng Gwyn"
   loreBody: "N\u1EBFu ng\u01B0\u01A1i \u0111\u1ECDc \u0111\u01B0\u1EE3c nh\u1EEFng
     d\xF2ng n\xE0y, ngh\u0129a l\xE0 ng\u01B0\u01A1i \u0111\xE3 bi\u1EBFt m\xECnh
@@ -135738,6 +135740,8 @@ MonoBehaviour:
   recipeId: recipe_mushroom_soup
   recipeDisplayName: "X\xFAp N\u1EA5m D\u1EA1 Quang"
   recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  fallbackGoldReward: 80
+  fallbackFullHeal: 1
   loreTitle: "Bia \u0110\xE1 N\u1EE9t V\u1EE1 \u2014 Chi\u1EBFc V\xF2i H\xFAt Sinh
     Kh\xED"
   loreBody: "(Nh\u1EEFng d\xF2ng ch\u1EEF c\u1ED5 \u0111\u01B0\u1EE3c kh\u1EAFc s\xE2u
@@ -138472,6 +138476,8 @@ MonoBehaviour:
   recipeId: recipe_mushroom_soup
   recipeDisplayName: "X\xFAp N\u1EA5m D\u1EA1 Quang"
   recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  fallbackGoldReward: 80
+  fallbackFullHeal: 1
   loreTitle: "Ghi Ch\xE9p Th\u01B0\u01A1ng Nh\xE2n \u2014 Londo Ng\xE0y C\u0169"
   loreBody: "Ng\xE0y 14, m\xF9a thu n\u0103m c\u0169.\r\n\r\n\u0110\u01B0\u1EDDng
     v\xE0o Londo hi\u1EC3m tr\u1EDF \u0111\u1EBFn m\u1EE9c g\xE3y c\u1EA3 tr\u1EE5c
@@ -160369,6 +160375,8 @@ MonoBehaviour:
   recipeId: recipe_slime_jelly
   recipeDisplayName: "Th\u1EA1ch Slime M\u1EC1m"
   recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  fallbackGoldReward: 80
+  fallbackFullHeal: 1
   loreTitle: "Nh\u1EADt K\xFD Th\u1EE3 S\u0103n \u2014 T\u1EA7ng 1"
   loreBody: "Nh\u1EEFng k\u1EBB b\u01B0\u1EDBc v\xE0o h\u1EA7m ng\u1EE5c n\xE0y \u0111\u1EC1u
     t\xECm ki\u1EBFm kho b\xE1u...\nNh\u01B0ng th\u1EE9 th\u1EF1c s\u1EF1 nu\xF4i
@@ -181495,6 +181503,8 @@ MonoBehaviour:
   recipeId: recipe_mushroom_soup
   recipeDisplayName: "X\xFAp N\u1EA5m D\u1EA1 Quang"
   recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  fallbackGoldReward: 80
+  fallbackFullHeal: 1
   loreTitle: "Di Th\u01B0 C\u1EE7a \u0110\xF4i Hi\u1EC7p S\u0129 Canh C\u1ED5ng"
   loreBody: "Ch\xFAng ta l\xE0 Ki\u1EBFm v\xE0 Th\u01B0\u01A1ng, nh\u1EEFng k\u1EBB
     th\u1EC1 canh gi\u1EEF c\xE1nh c\u1EEDa cu\u1ED1i c\xF9ng tr\u01B0\u1EDBc ngai
@@ -216110,6 +216120,8 @@ MonoBehaviour:
   recipeId: recipe_mushroom_soup
   recipeDisplayName: "X\xFAp N\u1EA5m D\u1EA1 Quang"
   recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  fallbackGoldReward: 80
+  fallbackFullHeal: 1
   loreTitle: "Nh\u1EADt K\xFD Th\u1EE3 S\u0103n \u2014 T\u1EA7ng 1"
   loreBody: "Nh\u1EEFng k\u1EBB b\u01B0\u1EDBc v\xE0o h\u1EA7m ng\u1EE5c n\xE0y \u0111\u1EC1u
     t\xECm ki\u1EBFm kho b\xE1u...\nNh\u01B0ng th\u1EE9 th\u1EF1c s\u1EF1 nu\xF4i
@@ -221429,6 +221441,8 @@ MonoBehaviour:
   recipeId: recipe_ice_cream
   recipeDisplayName: "Kem \u0110\xE1 Pha L\xEA B\u0103ng"
   recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  fallbackGoldReward: 80
+  fallbackFullHeal: 1
   loreTitle: "Nh\u1EADt K\xFD Th\u1EE3 S\u0103n \u2014 T\u1EA7ng 1"
   loreBody: "Nh\u1EEFng k\u1EBB b\u01B0\u1EDBc v\xE0o h\u1EA7m ng\u1EE5c n\xE0y \u0111\u1EC1u
     t\xECm ki\u1EBFm kho b\xE1u...\nNh\u01B0ng th\u1EE9 th\u1EF1c s\u1EF1 nu\xF4i
@@ -224062,6 +224076,8 @@ MonoBehaviour:
   recipeId: recipe_mushroom_soup
   recipeDisplayName: "X\xFAp N\u1EA5m D\u1EA1 Quang"
   recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  fallbackGoldReward: 80
+  fallbackFullHeal: 1
   loreTitle: "Trang Ghi Ch\xE9p B\u1ECB X\xE9 \u2014 T\u1EA1o V\u1EADt Th\u1EA5t
     L\u1EA1c"
   loreBody: "C\u1EA2NH B\xC1O \u2014 NGHI TH\u1EE8C GI\xC1N \u0110O\u1EA0N.\r\n\r\nT\u1EA1o
@@ -285250,6 +285266,8 @@ MonoBehaviour:
   recipeId: recipe_smoked_meat
   recipeDisplayName: "Th\u1ECBt X\xF4ng Kh\xF3i Tro T\xE0n"
   recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  fallbackGoldReward: 80
+  fallbackFullHeal: 1
   loreTitle: "Nh\u1EADt K\xFD Th\u1EE3 S\u0103n \u2014 T\u1EA7ng 1"
   loreBody: "Nh\u1EEFng k\u1EBB b\u01B0\u1EDBc v\xE0o h\u1EA7m ng\u1EE5c n\xE0y \u0111\u1EC1u
     t\xECm ki\u1EBFm kho b\xE1u...\nNh\u01B0ng th\u1EE9 th\u1EF1c s\u1EF1 nu\xF4i
@@ -289954,6 +289972,8 @@ MonoBehaviour:
   recipeId: recipe_mushroom_soup
   recipeDisplayName: "X\xFAp N\u1EA5m D\u1EA1 Quang"
   recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  fallbackGoldReward: 80
+  fallbackFullHeal: 1
   loreTitle: "S\u1ED5 Tay K\u1EBB L\u1EA1c L\u1ED1i \u2014 V\u1ECB Ngon K\u1EF3 L\u1EA1"
   loreBody: "Ta \u0111\xE3 \u0111i s\xE2u xu\u1ED1ng t\u1EADn t\u1EA7ng th\u1EE9
     hai, l\u01B0\u01A1ng th\u1EF1c mang theo \u0111\xE3 c\u1EA1n s\u1EA1ch t\u1EEB
@@ -331577,6 +331597,8 @@ MonoBehaviour:
   recipeId: recipe_mushroom_soup
   recipeDisplayName: "X\xFAp N\u1EA5m D\u1EA1 Quang"
   recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  fallbackGoldReward: 80
+  fallbackFullHeal: 1
   loreTitle: "M\u1EA3nh Nh\u1EADt K\xFD C\u1EE7a D\xE2n L\xE0ng \u2014 M\xE0u Xanh
     Ch\u1EBFt Ch\xF3c"
   loreBody: "K\u1EC3 t\u1EEB \u0111\xEAm c\xE1i h\u1EA7m ng\u1EE5c \u1EA5y m\u1ECDc
@@ -349795,6 +349817,8 @@ MonoBehaviour:
   recipeId: recipe_flame_steak
   recipeDisplayName: "Th\u1ECBt T\xE1i B\u1ED1c L\u1EEDa        "
   recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  fallbackGoldReward: 80
+  fallbackFullHeal: 1
   loreTitle: "Nh\u1EADt K\xFD Th\u1EE3 S\u0103n \u2014 T\u1EA7ng 1"
   loreBody: "Nh\u1EEFng k\u1EBB b\u01B0\u1EDBc v\xE0o h\u1EA7m ng\u1EE5c n\xE0y \u0111\u1EC1u
     t\xECm ki\u1EBFm kho b\xE1u...\nNh\u01B0ng th\u1EE9 th\u1EF1c s\u1EF1 nu\xF4i
