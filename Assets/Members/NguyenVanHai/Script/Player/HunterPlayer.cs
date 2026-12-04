@@ -145,6 +145,8 @@ public class HunterPlayer : MonoBehaviour
     // Bow charging
     private float currentChargeTime = 0f;
     private float bowReleaseEndTime;
+    private Vector3 bowCenterOffset = Vector3.zero;
+    private bool hasCustomBowHolder = false;
 
     // Component references
     private Rigidbody2D rb;
@@ -805,6 +807,7 @@ public class HunterPlayer : MonoBehaviour
     private Vector2 GetBowMuzzlePosition()
     {
         if (firePoint != null) return firePoint.position;
+        if (hasCustomBowHolder && bowHolder != null) return bowHolder.position;
         if (spriteRenderer == null || spriteRenderer.sprite == null)
             return transform.TransformPoint(new Vector3(0f, 0.52f, 0f));
 
@@ -849,7 +852,9 @@ public class HunterPlayer : MonoBehaviour
         if (combatState != HunterCombatState.Attacking || currentWeapon != WeaponType.Bow)
             yield break;
 
-        Vector2 origin = firePoint != null ? (Vector2)firePoint.position : (Vector2)transform.TransformPoint(muzzleLocal);
+        Vector2 origin = firePoint != null
+            ? (Vector2)firePoint.position
+            : (hasCustomBowHolder && bowHolder != null ? (Vector2)bowHolder.position : (Vector2)transform.TransformPoint(muzzleLocal));
         Vector2 aim = target - origin;
         if (aim.sqrMagnitude > 0.001f) direction = aim.normalized;
         SpawnArrow(origin, direction, speed, damage, isPiercing);
@@ -960,13 +965,22 @@ public class HunterPlayer : MonoBehaviour
             if (existing != null)
             {
                 bowHolder = existing;
+                bowCenterOffset = bowHolder.localPosition;
+                hasCustomBowHolder = true;
             }
             else
             {
                 GameObject bowGo = new GameObject("BowVisual");
                 bowGo.transform.SetParent(transform, false);
                 bowHolder = bowGo.transform;
+                bowCenterOffset = Vector3.zero;
+                hasCustomBowHolder = false;
             }
+        }
+        else
+        {
+            bowCenterOffset = bowHolder.localPosition;
+            hasCustomBowHolder = true;
         }
 
         bowSpriteRenderer = bowHolder.GetComponent<SpriteRenderer>();
@@ -1026,8 +1040,8 @@ public class HunterPlayer : MonoBehaviour
         Vector2 aimDir = GetMouseAimDirection();
         float angle = Mathf.Atan2(aimDir.y, aimDir.x) * Mathf.Rad2Deg;
 
-        // Vị trí bow nhích nhẹ theo hướng ngắm
-        bowHolder.localPosition = (Vector3)(aimDir * 0.35f);
+        // Vị trí bow xoay quanh đúng tâm gốc bạn đã đặt sẵn (vd: giữa ngực) + nhích nhẹ theo hướng ngắm
+        bowHolder.localPosition = bowCenterOffset + (Vector3)(aimDir * 0.35f);
         bowHolder.localRotation = Quaternion.Euler(0f, 0f, angle);
 
         // Lật Y khi nhìn sang bên trái để cây cung không bị lộn ngược

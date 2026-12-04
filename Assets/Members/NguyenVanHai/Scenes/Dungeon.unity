@@ -4835,6 +4835,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!1 &58092845
 GameObject:
   m_ObjectHideFlags: 0
@@ -5139,6 +5143,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!70 &70927085
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -5451,6 +5459,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!70 &76742065
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -6071,6 +6083,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!70 &82026226
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -6974,6 +6990,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!1 &92370321
 GameObject:
   m_ObjectHideFlags: 0
@@ -107379,6 +107399,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!70 &472183165
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -120859,6 +120883,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!70 &625621210
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -132096,6 +132124,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!70 &766881178
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -136385,6 +136417,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &816895382
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 816895383}
+  m_Layer: 3
+  m_Name: BowVisual
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &816895383
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 816895382}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.575, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1959094103}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &817826120
 GameObject:
   m_ObjectHideFlags: 0
@@ -140562,6 +140625,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!70 &854795371
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -157994,6 +158061,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!70 &989633115
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -161669,6 +161740,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!114 &1037634372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162532,6 +162607,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!70 &1054427250
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -164111,6 +164190,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!70 &1065776136
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -221408,6 +221491,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!114 &1513722841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222364,6 +222451,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!70 &1529829833
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -226470,6 +226561,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!114 &1604507048
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -233422,6 +233517,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!70 &1643196706
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -328512,6 +328611,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!70 &1812159981
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -337931,6 +338034,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!70 &1893004978
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -342532,7 +342639,8 @@ Transform:
   m_LocalPosition: {x: 1.56, y: -26.65, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 816895383}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1959094104
@@ -342577,8 +342685,8 @@ MonoBehaviour:
   magicArrowSprite: {fileID: 21300000, guid: bbec9a8d6a9838386b9b148743bff07f, type: 3}
   normalArrowPrefab: {fileID: 0}
   magicArrowPrefab: {fileID: 0}
-  firePoint: {fileID: 0}
-  bowHolder: {fileID: 0}
+  firePoint: {fileID: 816895383}
+  bowHolder: {fileID: 816895383}
   arrowSpeed: 14
   maxChargeTime: 1.2
   potionCount: 3
@@ -343044,6 +343152,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeAlpha: 0.35
   fadeSpeed: 8
+  includeChildren: 1
+  fadeOnlyWhenBehind: 1
+  behindYOffset: 0
+  boundsPadding: {x: -0.15, y: -0.1}
 --- !u!114 &1968323082
 MonoBehaviour:
   m_ObjectHideFlags: 0
