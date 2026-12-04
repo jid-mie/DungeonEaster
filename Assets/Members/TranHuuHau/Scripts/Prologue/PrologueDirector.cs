@@ -39,7 +39,7 @@ namespace DungeonEater.TranHuuHau.Prologue
         private readonly HashSet<string> fedVillagers = new HashSet<string>();
         private bool elderSceneRunning;
 
-        private static readonly string[] FoodItemIds = { "monster_meat", "cave_mushroom" };
+        private static readonly string[] FoodItemIds = { "dried_meat", "cave_mushroom" };
 
         // ============================== TRẠNG THÁI ==============================
 
@@ -185,9 +185,9 @@ namespace DungeonEater.TranHuuHau.Prologue
             {
                 bool gotFood = false;
                 ui.SetObjective("Có mùi thơm lạ từ hành lang phía Nam... Đi xuống nhặt đồ ăn");
-                yield return ui.Say("???", "Mùi gì thơm thế nhỉ? Hình như là thịt quái và nấm hang... ở hành lang phía dưới kia.");
+                yield return ui.Say("???", "Mùi gì thơm thế nhỉ? Hình như là thịt khô và nấm hang... ở hành lang phía dưới kia.");
 
-                var foodIcon = GameSessionManager.Instance != null ? GameSessionManager.Instance.GetIcon("monster_meat") : null;
+                var foodIcon = GameSessionManager.Instance != null ? GameSessionManager.Instance.GetIcon("dried_meat") : null;
                 ProloguePickup.Spawn(FoodPoint, foodIcon, "Đồ ăn hầm ngục", 0.8f, hunter.transform, () => gotFood = true);
                 while (!gotFood) yield return null;
 
@@ -234,7 +234,7 @@ namespace DungeonEater.TranHuuHau.Prologue
             var inv = FindObjectOfType<NguyenVanHai.UI.DungeonInventoryUI>();
             foreach (var id in FoodItemIds)
             {
-                string name = id == "monster_meat" ? "Thịt quái dã thú" : "Nấm hang sâu";
+                string name = id == "dried_meat" ? "Thớ thịt khô" : "Nấm hang phát quang";
                 var icon = session != null ? session.GetIcon(id) : null;
                 if (inv != null) inv.AddItem(id, name, 3, icon);
                 else if (session != null) AddToSession(session, id, name, 3);

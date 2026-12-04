@@ -51,7 +51,7 @@
       "description": "Rơi từ Nấm Tầng 1: Tỏa sáng xanh dịu, vị ngọt giòn thanh đạm, dùng nấu xúp.",
       "buyPrice": 15,
       "sellPrice": 10,
-      "maxStack": 5,
+      "maxStack": 10,
       "requiredBossFloor": 0
     },
     {
@@ -61,7 +61,7 @@
       "description": "Rơi từ Slime Tầng 1. Dai, đàn hồi, dùng làm chất tạo đông món Thạch Slime.",
       "buyPrice": 20,
       "sellPrice": 12,
-      "maxStack": 5,
+      "maxStack": 10,
       "requiredBossFloor": 0
     },
     {
@@ -71,7 +71,7 @@
       "description": "Rơi từ Bọ Tầng 1, 2: Đập dập ninh lấy tủy hầm xúp bồi bổ.",
       "buyPrice": 15,
       "sellPrice": 10,
-      "maxStack": 5,
+      "maxStack": 10,
       "requiredBossFloor": 0
     },
     {
@@ -81,7 +81,7 @@
       "description": "Rơi từ Boss Rắn Khổng Lồ Tầng 1. Thớ thịt dày chắc thơm nồng.",
       "buyPrice": 80,
       "sellPrice": 50,
-      "maxStack": 5,
+      "maxStack": 10,
       "requiredBossFloor": 0
     },
     {
@@ -91,7 +91,7 @@
       "description": "Rơi từ Bọ Tầng 2, 4. Thịt sấy tự nhiên trong ngục tối, vị mặn đậm đà.",
       "buyPrice": 25,
       "sellPrice": 15,
-      "maxStack": 5,
+      "maxStack": 10,
       "requiredBossFloor": 0
     },
     {
@@ -101,7 +101,7 @@
       "description": "Rơi từ Slime Tầng 2. Rễ thảo mộc đầm lầy giúp trung hòa ám khí độc hại.",
       "buyPrice": 25,
       "sellPrice": 15,
-      "maxStack": 5,
+      "maxStack": 10,
       "requiredBossFloor": 0
     },
     {
@@ -111,7 +111,7 @@
       "description": "Rơi từ Boss Lợn Rừng Khổng Lồ Tầng 2. Tỷ lệ mỡ nạc đan xen béo ngậy.",
       "buyPrice": 110,
       "sellPrice": 70,
-      "maxStack": 5,
+      "maxStack": 10,
       "requiredBossFloor": 0
     },
     {
@@ -121,7 +121,7 @@
       "description": "Rơi từ Nấm Tầng 3. Bụi băng vĩnh cửu, giữ nhiệt lạnh cực lâu.",
       "buyPrice": 35,
       "sellPrice": 22,
-      "maxStack": 5,
+      "maxStack": 10,
       "requiredBossFloor": 0
     },
     {
@@ -131,7 +131,7 @@
       "description": "Rơi từ Slime Tầng 3. Sền sệt, mát lạnh như kem tuyết.",
       "buyPrice": 35,
       "sellPrice": 22,
-      "maxStack": 5,
+      "maxStack": 10,
       "requiredBossFloor": 0
     },
     {
@@ -141,7 +141,7 @@
       "description": "Rơi từ Boss Người Đá Khổng Lồ Tầng 3. Khoáng thạch mềm như bơ nằm trong ngực quái đá.",
       "buyPrice": 150,
       "sellPrice": 95,
-      "maxStack": 5,
+      "maxStack": 10,
       "requiredBossFloor": 0
     },
     {
@@ -151,7 +151,7 @@
       "description": "Rơi từ quái rực lửa Tầng 4. Tỏa nhiệt lượng cao, dùng áp chảo tái món ăn.",
       "buyPrice": 45,
       "sellPrice": 30,
-      "maxStack": 5,
+      "maxStack": 10,
       "requiredBossFloor": 0
     },
     {
@@ -161,7 +161,7 @@
       "description": "Rơi từ Đôi Hiệp Sĩ Tầng 4. Vỏ cứng ánh kim, lòng đỏ bùi béo.",
       "buyPrice": 220,
       "sellPrice": 140,
-      "maxStack": 5,
+      "maxStack": 10,
       "requiredBossFloor": 0
     },
     {

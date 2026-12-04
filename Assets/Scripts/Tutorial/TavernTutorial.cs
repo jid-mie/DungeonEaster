@@ -22,13 +22,13 @@ namespace DungeonEater.Tutorial
         private const int TotalSteps = 5;
         private const int DishesToCook = 2;
 
-        // Gói nguyên liệu ngày đầu: đủ ~16 món (Xiên thịt, Súp nấm, Bít tết, Đại tiệc)
+        // Gói nguyên liệu ngày đầu (nguyên liệu Tầng 1, GDD Mục 7.1): đủ 7 Xúp Nấm Dạ Quang (2 Nấm + 1 Xương)
+        // và 5 Thạch Slime Mềm (3 Chất nhầy) = 12 món
         private static readonly (string id, string name, int count)[] StarterPack =
         {
-            ("monster_meat", "Thịt Quái", 5), ("monster_meat", "Thịt Quái", 5), ("monster_meat", "Thịt Quái", 5),
-            ("cave_mushroom", "Nấm Hang", 5), ("cave_mushroom", "Nấm Hang", 5), ("cave_mushroom", "Nấm Hang", 5),
-            ("bomb_core", "Lõi Bom", 4),
-            ("boss_rib", "Sườn Boss", 2),
+            ("cave_mushroom", "Nấm hang phát quang", 5), ("cave_mushroom", "Nấm hang phát quang", 5), ("cave_mushroom", "Nấm hang phát quang", 4),
+            ("bone_fragment", "Mẩu xương vụn", 5), ("bone_fragment", "Mẩu xương vụn", 2),
+            ("slime_gel", "Chất nhầy dẻo", 5), ("slime_gel", "Chất nhầy dẻo", 5), ("slime_gel", "Chất nhầy dẻo", 5),
         };
 
         private Coroutine routine;
@@ -105,7 +105,7 @@ namespace DungeonEater.Tutorial
             SetPlayerControl(player, false);
             yield return ui.Say(Godwin,
                 "Chào mừng tới QUÁN ĂN của cậu! Từ hôm nay nơi này giao cho cậu đấy.",
-                "Ta đã để sẵn trong hòm đồ ít Thịt Quái, Nấm Hang, Lõi Bom và Sườn Boss — đủ để cậu bán cả ngày hôm nay.",
+                "Ta đã để sẵn trong hòm đồ ít Nấm hang phát quang, Mẩu xương vụn và Chất nhầy dẻo — đủ nấu Xúp Nấm Dạ Quang và Thạch Slime Mềm để cậu bán cả ngày hôm nay.",
                 "Để ta chỉ cậu cách nấu ăn và phục vụ thực khách nhé!");
             SetPlayerControl(player, true);
             BuildUI();

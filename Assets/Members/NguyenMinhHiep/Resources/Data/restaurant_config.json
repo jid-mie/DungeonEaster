@@ -47,9 +47,9 @@
     },
     {
       "id": "cave_mushroom",
-      "displayName": "Nấm hang sâu",
+      "displayName": "Nấm hang phát quang",
       "category": "CommonIngredient",
-      "maxStack": 5,
+      "maxStack": 10,
       "sellPrice": 0,
       "description": "Nấm bào tử phát sáng trong hầm ngục, nấu súp rất thơm."
     },
@@ -105,7 +105,7 @@
       "id": "slime_gel",
       "displayName": "Chất nhầy dẻo",
       "category": "CommonIngredient",
-      "maxStack": 5,
+      "maxStack": 10,
       "sellPrice": 12,
       "description": "Rơi từ Slime Tầng 1. Dai, đàn hồi, dùng làm chất tạo đông cho món ăn."
     },
@@ -113,7 +113,7 @@
       "id": "bone_fragment",
       "displayName": "Mẩu xương vụn",
       "category": "CommonIngredient",
-      "maxStack": 5,
+      "maxStack": 10,
       "sellPrice": 10,
       "description": "Rơi từ Bọ Tầng 1, 2. Đập dập ninh lấy tủy hầm xúp."
     },
@@ -121,7 +121,7 @@
       "id": "snake_meat",
       "displayName": "Thịt nạc Rắn khổng lồ",
       "category": "BossMaterial",
-      "maxStack": 5,
+      "maxStack": 10,
       "sellPrice": 50,
       "description": "Rơi từ Boss Rắn Tầng 1. Thớ thịt dày, chắc, thơm nồng."
     },
@@ -129,7 +129,7 @@
       "id": "dried_meat",
       "displayName": "Thớ thịt khô",
       "category": "CommonIngredient",
-      "maxStack": 5,
+      "maxStack": 10,
       "sellPrice": 15,
       "description": "Rơi từ Bọ Tầng 2, 4. Thịt sấy tự nhiên trong ngục tối, mằn mặn."
     },
@@ -137,7 +137,7 @@
       "id": "poison_moss",
       "displayName": "Củ rêu lọc độc",
       "category": "CommonIngredient",
-      "maxStack": 5,
+      "maxStack": 10,
       "sellPrice": 15,
       "description": "Rơi từ Slime Tầng 2. Rễ thảo mộc đầm lầy, trung hòa ám khí độc hại."
     },
@@ -145,7 +145,7 @@
       "id": "boar_shoulder",
       "displayName": "Nạc vai heo rừng",
       "category": "BossMaterial",
-      "maxStack": 5,
+      "maxStack": 10,
       "sellPrice": 70,
       "description": "Rơi từ Boss Lợn Rừng Tầng 2. Tỷ lệ mỡ nạc đan xen béo ngậy."
     },
@@ -153,7 +153,7 @@
       "id": "snow_crystal",
       "displayName": "Tinh thể tuyết vụn",
       "category": "CommonIngredient",
-      "maxStack": 5,
+      "maxStack": 10,
       "sellPrice": 22,
       "description": "Rơi từ Nấm Tầng 3. Bụi băng vĩnh cửu, giữ nhiệt lạnh cực lâu."
     },
@@ -161,7 +161,7 @@
       "id": "frozen_slime",
       "displayName": "Dịch Slime đông lạnh",
       "category": "CommonIngredient",
-      "maxStack": 5,
+      "maxStack": 10,
       "sellPrice": 22,
       "description": "Rơi từ Slime Tầng 3. Sền sệt, mát lạnh như kem tuyết."
     },
@@ -169,7 +169,7 @@
       "id": "golem_core",
       "displayName": "Tủy đá nguyên khối",
       "category": "BossMaterial",
-      "maxStack": 5,
+      "maxStack": 10,
       "sellPrice": 95,
       "description": "Rơi từ Boss Người Đá Tầng 3. Khoáng thạch mềm như bơ nằm trong ngực quái đá."
     },
@@ -177,7 +177,7 @@
       "id": "fire_shard",
       "displayName": "Hỏa thạch vụn",
       "category": "CommonIngredient",
-      "maxStack": 5,
+      "maxStack": 10,
       "sellPrice": 30,
       "description": "Rơi từ quái rực lửa Tầng 4. Tỏa nhiệt lượng cao, dùng áp chảo tái món ăn."
     },
@@ -185,7 +185,7 @@
       "id": "knight_egg",
       "displayName": "Trứng thiết giáp quái",
       "category": "BossMaterial",
-      "maxStack": 5,
+      "maxStack": 10,
       "sellPrice": 140,
       "description": "Rơi từ Boss Đôi Hiệp Sĩ Tầng 4. Vỏ cứng ánh kim, lòng đỏ bùi béo."
     },
@@ -279,53 +279,6 @@
     }
   ],
   "recipes": [
-    {
-      "id": "recipe_skewer",
-      "dishId": "dish_skewer",
-      "goldPrice": 35,
-      "reputation": 5,
-      "outputAmount": 1,
-      "unlocked": false,
-      "ingredients": [
-        { "itemId": "monster_meat", "amount": 2 }
-      ]
-    },
-    {
-      "id": "recipe_soup",
-      "dishId": "dish_soup",
-      "goldPrice": 45,
-      "reputation": 8,
-      "outputAmount": 1,
-      "unlocked": false,
-      "ingredients": [
-        { "itemId": "cave_mushroom", "amount": 2 }
-      ]
-    },
-    {
-      "id": "recipe_steak",
-      "dishId": "dish_steak",
-      "goldPrice": 85,
-      "reputation": 15,
-      "outputAmount": 1,
-      "unlocked": false,
-      "ingredients": [
-        { "itemId": "monster_meat", "amount": 2 },
-        { "itemId": "bomb_core", "amount": 1 }
-      ]
-    },
-    {
-      "id": "recipe_feast",
-      "dishId": "dish_feast",
-      "goldPrice": 220,
-      "reputation": 35,
-      "outputAmount": 1,
-      "unlocked": false,
-      "ingredients": [
-        { "itemId": "boss_rib", "amount": 1 },
-        { "itemId": "cave_mushroom", "amount": 2 },
-        { "itemId": "monster_meat", "amount": 2 }
-      ]
-    },
     {
       "id": "recipe_mushroom_soup",
       "dishId": "dish_mushroom_soup",

@@ -48,12 +48,12 @@ namespace DungeonEater.Tavern
             ApplyConfig();
         }
 
-        // 4 công thức cơ bản (Xiên thịt, Súp, Bít tết, Đại tiệc): luôn mở sẵn từ đầu game để hướng dẫn nấu ăn Ngày 1
-        // (TavernTutorial tặng đúng nguyên liệu cho 4 món này). 10 món chuẩn GDD Mục 7.2 vẫn phải mở bằng Rương / Boss.
+        // 2 món thường Tầng 1 trong GDD Mục 7.2 (Xúp Nấm Dạ Quang, Thạch Slime Mềm): luôn mở sẵn từ đầu game để hướng dẫn
+        // nấu ăn Ngày 1 (TavernTutorial tặng đúng nguyên liệu cho 2 món này). 8 món còn lại phải mở bằng Rương / Boss.
         private static readonly HashSet<string> StarterRecipeIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
-            "recipe_skewer", "recipe_soup", "recipe_steak", "recipe_feast",
-            "dish_skewer", "dish_soup", "dish_steak", "dish_feast"
+            "recipe_mushroom_soup", "recipe_slime_jelly",
+            "dish_mushroom_soup", "dish_slime_jelly"
         };
 
         public static bool IsStarterRecipe(string recipeOrDishId)
@@ -81,6 +81,13 @@ namespace DungeonEater.Tavern
 
             // 2. Bỏ các ô recipe rỗng trong Inspector
             recipes.RemoveAll(r => r == null);
+
+            // 2b. Thực đơn theo đúng restaurant_config.json (10 món GDD Mục 7.2): bỏ các recipe asset cũ còn gán trong scene
+            //     (Xiên thịt, Súp, Bít tết, Đại tiệc) mà JSON không còn công thức tương ứng
+            if (RestaurantDatabase.Catalog != null && RestaurantDatabase.Catalog.recipes != null && RestaurantDatabase.Catalog.recipes.Count > 0)
+            {
+                recipes.RemoveAll(r => r.dish == null || RestaurantDatabase.GetRecipe(r.dish.id) == null);
+            }
 
             foreach (var recipe in recipes) RestaurantDatabase.ApplyRecipe(recipe);
 

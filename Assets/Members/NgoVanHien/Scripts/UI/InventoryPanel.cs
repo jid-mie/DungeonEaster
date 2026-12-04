@@ -92,7 +92,7 @@ namespace DungeonEater.Tavern
             ItemData wanted = serving ? serveTarget.Order.dish : null;
 
             view.SetHeader(serving ? $"PHỤC VỤ BÀN {serveTarget.Table.TableNumber}" : "HÒM ĐỒ",
-                $"Đã dùng {inv.UsedSlots}/{inv.SlotCount} ô · mỗi ô tối đa {RestaurantDatabase.Inventory.defaultMaxStack}");
+                $"Đã dùng {inv.UsedSlots}/{inv.SlotCount} ô · nguyên liệu tối đa 10 mỗi ô");
 
             if (!serving)
             {

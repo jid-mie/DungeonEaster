@@ -114,7 +114,7 @@ namespace NguyenVanHai.UI
                     allSlots[i].id = s.itemId;
                     allSlots[i].name = string.IsNullOrEmpty(s.displayName) ? s.itemId : s.displayName;
                     allSlots[i].count = s.count;
-                    allSlots[i].maxStack = 5;
+                    allSlots[i].maxStack = GetMaxStack(s.itemId);
                     allSlots[i].icon = ResolveIcon(s.itemId, null);
                     allSlots[i].description = "Vật phẩm mang theo trong hành trang.";
                 }
@@ -130,7 +130,7 @@ namespace NguyenVanHai.UI
                     allSlots[idx].id = s.itemId;
                     allSlots[idx].name = string.IsNullOrEmpty(s.displayName) ? s.itemId : s.displayName;
                     allSlots[idx].count = s.count;
-                    allSlots[idx].maxStack = 5;
+                    allSlots[idx].maxStack = GetMaxStack(s.itemId);
                     allSlots[idx].icon = ResolveIcon(s.itemId, null);
                     allSlots[idx].description = "Vật phẩm dùng nhanh (phím 1-4 hoặc R).";
                 }
@@ -250,6 +250,13 @@ namespace NguyenVanHai.UI
             return ResolveIcon(id, null);
         }
 
+        /// <summary>Số tối đa mỗi ô theo items_catalog.json (GDD 7.1: nguyên liệu 10, Hạt nhân Sinh Mệnh 1); không có dữ liệu thì 5.</summary>
+        private static int GetMaxStack(string id)
+        {
+            var def = string.IsNullOrEmpty(id) ? null : NguyenMinhHiep.Data.GameItemDatabase.GetItem(id);
+            return def != null && def.maxStack > 0 ? def.maxStack : 5;
+        }
+
         public bool CanAddItem(string id, int amount)
         {
             if (string.IsNullOrEmpty(id) || amount <= 0) return false;
@@ -269,7 +276,7 @@ namespace NguyenVanHai.UI
             {
                 if (allSlots[i].IsEmpty)
                 {
-                    remaining -= 5;
+                    remaining -= GetMaxStack(id);
                     if (remaining <= 0) return true;
                 }
             }
@@ -312,6 +319,7 @@ namespace NguyenVanHai.UI
                 var slot = allSlots[i];
                 if (slot.IsEmpty)
                 {
+                    slot.maxStack = GetMaxStack(id);
                     int add = Mathf.Min(slot.maxStack, amount);
                     slot.id = id;
                     slot.name = displayName;

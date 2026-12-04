@@ -193,7 +193,7 @@ namespace DungeonEater.TranHuuHau.UI
             if (inv == null) return;
 
             int bagCount = VillageInventory.DefaultSlotCount;
-            windowView.SetHeader("HÒM ĐỒ", $"Đã dùng {inv.GetUsedSlotCount()}/{bagCount} ô  ·  mỗi ô tối đa {VillageInventory.MaxStackLimit} stack");
+            windowView.SetHeader("HÒM ĐỒ", $"Đã dùng {inv.GetUsedSlotCount()}/{bagCount} ô  ·  nguyên liệu tối đa {VillageInventory.MaxStackLimit} mỗi ô");
 
             for (int i = 0; i < bagCount; i++)
             {

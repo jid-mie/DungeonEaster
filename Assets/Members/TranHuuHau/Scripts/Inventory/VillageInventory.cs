@@ -34,7 +34,7 @@ namespace DungeonEater.TranHuuHau.Inventory
 
         public const int DefaultSlotCount = 10;
         public const int QuickSlotCount = 4;
-        public const int MaxStackLimit = 5;
+        public const int MaxStackLimit = 10; // GDD 7.1: nguyên liệu xếp chồng tối đa 10 (vật phẩm khác bị giới hạn bởi maxStack riêng)
 
         [Header("Danh sách ô chứa đồ (10 ô)")]
         [SerializeField] private InventorySlot[] slots = new InventorySlot[DefaultSlotCount];

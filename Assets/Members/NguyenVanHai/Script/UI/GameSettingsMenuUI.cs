@@ -224,7 +224,9 @@ namespace NguyenVanHai.UI
         private void ApplySettingsRuntime(bool saveToDisk)
         {
             AudioListener.volume = Mathf.Clamp01(CurrentSettings.masterVolume);
-            Screen.fullScreen = CurrentSettings.fullscreen;
+            // Không dùng Screen.fullScreen = ... vì nó giữ độ phân giải cũ (có thể rất thấp) -> hình bị kéo giãn, nhòe
+            if (Application.isEditor) Screen.fullScreen = CurrentSettings.fullscreen;
+            else DisplayResolution.Apply(CurrentSettings.fullscreen);
 
             // Áp dụng BGM volume cho SoundManager nếu đang có trong scene
             if (SoundManager.Instance != null)

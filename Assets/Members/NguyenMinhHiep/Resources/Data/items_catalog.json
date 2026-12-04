@@ -57,7 +57,7 @@
     },
     {
       "id": "ing_bone_shard",
-      "aliases": ["bone_shard", "mat_bone"],
+      "aliases": ["bone_fragment", "bone_shard", "mat_bone"],
       "displayName": "Mẩu xương vụn",
       "category": "Ingredient",
       "subCategory": "Nguyên liệu",
@@ -101,7 +101,7 @@
     },
     {
       "id": "ing_dried_flesh",
-      "aliases": ["monster_meat", "dried_flesh"],
+      "aliases": ["dried_meat", "monster_meat", "dried_flesh"],
       "displayName": "Thớ thịt khô",
       "category": "Ingredient",
       "subCategory": "Nguyên liệu",
@@ -123,7 +123,7 @@
     },
     {
       "id": "ing_detox_moss_root",
-      "aliases": ["detox_moss_root", "moss_root"],
+      "aliases": ["poison_moss", "detox_moss_root", "moss_root"],
       "displayName": "Củ rêu lọc độc",
       "category": "Ingredient",
       "subCategory": "Nguyên liệu",
@@ -233,7 +233,7 @@
     },
     {
       "id": "ing_fire_stone",
-      "aliases": ["bomb_core", "fire_stone"],
+      "aliases": ["fire_shard", "bomb_core", "fire_stone"],
       "displayName": "Hỏa thạch vụn",
       "category": "Ingredient",
       "subCategory": "Nguyên liệu",
