@@ -1,8 +1,10 @@
 using System;
 using UnityEngine;
+using DungeonEater.Core;
 using DungeonEater.Session;
 using DungeonEater.Shared;
 using DungeonEater.Tavern;
+using DungeonEater.Tavern.Combat;
 using NguyenVanHai.Dungeon;
 using NguyenVanHai.Enemies;
 
@@ -24,75 +26,42 @@ namespace NguyenVanHai.UI
             public string id;
             public string name;
             public int count;
-            public DishQuality quality = DishQuality.Good;
             public int maxStack = 5;
             public Sprite icon;
             public string description;
 
             public bool IsEmpty => string.IsNullOrEmpty(id) || count <= 0;
-            public void Clear() { id = ""; name = ""; count = 0; icon = null; description = ""; quality = DishQuality.Good; }
+            public void Clear() { id = ""; name = ""; count = 0; icon = null; description = ""; }
         }
 
         [Header("--- Kho Icon dùng chung 3 Scene ---")]
         [Tooltip("Kéo file SharedItemIconCatalog.asset vào đây (1 ô duy nhất)")]
         [SerializeField] private SharedItemIconCatalog iconCatalog;
 
-        private int BagSlotsCount { get; set; }
+        private const int BagSlotsCount = 10;
         private const int QuickSlotsCount = 4;
-        private int TotalSlotsCount => BagSlotsCount + QuickSlotsCount;
+        private const int TotalSlotsCount = BagSlotsCount + QuickSlotsCount;
 
         // [0..BagSlotsCount-1]: Túi đồ; [BagSlotsCount..TotalSlotsCount-1]: Quick Slots
-        private InventoryItemEntry[] allSlots;
+        private readonly InventoryItemEntry[] allSlots = new InventoryItemEntry[TotalSlotsCount];
 
         private RectTransform canvasRoot;
         private HudQuickBarView quickBarView;
         private HudInventoryWindow inventoryWindow;
         private HunterPlayer cachedPlayer;
         private int selectedIndex = -1;
-        private int selectedQuickIndex;
-        private GameSessionManager session;
+        // Ô Quick Item đang chọn: [Tab] đổi ô, [R] dùng ô này (theo báo cáo mục 7.7)
+        private int selectedQuick = 0;
 
-        public int PotionCount
-        {
-            get
-            {
-                int total = 0;
-                foreach (var slot in allSlots)
-                    if (!slot.IsEmpty && slot.id == "health_potion") total += slot.count;
-                return total;
-            }
-        }
+        /// <summary>true khi hòm đồ Dungeon đang quản lý phím R (HunterPlayer khi đó không tự uống bình máu nữa).</summary>
+        public static bool HandlesUseKey { get; private set; }
 
         public bool IsOpen => inventoryWindow != null && inventoryWindow.IsOpen;
 
         private void Awake()
         {
-            session = GameSessionManager.Instance;
-            BagSlotsCount = session?.Data.bagSlotCapacity ?? 10;
-            allSlots = new InventoryItemEntry[TotalSlotsCount];
             InitializeData();
             BuildInventoryUI();
-            if (session != null) session.OnSessionChanged += ExpandInventoryIfNeeded;
-        }
-
-        private void ExpandInventoryIfNeeded()
-        {
-            int capacity = session.Data.bagSlotCapacity;
-            if (capacity <= BagSlotsCount) return;
-
-            var expanded = new InventoryItemEntry[capacity + QuickSlotsCount];
-            Array.Copy(allSlots, expanded, BagSlotsCount);
-            for (int i = BagSlotsCount; i < capacity; i++) expanded[i] = new InventoryItemEntry();
-            Array.Copy(allSlots, BagSlotsCount, expanded, capacity, QuickSlotsCount);
-            allSlots = expanded;
-            BagSlotsCount = capacity;
-            selectedIndex = -1;
-            bool wasOpen = IsOpen;
-            inventoryWindow.gameObject.SetActive(false);
-            Destroy(inventoryWindow.gameObject);
-            BuildInventoryWindow();
-            if (wasOpen) inventoryWindow.Show();
-            RefreshUI();
         }
 
         private void InitializeData()
@@ -101,15 +70,7 @@ namespace NguyenVanHai.UI
             {
                 allSlots[i] = new InventoryItemEntry();
             }
-
-            // Đồ khởi đầu: 3 bình máu ở Quick Slot 1 (index = BagSlotsCount)
-            var potionSlot = allSlots[BagSlotsCount];
-            potionSlot.id = "health_potion";
-            potionSlot.name = "Bình máu hồi phục";
-            potionSlot.count = 3;
-            potionSlot.maxStack = 5;
-            potionSlot.icon = ResolveIcon("health_potion", null);
-            potionSlot.description = "Hồi phục 20 điểm máu khi sử dụng (nhấn phím [R] hoặc phím số tương ứng).";
+            // New Game trắng tinh: không bơm sẵn bình máu init
         }
 
         private void Start()
@@ -117,6 +78,25 @@ namespace NguyenVanHai.UI
             PullSlotsFromSession();
 
             cachedPlayer = FindObjectOfType<HunterPlayer>();
+            if (cachedPlayer != null)
+            {
+                if (GameSessionManager.Instance != null)
+                {
+                    // Số bình máu thật lấy từ túi đồ trong save (mua ở làng / dùng dở từ lần trước)
+                    int sessionPotions = 0;
+                    for (int i = 0; i < TotalSlotsCount; i++)
+                    {
+                        if (!allSlots[i].IsEmpty && allSlots[i].id == "health_potion") sessionPotions += allSlots[i].count;
+                    }
+                    cachedPlayer.SetPotionCount(sessionPotions);
+                }
+                cachedPlayer.OnPotionCountChanged += SyncPotionCountFromPlayer;
+                if (GameSessionManager.Instance == null)
+                {
+                    SyncPotionCountFromPlayer(cachedPlayer.PotionCount);
+                }
+            }
+
             RefreshUI();
         }
 
@@ -134,7 +114,6 @@ namespace NguyenVanHai.UI
                     allSlots[i].id = s.itemId;
                     allSlots[i].name = string.IsNullOrEmpty(s.displayName) ? s.itemId : s.displayName;
                     allSlots[i].count = s.count;
-                    allSlots[i].quality = s.quality;
                     allSlots[i].maxStack = 5;
                     allSlots[i].icon = ResolveIcon(s.itemId, null);
                     allSlots[i].description = "Vật phẩm mang theo trong hành trang.";
@@ -151,7 +130,6 @@ namespace NguyenVanHai.UI
                     allSlots[idx].id = s.itemId;
                     allSlots[idx].name = string.IsNullOrEmpty(s.displayName) ? s.itemId : s.displayName;
                     allSlots[idx].count = s.count;
-                    allSlots[idx].quality = s.quality;
                     allSlots[idx].maxStack = 5;
                     allSlots[idx].icon = ResolveIcon(s.itemId, null);
                     allSlots[idx].description = "Vật phẩm dùng nhanh (phím 1-4 hoặc R).";
@@ -167,18 +145,24 @@ namespace NguyenVanHai.UI
             for (int i = 0; i < BagSlotsCount; i++)
             {
                 var s = allSlots[i];
-                session.SetBagSlot(i, s.id, s.name, s.count, s.quality);
+                session.SetBagSlot(i, s.id, s.name, s.count);
             }
             for (int k = 0; k < QuickSlotsCount; k++)
             {
                 var s = allSlots[BagSlotsCount + k];
-                session.SetQuickSlot(k, s.id, s.name, s.count, s.quality);
+                session.SetQuickSlot(k, s.id, s.name, s.count);
             }
         }
 
+        private void OnEnable() => HandlesUseKey = true;
+        private void OnDisable() => HandlesUseKey = false;
+
         private void OnDestroy()
         {
-            if (session != null) session.OnSessionChanged -= ExpandInventoryIfNeeded;
+            if (cachedPlayer != null)
+            {
+                cachedPlayer.OnPotionCountChanged -= SyncPotionCountFromPlayer;
+            }
         }
 
         private void Update()
@@ -201,6 +185,19 @@ namespace NguyenVanHai.UI
                 {
                     UseQuickItem(k);
                 }
+            }
+
+            // [Tab] chuyển ô Quick Item đang chọn, [R] dùng / ném vật phẩm ở ô đó
+            if (Input.GetKeyDown(KeyCode.Tab) && !IsOpen)
+            {
+                selectedQuick = (selectedQuick + 1) % QuickSlotsCount;
+                if (quickBarView != null) quickBarView.SetSelected(selectedQuick);
+                var sel = allSlots[BagSlotsCount + selectedQuick];
+                DungeonBannerToast.Show(sel.IsEmpty ? $"Ô nhanh {selectedQuick + 1}: trống" : $"Ô nhanh {selectedQuick + 1}: {sel.name} x{sel.count}", UIKit.Text, 1.0f);
+            }
+            if (Input.GetKeyDown(KeyCode.R) && !IsOpen)
+            {
+                UseQuickItem(selectedQuick);
             }
         }
 
@@ -333,48 +330,65 @@ namespace NguyenVanHai.UI
         {
             if (quickIndex < 0 || quickIndex >= QuickSlotsCount) return;
 
-            selectedQuickIndex = quickIndex;
-            quickBarView?.SelectSlot(quickIndex);
             if (quickBarView != null) quickBarView.Flash(quickIndex);
 
             var slot = allSlots[BagSlotsCount + quickIndex];
             if (slot.IsEmpty) return;
 
-            var player = cachedPlayer != null ? cachedPlayer : FindObjectOfType<HunterPlayer>();
-            if (player == null || !player.TryUseInventoryItem(slot.id)) return;
-            Consume(slot);
-        }
-
-        public void SelectNextQuickItem()
-        {
-            selectedQuickIndex = (selectedQuickIndex + 1) % QuickSlotsCount;
-            quickBarView?.SelectSlot(selectedQuickIndex);
-            quickBarView?.Flash(selectedQuickIndex);
-        }
-
-        public void UseSelectedQuickItem()
-        {
-            if (!allSlots[BagSlotsCount + selectedQuickIndex].IsEmpty)
+            if (ThrowableItems.IsThrowable(slot.id))
             {
-                UseQuickItem(selectedQuickIndex);
+                // Lựu đạn: chỉ ném khi đang đứng bình thường (không giữa đòn đánh / lướt / đang chết) và không mở hòm đồ
+                var thrower = cachedPlayer != null ? cachedPlayer : FindObjectOfType<HunterPlayer>();
+                if (thrower == null || !thrower.CanUseItems || IsOpen) return;
+                if (ThrowableItems.TryThrow(slot.id, thrower, slot.icon))
+                {
+                    slot.count--;
+                    if (slot.count <= 0) slot.Clear();
+                    RefreshUI(); // RefreshUI ghi luôn hòm đồ về save chung (PushSlotsToSession)
+                }
                 return;
             }
-            if (cachedPlayer == null) return;
-            for (int i = 0; i < BagSlotsCount; i++)
+
+            if (slot.id == "health_potion")
             {
-                var slot = allSlots[i];
-                if (slot.IsEmpty || slot.id != "health_potion") continue;
-                if (cachedPlayer.TryUseInventoryItem(slot.id)) Consume(slot);
-                return;
+                var player = cachedPlayer != null ? cachedPlayer : FindObjectOfType<HunterPlayer>();
+                if (player != null)
+                {
+                    player.UseHealthPotion();
+                    // SyncPotionCountFromPlayer sẽ tự đồng bộ số bình máu qua OnPotionCountChanged
+                }
             }
         }
 
-        private void Consume(InventoryItemEntry slot)
+        private void SyncPotionCountFromPlayer(int newCount)
         {
-            slot.count--;
-            if (slot.count <= 0) slot.Clear();
+            int targetIdx = -1;
+            for (int i = 0; i < TotalSlotsCount; i++)
+            {
+                if (!allSlots[i].IsEmpty && allSlots[i].id == "health_potion")
+                {
+                    targetIdx = i;
+                    break;
+                }
+            }
+
+            if (newCount <= 0)
+            {
+                if (targetIdx >= 0) allSlots[targetIdx].Clear();
+            }
+            else
+            {
+                if (targetIdx < 0) targetIdx = BagSlotsCount; // Ưu tiên Quick Slot 1
+                var slot = allSlots[targetIdx];
+                slot.id = "health_potion";
+                slot.name = "Bình máu hồi phục";
+                slot.count = newCount;
+                slot.maxStack = Mathf.Max(5, newCount);
+                slot.icon = ResolveIcon("health_potion", slot.icon);
+                slot.description = "Hồi phục 20 điểm máu khi sử dụng (nhấn phím [R] hoặc phím số tương ứng).";
+            }
+
             RefreshUI();
-            cachedPlayer?.NotifyPotionInventoryChanged(PotionCount);
         }
 
         private void OnSlotClicked(int index)
@@ -437,6 +451,7 @@ namespace NguyenVanHai.UI
                     $"Đang chọn <b>{sel.name}</b>\n<color=#{UIKit.Hex(UIKit.TextDim)}>Bấm ô khác để chuyển / gán vào Quick Item, bấm lại để hủy.</color>");
                 inventoryWindow.SetInfo(
                     $"<b>{sel.name}</b>  <color=#{UIKit.Hex(UIKit.Gold)}>(x{sel.count}/{sel.maxStack})</color>\n{sel.description}");
+                inventoryWindow.SetDiscardActions(true, () => DropSelectedItem(false), () => DropSelectedItem(true));
             }
             else
             {
@@ -444,6 +459,7 @@ namespace NguyenVanHai.UI
                     "<b>Hành trang thám hiểm</b>\n<color=#" + UIKit.Hex(UIKit.TextDim) + ">Bấm 1 ô rồi bấm ô khác để sắp xếp hoặc gán vào Quick Item [1-4].</color>");
                 inventoryWindow.SetInfo(
                     "Thu thập nguyên liệu từ quái vật và Boss để mang về nấu ăn tại Nhà hàng hoặc bán ở Làng.\nKhông thể mở hòm đồ khi đang bị quái truy đuổi.");
+                inventoryWindow.SetDiscardActions(false);
             }
 
             for (int i = 0; i < TotalSlotsCount; i++)
@@ -459,6 +475,36 @@ namespace NguyenVanHai.UI
             }
         }
 
+        private void DropSelectedItem(bool dropAll)
+        {
+            if (selectedIndex < 0 || selectedIndex >= TotalSlotsCount) return;
+            var slot = allSlots[selectedIndex];
+            if (slot.IsEmpty) return;
+
+            bool isPotion = slot.id == "health_potion";
+            int removeCount = dropAll ? slot.count : 1;
+            slot.count -= removeCount;
+            if (slot.count <= 0)
+            {
+                slot.Clear();
+                selectedIndex = -1;
+            }
+
+            if (isPotion && cachedPlayer != null)
+            {
+                int totalPotions = 0;
+                for (int i = 0; i < TotalSlotsCount; i++)
+                {
+                    if (!allSlots[i].IsEmpty && allSlots[i].id == "health_potion")
+                        totalPotions += allSlots[i].count;
+                }
+                cachedPlayer.SetPotionCount(totalPotions);
+            }
+
+            SoundManager.Instance?.PlayPickup();
+            RefreshUI();
+        }
+
         private Sprite ResolveIcon(string id, Sprite providedIcon)
         {
             if (providedIcon != null) return providedIcon;
@@ -472,18 +518,14 @@ namespace NguyenVanHai.UI
 
             // 1. Thanh Quick Bar 4 ô giữa dưới màn hình (dùng chung HudQuickBarView của Hiến)
             quickBarView = HudQuickBarView.Create(canvasRoot, QuickSlotsCount);
-            quickBarView.SelectSlot(selectedQuickIndex);
+            quickBarView.SetSelected(selectedQuick);
 
-            BuildInventoryWindow();
-        }
-
-        private void BuildInventoryWindow()
-        {
+            // 2. Cửa sổ Hòm đồ lệch phải (dùng chung HudInventoryWindow của Hiến)
             inventoryWindow = HudInventoryWindow.Create(
                 canvasRoot,
                 BagSlotsCount,
                 QuickSlotsCount,
-                "Tab chọn · R hoặc 1-4 sử dụng",
+                "Phím 1-4 dùng nhanh",
                 false,
                 null,
                 null,

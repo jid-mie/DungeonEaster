@@ -47,6 +47,10 @@ namespace DungeonEater.TranHuuHau.Inventory
 
         public event Action OnInventoryChanged;
 
+        // Các ô đồ trong Session không vừa 10 ô của làng (vd túi đầy + bình máu ở quick slot):
+        // giữ nguyên để ghi trả lại Session, tránh làm mất đồ khi PushToSession.
+        private readonly List<SessionItemSlot> overflowFromSession = new List<SessionItemSlot>();
+
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -86,14 +90,10 @@ namespace DungeonEater.TranHuuHau.Inventory
                 quickSlotBackpackIndices[i] = -1; // -1 nghĩa là chưa gán
             }
 
-            // Nếu đã có GameSessionManager xuyên scene -> nạp từ Session, ngược lại dùng đồ mock debug
+            // Nếu đã có GameSessionManager xuyên scene -> nạp từ Session; ngược lại để trống (New Game trắng tinh)
             if (GameSessionManager.Instance != null && GameSessionManager.Instance.HasInitializedInventory)
             {
                 PullFromSession();
-            }
-            else
-            {
-                SeedMockItems();
             }
         }
 
@@ -104,6 +104,7 @@ namespace DungeonEater.TranHuuHau.Inventory
 
             for (int i = 0; i < slots.Length; i++) slots[i].Clear();
             for (int q = 0; q < QuickSlotCount; q++) quickSlotBackpackIndices[q] = -1;
+            overflowFromSession.Clear();
 
             int writeIdx = 0;
             // Nạp Quick Slots trước để giữ liên kết chỉ số
@@ -118,10 +119,15 @@ namespace DungeonEater.TranHuuHau.Inventory
             }
 
             // Nạp các ô Bag Slots còn lại
-            for (int i = 0; i < session.Data.bagSlots.Count && writeIdx < slots.Length; i++)
+            for (int i = 0; i < session.Data.bagSlots.Count; i++)
             {
                 var bs = session.Data.bagSlots[i];
                 if (bs == null || bs.IsEmpty) continue;
+                if (writeIdx >= slots.Length)
+                {
+                    overflowFromSession.Add(new SessionItemSlot { itemId = bs.itemId, displayName = bs.displayName, count = bs.count });
+                    continue;
+                }
                 var item = VillageItemData.GetItem(bs.itemId) ?? new VillageItemData(bs.itemId, bs.displayName, "Nguyên liệu", "", 15, 10, 5, session.GetIcon(bs.itemId));
                 slots[writeIdx] = new InventorySlot { item = item, count = bs.count };
                 writeIdx++;
@@ -158,7 +164,13 @@ namespace DungeonEater.TranHuuHau.Inventory
                     session.SetBagSlot(bagWrite++, slots[i].item.id, slots[i].item.displayName, slots[i].count);
                 }
             }
-            for (int i = bagWrite; i < DefaultSlotCount; i++)
+            // Ghi trả các ô không hiển thị được ở làng (không được xóa đồ của người chơi)
+            foreach (var extra in overflowFromSession)
+            {
+                if (bagWrite >= session.Data.bagSlots.Count) session.Data.bagSlots.Add(new SessionItemSlot());
+                session.SetBagSlot(bagWrite++, extra.itemId, extra.displayName, extra.count);
+            }
+            for (int i = bagWrite; i < session.Data.bagSlots.Count; i++)
             {
                 session.SetBagSlot(i, "", "", 0);
             }

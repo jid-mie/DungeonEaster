@@ -138,6 +138,12 @@ namespace DungeonEater.TranHuuHau.Player
             if (Camera.main != null)
             {
                 PurgeConflictingAutoBuilderComponents();
+                var boundsFollow = Camera.main.GetComponent<NguyenVanHai.Common.CameraBoundsFollow2D>();
+                if (boundsFollow != null && boundsFollow.enabled)
+                {
+                    boundsFollow.SnapToTargetImmediate();
+                    return;
+                }
                 Camera.main.transform.position = new Vector3(transform.position.x, transform.position.y + cameraCenterOffsetY, -10f);
                 Camera.main.transform.rotation = Quaternion.identity;
             }
@@ -195,7 +201,8 @@ namespace DungeonEater.TranHuuHau.Player
             // Kiểm tra xem có giao diện nào đang mở không
             bool isUIActive = (VillageDialogueUI.Instance != null && VillageDialogueUI.Instance.IsOpen) ||
                               (VillageShopUI.Instance != null && VillageShopUI.Instance.IsOpen) ||
-                              (VillageInventoryUI.Instance != null && VillageInventoryUI.Instance.IsOpen);
+                              (VillageInventoryUI.Instance != null && VillageInventoryUI.Instance.IsOpen) ||
+                              (Upgrade.UpgradeWorkshopUI.Instance != null && Upgrade.UpgradeWorkshopUI.Instance.IsOpen);
 
             canMove = !isUIActive;
 
@@ -296,21 +303,22 @@ namespace DungeonEater.TranHuuHau.Player
                 PurgeConflictingAutoBuilderComponents();
             }
 
-            // 1. Camera theo sát nhân vật CHÍNH GIỮA màn hình:
-            // Sử dụng bộ lọc Exponential Decay mượt mà (1 - Exp(-sharpness * dt)),
-            // bộ lọc này hoàn toàn không có quán tính (momentum) và không có hiện tượng nảy (overshoot),
-            // triệt tiêu sạch 100% các rung lắc vật lý khi người chơi đâm vào tường/vật cản!
+            // 1. Nếu Main Camera đã gắn CameraBoundsFollow2D -> nhường 100% quyền điều khiển Camera để không bị đánh nhau ở mép map
             if (Camera.main != null)
             {
-                if (Camera.main.transform.parent != null)
+                var boundsFollow = Camera.main.GetComponent<NguyenVanHai.Common.CameraBoundsFollow2D>();
+                if (boundsFollow == null || !boundsFollow.enabled)
                 {
-                    Camera.main.transform.SetParent(null);
-                }
+                    if (Camera.main.transform.parent != null)
+                    {
+                        Camera.main.transform.SetParent(null);
+                    }
 
-                Vector3 targetPos = new Vector3(transform.position.x, transform.position.y + cameraCenterOffsetY, -10f);
-                float t = 1f - Mathf.Exp(-cameraFollowSharpness * Time.deltaTime);
-                Camera.main.transform.position = Vector3.Lerp(Camera.main.transform.position, targetPos, t);
-                Camera.main.transform.rotation = Quaternion.identity;
+                    Vector3 targetPos = new Vector3(transform.position.x, transform.position.y + cameraCenterOffsetY, -10f);
+                    float t = 1f - Mathf.Exp(-cameraFollowSharpness * Time.deltaTime);
+                    Camera.main.transform.position = Vector3.Lerp(Camera.main.transform.position, targetPos, t);
+                    Camera.main.transform.rotation = Quaternion.identity;
+                }
             }
 
             // 2. Không lật sprite bừa bãi vì animation clip đã có sẵn sprite vẽ đúng góc nhìn 4 hướng
@@ -323,7 +331,7 @@ namespace DungeonEater.TranHuuHau.Player
         private void TryInteractNearest()
         {
             // 1. Kiểm tra nhà Trưởng làng
-            var elderTrigger = FindObjectOfType<ElderHouseTrigger>();
+            var elderTrigger = ElderHouseTrigger.FindInRange();
             if (elderTrigger != null && elderTrigger.IsPlayerInRange)
             {
                 elderTrigger.Interact();

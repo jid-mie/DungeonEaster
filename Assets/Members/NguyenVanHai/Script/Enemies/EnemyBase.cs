@@ -51,15 +51,22 @@ namespace NguyenVanHai.Enemies
         protected bool isAttacking = false;
         protected bool isDead = false;
         protected bool isBoss = false;
-        protected bool roomDormant;
         protected Color baseTintColor = Color.white;
-        private float grenadeMovementUntil;
-        private float grenadeMovementScale = 1f;
 
         public bool IsAlive => !isDead && currentHealth > 0;
-        public bool IsDefeated => isDead;
+        public bool IsBoss => isBoss;
         public float HealthPercent => Mathf.Clamp01(currentHealth / maxHealth);
         public event Action<EnemyBase> OnDeath;
+
+        // Đóng băng do Lựu Đạn Băng (DungeonEater.Tavern.Combat.ThrowableItems): quái đứng im, không đuổi, không ra đòn mới.
+        private float frozenUntil = -1f;
+        private bool animPausedByFreeze;
+        public bool IsFrozen => Time.time < frozenUntil;
+        public void Freeze(float seconds)
+        {
+            if (isDead) return;
+            frozenUntil = Mathf.Max(frozenUntil, Time.time + seconds);
+        }
 
         protected virtual void Awake()
         {
@@ -158,14 +165,19 @@ namespace NguyenVanHai.Enemies
 
         protected virtual void Update()
         {
-            if (isDead || roomDormant) return;
+            if (isDead) return;
 
-            bool grenadeSlowing = Time.time < grenadeMovementUntil;
-            if (grenadeSlowing && grenadeMovementScale == 0f)
+            // Đang bị đóng băng: dừng AI và đứng hình animation; hết băng thì chạy lại animation
+            if (IsFrozen)
             {
                 if (rb != null) rb.velocity = Vector2.zero;
-                UpdateAnimator();
+                if (anim != null && anim.speed != 0f) { anim.speed = 0f; animPausedByFreeze = true; }
                 return;
+            }
+            if (animPausedByFreeze)
+            {
+                if (anim != null) anim.speed = 1f;
+                animPausedByFreeze = false;
             }
 
             if (targetPlayer == null || !targetPlayer.isActiveAndEnabled)
@@ -186,16 +198,7 @@ namespace NguyenVanHai.Enemies
             float dist = Vector2.Distance(transform.position, targetPlayer.transform.position);
 
             UpdateAI(dist);
-            if (grenadeSlowing && rb != null) rb.velocity *= grenadeMovementScale;
             UpdateAnimator();
-        }
-
-        public void ApplyGrenadeMovement(float scale, float duration)
-        {
-            if (!IsAlive || (Time.time < grenadeMovementUntil && scale > grenadeMovementScale)) return;
-            grenadeMovementScale = scale;
-            grenadeMovementUntil = Time.time + (isBoss && scale == 0f ? Mathf.Min(duration, 1f) : duration);
-            if (scale == 0f && rb != null) rb.velocity = Vector2.zero;
         }
 
         protected void FindPlayer()
@@ -204,14 +207,6 @@ namespace NguyenVanHai.Enemies
         }
 
         protected abstract void UpdateAI(float distanceToPlayer);
-
-        public void SetRoomDormant(bool dormant)
-        {
-            if (isDead) return;
-            roomDormant = dormant;
-            SetPhysicsLocked(dormant);
-            if (dormant) UpdateAnimator();
-        }
 
         /// <summary>
         /// Khóa/Mở vị trí vật lý Rigidbody2D:
@@ -317,10 +312,11 @@ namespace NguyenVanHai.Enemies
 
         public virtual void TakeDamage(float dmg, Vector2 knockback = default)
         {
-            if (isDead || roomDormant) return;
+            if (isDead) return;
 
             currentHealth -= dmg;
             if (flash != null) flash.Flash();
+            DungeonEater.Polish.GameJuice.EnemyHit(this, dmg, currentHealth <= 0);
 
             // Boss miễn nhiễm 100% với đẩy lùi (Knockback). Quái thường chỉ bị đẩy nhẹ khi không đang gồng chiêu.
             if (!isBoss && !isAttacking && knockback != Vector2.zero && rb != null)
@@ -366,6 +362,7 @@ namespace NguyenVanHai.Enemies
             if (flash != null) flash.IsWarningActive = false;
 
             SpawnLoot();
+            DungeonEater.Polish.GameJuice.EnemyDied(this);
 
             OnDeath?.Invoke(this);
 

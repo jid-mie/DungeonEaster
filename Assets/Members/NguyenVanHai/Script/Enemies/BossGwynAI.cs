@@ -363,8 +363,7 @@ namespace NguyenVanHai.Enemies
             float aimAngle   = Mathf.Atan2(throwDir.y, throwDir.x) * Mathf.Rad2Deg;
 
             // 1. Hiện đường cảnh báo đỏ dưới đất + thân Gwyn hóa ĐỎ RỰC
-            Vector2 spearStart = rb.position;
-            BossTelegraphVFX.SpawnLine(spearStart, throwDir, actualDist, throwLineWidth, throwTelegraphTime);
+            BossTelegraphVFX.SpawnLine(transform.position, throwDir, actualDist, throwLineWidth, throwTelegraphTime);
 
             SetPhysicsLocked(true);
             if (flash != null) { flash.StopFlashImmediate(); flash.IsWarningActive = true; }
@@ -394,10 +393,10 @@ namespace NguyenVanHai.Enemies
             if (flash != null) flash.IsWarningActive = false;
 
             // 2. Phóng kiếm bay dọc theo đường cảnh báo đỏ
+            Vector2 spearStart = transform.position;
             Vector2 spearEnd   = spearStart + throwDir * actualDist;
             float flyDuration  = Mathf.Max(0.18f, actualDist / Mathf.Max(1f, throwFlySpeed));
             float flyElapsed   = 0f;
-            float previousTravel = 0f;
             bool hasHit        = false;
 
             while (flyElapsed < flyDuration && IsAlive)
@@ -414,14 +413,12 @@ namespace NguyenVanHai.Enemies
 
                 if (!hasHit && targetPlayer != null)
                 {
-                    float traveled = Vector2.Dot(curPos - spearStart, throwDir);
-                    if (BossTelegraphVFX.ContainsSweptLinePoint(targetPlayer.transform.position, spearStart, throwDir,
-                        actualDist, throwLineWidth, previousTravel, traveled))
+                    float distToWeapon = Vector2.Distance(curPos, targetPlayer.transform.position);
+                    if (distToWeapon <= throwLineWidth * 0.75f)
                     {
                         hasHit = true;
                         targetPlayer.TakeDamage(throwDamage, throwDir);
                     }
-                    previousTravel = traveled;
                 }
                 yield return null;
             }
@@ -613,13 +610,11 @@ namespace NguyenVanHai.Enemies
             float actualDist = GetUnobstructedDistance(dashDir, dashDistance);
 
             // 1. Đường cảnh báo đỏ + Gwyn hóa ĐỎ RỰC
-            Vector2 attackOrigin = rb.position;
-            BossTelegraphVFX.SpawnLine(attackOrigin, dashDir, actualDist, dashWidth, dashTelegraphTime);
+            BossTelegraphVFX.SpawnLine(transform.position, dashDir, actualDist, dashWidth, dashTelegraphTime);
             yield return StartCoroutine(PlayRedWarningRoutine(dashTelegraphTime, 1.12f));
 
             // 2. Lao vút qua đường cảnh báo
-            float dashDuration = actualDist / Mathf.Max(1f, dashSpeed);
-            float previousTravel = 0f;
+            float dashDuration = Mathf.Max(0.15f, actualDist / Mathf.Max(1f, dashSpeed));
             float elapsed      = 0f;
             bool hasHit        = false;
 
@@ -630,23 +625,14 @@ namespace NguyenVanHai.Enemies
 
                 if (!hasHit && targetPlayer != null)
                 {
-                    float traveled = Vector2.Dot(rb.position - attackOrigin, dashDir);
-                    if (BossTelegraphVFX.ContainsSweptLinePoint(targetPlayer.transform.position, attackOrigin, dashDir,
-                        actualDist, dashWidth, previousTravel, traveled))
+                    float dist = Vector2.Distance(transform.position, targetPlayer.transform.position);
+                    if (dist <= dashWidth * 0.85f)
                     {
                         hasHit = true;
                         targetPlayer.TakeDamage(dashDamage, dashDir);
                     }
-                    previousTravel = traveled;
                 }
                 yield return null;
-            }
-
-            if (IsAlive && !hasHit && targetPlayer != null && BossTelegraphVFX.ContainsSweptLinePoint(
-                targetPlayer.transform.position, attackOrigin, dashDir, actualDist, dashWidth,
-                previousTravel, Vector2.Dot(rb.position - attackOrigin, dashDir)))
-            {
-                targetPlayer.TakeDamage(dashDamage, dashDir);
             }
 
             rb.velocity  = Vector2.zero;
@@ -840,7 +826,7 @@ namespace NguyenVanHai.Enemies
                 if (h.collider != null && !h.collider.isTrigger
                     && h.collider.gameObject != gameObject
                     && h.collider.GetComponent<HunterPlayer>() == null)
-                    return Mathf.Max(0f, h.distance - 0.7f);
+                    return Mathf.Max(1.8f, h.distance - 0.7f);
             }
             return maxDist;
         }

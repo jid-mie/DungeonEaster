@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -170,22 +169,32 @@ namespace NguyenVanHai.Dungeon
                     return;
                 }
 
-                StartCoroutine(TeleportPlayerTo(player, bossRoomSpawnPoint.position,
-                    "Ấn ký chính xác! Bạn đã tiến vào Phòng Boss Tầng 3!", new Color(1f, 0.55f, 0.35f)));
+                TeleportPlayerTo(player, bossRoomSpawnPoint.position);
+                DungeonBannerToast.FlashTeleport(new Color(1f, 0.55f, 0.35f, 0.78f), 0.32f);
+                DungeonBannerToast.Show("Ấn ký chính xác! Bạn đã tiến vào Phòng Boss Tầng 3!", new Color(1f, 0.65f, 0.35f, 1f), 3.0f);
             }
             else if (decoyTargets.TryGetValue(sourceKey, out var targetKey) && targetKey != null)
             {
-                StartCoroutine(TeleportPlayerTo(player, targetKey.GetArrivalPosition(),
-                    "Ấn ký dịch chuyển bạn sang một căn phòng khác!", new Color(0.55f, 0.85f, 1f)));
+                TeleportPlayerTo(player, targetKey.GetArrivalPosition());
+                DungeonBannerToast.FlashTeleport(new Color(0.55f, 0.85f, 1f, 0.72f), 0.26f);
+                DungeonBannerToast.Show("Ấn ký dịch chuyển bạn sang một căn phòng khác!", new Color(0.65f, 0.92f, 1f, 1f), 2.4f);
             }
         }
 
-        private IEnumerator TeleportPlayerTo(HunterPlayer player, Vector3 worldPos, string message, Color color)
+        private void TeleportPlayerTo(HunterPlayer player, Vector3 worldPos)
         {
             Vector3 finalPos = new Vector3(worldPos.x, worldPos.y, player.transform.position.z);
-            yield return player.TeleportTo(finalPos);
-            DungeonBannerToast.FlashTeleport(new Color(color.r, color.g, color.b, 0.35f), 0.12f);
-            DungeonBannerToast.Show(message, new Color(color.r, color.g, color.b, 1f), 3f);
+
+            var rb = player.GetComponent<Rigidbody2D>();
+            if (rb != null)
+            {
+                rb.velocity = Vector2.zero;
+                rb.position = new Vector2(finalPos.x, finalPos.y);
+            }
+
+            player.PlayTeleportAnimation();
+            player.transform.position = finalPos;
+            Physics2D.SyncTransforms();
         }
 
         private void OnDrawGizmosSelected()

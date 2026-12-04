@@ -6,9 +6,13 @@ namespace DungeonEater.Tavern
 {
     /// <summary>
     /// HUD quán: vàng + danh tiếng, đồng hồ ca phục vụ, danh sách order đang chờ, nhắc phím.
+    /// Khung máu/thể lực/vàng/danh tiếng dùng HudStatusPanel chung 3 scene; ca phục vụ và order đọc từ TavernShift,
+    /// số món đang có đọc từ PlayerInventory. Cập nhật bằng polling trong Update vì đồng hồ ca và thanh kiên nhẫn đổi mỗi frame;
+    /// HudStatusPanel.SetWallet tự bỏ qua khi số không đổi nên không tạo chuỗi thừa.
     /// </summary>
     public class TavernHUD : MonoBehaviour
     {
+        // Tối đa 8 dòng order hiển thị cùng lúc, khách chờ dư ra thì không hiện.
         private const int MaxOrderRows = 8;
 
         private HudStatusPanel status;
@@ -25,6 +29,7 @@ namespace DungeonEater.Tavern
             public Image barFill;
         }
 
+        /// <summary>Dựng HUD: khung trạng thái (trên trái), ca phục vụ (giữa trên), danh sách order (dưới khung trạng thái), nhắc phím (trên phải).</summary>
         public void Build(TavernUI owner)
         {
             var self = (RectTransform)transform;
@@ -58,6 +63,7 @@ namespace DungeonEater.Tavern
         {
             var row = new OrderRow();
             var rt = UIKit.Rect("Order" + index, parent);
+            // Mỗi dòng order cao 48 + cách 4 = 52, bắt đầu dưới tiêu đề (y = -40).
             UIKit.Place(rt, new Vector2(0f, 1f), new Vector2(12f, -40f - index * 52f), new Vector2(356f, 48f));
             row.go = rt.gameObject;
 
@@ -78,6 +84,7 @@ namespace DungeonEater.Tavern
             row.barFill.rectTransform.offsetMin = Vector2.zero;
             row.barFill.rectTransform.offsetMax = Vector2.zero;
 
+            // Dựng sẵn đủ dòng rồi ẩn; Update chỉ bật/tắt và đổi nội dung -> không Instantiate/Destroy mỗi frame.
             row.go.SetActive(false);
             return row;
         }
@@ -101,6 +108,7 @@ namespace DungeonEater.Tavern
                 return;
             }
 
+            // Làm tròn lên để không hiện 00:00 khi vẫn còn chút thời gian; hiển thị phút:giây.
             int seconds = Mathf.CeilToInt(shift.TimeLeft);
             shiftTitle.text = shift.IsRunning
                 ? $"CA PHỤC VỤ  {seconds / 60:00}:{seconds % 60:00}"
@@ -125,6 +133,7 @@ namespace DungeonEater.Tavern
                     // số trong ngoặc = số phần món này đang có trong hòm đồ
                     string haveColor = UIKit.Hex(have > 0 ? UIKit.Good : UIKit.Bad);
                     row.label.text = $"Bàn {c.Table.TableNumber} · {c.Order.DisplayName} <color=#{haveColor}>({have})</color>";
+                    // Thanh kiên nhẫn: > 50% xanh, > 25% vàng, còn lại đỏ (cùng ngưỡng với banner trong hòm đồ).
                     float r = c.PatienceRatio;
                     row.barFill.rectTransform.anchorMax = new Vector2(r, 1f);
                     row.barFill.color = r > 0.5f ? UIKit.Good : (r > 0.25f ? UIKit.Highlight : UIKit.Bad);
@@ -133,6 +142,7 @@ namespace DungeonEater.Tavern
             for (int i = shown; i < orderRows.Count; i++) orderRows[i].go.SetActive(false);
 
             ordersPanel.gameObject.SetActive(shown > 0);
+            // Panel co giãn theo số order: 46 cho tiêu đề + 52 mỗi dòng.
             ordersPanel.sizeDelta = new Vector2(ordersPanel.sizeDelta.x, 46f + shown * 52f);
         }
     }

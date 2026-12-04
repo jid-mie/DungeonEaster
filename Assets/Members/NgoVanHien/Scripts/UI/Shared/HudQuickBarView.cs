@@ -7,9 +7,12 @@ namespace DungeonEater.Tavern
     /// <summary>
     /// Thanh quick item giữa dưới màn hình dùng chung cho 3 scene. Chỉ lo phần hiển thị:
     /// mỗi scene tự đẩy dữ liệu ô (icon, số lượng) từ hòm đồ của mình qua SetSlot.
+    /// Không phụ thuộc kiểu hòm đồ của scene nên được dùng ở QuickBar (quán), VillageHUD (làng) và DungeonInventoryUI (dungeon).
+    /// Hiệu ứng (nháy khi bấm phím, viền vàng ô cần giao) tự chạy trong Update bằng Time.unscaledTime, scene chỉ cần bật cờ.
     /// </summary>
     public class HudQuickBarView : MonoBehaviour
     {
+        // Kích thước ô / thanh (đơn vị toạ độ thiết kế 1920x1080).
         public const float SlotSize = 76f;
         public const float SlotGap = 8f;
         public const float BottomMargin = 14f;
@@ -22,6 +25,7 @@ namespace DungeonEater.Tavern
 
         public int Count => views.Count;
 
+        /// <summary>Tạo thanh có count ô, neo giữa đáy màn hình.</summary>
         public static HudQuickBarView Create(Transform parent, int count)
         {
             var bar = UIKit.Panel(parent, "QuickBar", UIKit.Wood);
@@ -33,6 +37,7 @@ namespace DungeonEater.Tavern
 
         private void Build(int count)
         {
+            // Rộng = count ô + (count-1) khoảng cách + lề 14 mỗi bên.
             float width = count * SlotSize + Mathf.Max(0, count - 1) * SlotGap + 28f;
             UIKit.Place((RectTransform)transform, new Vector2(0.5f, 0f), new Vector2(0f, BottomMargin), new Vector2(width, BarHeight));
 
@@ -55,6 +60,7 @@ namespace DungeonEater.Tavern
             views[k].SetContent(icon, count, fallbackName);
         }
 
+        /// <summary>Xoá hiển thị ô k (về trống).</summary>
         public void ClearSlot(int k)
         {
             SetSlot(k, null, 0);
@@ -66,26 +72,40 @@ namespace DungeonEater.Tavern
             if (k >= 0 && k < wanted.Count) wanted[k] = on;
         }
 
+        // Ô đang được chọn để dùng bằng phím [R] (Dungeon: [Tab] đổi ô). -1 = không hiển thị ô chọn (vd ở Quán).
+        private int selected = -1;
+
+        /// <summary>Đánh dấu ô k là ô đang chọn (viền trắng cố định); -1 để tắt.</summary>
+        public void SetSelected(int k) => selected = k;
+
         /// <summary>Nháy sáng ô k khi người chơi bấm phím tương ứng.</summary>
         public void Flash(int k)
         {
+            // Nháy 0.25s tính theo thời gian thực.
             if (k >= 0 && k < flashUntil.Count) flashUntil[k] = Time.unscaledTime + 0.25f;
         }
 
         private void Update()
         {
+            // Alpha viền vàng dao động 0.65..1.0, chu kỳ 1s -> nhấp nháy mà không cần Animator.
             float pulse = 0.65f + 0.35f * Mathf.PingPong(Time.unscaledTime * 2f, 1f);
             for (int k = 0; k < views.Count; k++)
             {
                 bool flashing = Time.unscaledTime < flashUntil[k];
                 bool isWanted = wanted[k] && !empty[k];
-                views[k].SetHighlight(flashing || isWanted,
-                    flashing ? UIKit.Text : new Color(UIKit.Highlight.r, UIKit.Highlight.g, UIKit.Highlight.b, pulse));
+                // Nháy do bấm phím ưu tiên hơn viền vàng; ô trống thì khung mờ đi (alpha 0.55).
+                bool isSelected = k == selected;
+                // Thứ tự ưu tiên màu viền: nháy do bấm phím > ô đang chọn (trắng xanh) > viền vàng "khách đang gọi"
+                views[k].SetHighlight(flashing || isSelected || isWanted,
+                    flashing ? UIKit.Text
+                    : isSelected ? new Color(0.75f, 0.95f, 1f, 0.95f)
+                    : new Color(UIKit.Highlight.r, UIKit.Highlight.g, UIKit.Highlight.b, pulse));
                 views[k].SetFrameColor(UIKit.WoodLight, empty[k] ? 0.55f : 1f);
             }
         }
     }
 
+    // HudSlotView là class C# thường (không phải MonoBehaviour): chỉ gom tham chiếu Image/Text của 1 ô, không cần Update riêng.
     /// <summary>1 ô vật phẩm (khung, viền sáng, icon, số lượng, nhãn phím) dùng chung cho quick bar và hòm đồ.</summary>
     public class HudSlotView
     {
@@ -95,12 +115,15 @@ namespace DungeonEater.Tavern
         public Text count;
         public Text fallback;
 
+        /// <summary>Dựng 1 ô theo thứ tự vẽ: viền sáng (nằm dưới, to hơn ô) -> khung -> icon -> tên dự phòng -> số lượng -> nhãn phím.
+        /// onClick null = ô chỉ hiển thị, không nhận click.</summary>
         public static HudSlotView Create(RectTransform rt, Color frameColor, string keyLabel, float highlightPad, float iconPad,
             int countFontSize, System.Action onClick)
         {
             var view = new HudSlotView();
 
             view.highlight = UIKit.Panel(rt, "Highlight", UIKit.Highlight);
+            // Lề âm: viền sáng tràn ra ngoài khung highlightPad px, lộ ra như một đường viền.
             UIKit.Stretch(view.highlight.rectTransform, -highlightPad, -highlightPad, -highlightPad, -highlightPad);
             view.highlight.raycastTarget = false;
             view.highlight.enabled = false;
@@ -135,6 +158,7 @@ namespace DungeonEater.Tavern
             return view;
         }
 
+        /// <summary>Đổi nội dung ô: trống thì ẩn icon và số; có vật phẩm nhưng thiếu sprite thì hiện tên thay icon.</summary>
         public void SetContent(Sprite sprite, int amount, string fallbackName)
         {
             bool isEmpty = amount <= 0;
@@ -155,6 +179,7 @@ namespace DungeonEater.Tavern
             frame.color = new Color(color.r, color.g, color.b, alpha);
         }
 
+        /// <summary>Làm mờ icon (alpha 0.35) cho vật phẩm không dùng được trong ngữ cảnh hiện tại.</summary>
         public void SetDimmed(bool dimmed)
         {
             icon.color = dimmed ? new Color(1f, 1f, 1f, 0.35f) : Color.white;

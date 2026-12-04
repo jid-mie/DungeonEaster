@@ -206,28 +206,21 @@ namespace NguyenMinhHiep.Data
 
         private static string LoadJsonText()
         {
-            // 1. Ưu tiên đọc trực tiếp từ thư mục Data của NguyenMinhHiep để dễ chỉnh sửa JSON
-            string directPath = Path.Combine(Application.dataPath, "Members/NguyenMinhHiep/Data/items_catalog.json");
+            // 1. Ưu tiên đọc trực tiếp từ nguồn duy nhất trong NguyenMinhHiep/Resources/Data để sửa JSON ăn ngay trong Editor
+            string directPath = Path.Combine(Application.dataPath, "Members/NguyenMinhHiep/Resources/Data/items_catalog.json");
             if (File.Exists(directPath))
             {
                 return File.ReadAllText(directPath);
             }
 
-            // 2. Đọc từ Resources/Data/items_catalog
+            // 2. Fallback khi đóng gói Build: đọc từ Resources/Data/items_catalog
             var textAsset = Resources.Load<TextAsset>("Data/items_catalog");
             if (textAsset != null && !string.IsNullOrEmpty(textAsset.text))
             {
                 return textAsset.text;
             }
 
-            // 3. Đọc từ đường dẫn Resources trong thư mục NguyenMinhHiep
-            string resPath = Path.Combine(Application.dataPath, "Members/NguyenMinhHiep/Resources/Data/items_catalog.json");
-            if (File.Exists(resPath))
-            {
-                return File.ReadAllText(resPath);
-            }
-
-            Debug.LogWarning("[GameItemDatabase] Không tìm thấy file items_catalog.json trên ổ đĩa!");
+            Debug.LogWarning("[GameItemDatabase] Không tìm thấy file items_catalog.json!");
             return null;
         }
 

@@ -6,6 +6,7 @@ using DungeonEater.Shared;
 using DungeonEater.Tavern;
 using DungeonEater.TranHuuHau.Data;
 using DungeonEater.TranHuuHau.Inventory;
+using DungeonEater.TranHuuHau.Upgrade;
 
 namespace DungeonEater.TranHuuHau.UI
 {
@@ -64,7 +65,9 @@ namespace DungeonEater.TranHuuHau.UI
             public VillageItemData item;
             public Image iconImg;
             public Text iconFallback;
+            public Text descLbl;
             public Button buyButton;
+            public Text buyButtonText;
         }
 
         private void Awake()
@@ -304,15 +307,17 @@ namespace DungeonEater.TranHuuHau.UI
 
                 // Nút MUA chuẩn UIKit (không bị nhân đôi màu)
                 var captured = item;
-                var buyBtn = UIKit.Button(rowImg.transform, "BuyBtn", "MUA", 18, UIKit.ButtonGreen, () => BuyItem(captured));
-                UIKit.Place((RectTransform)buyBtn.transform, new Vector2(1f, 0f), new Vector2(-14f, 12f), new Vector2(106f, 40f));
+                var buyBtn = UIKit.Button(rowImg.transform, "BuyBtn", "MUA", 18, UIKit.ButtonGreen, () => BuyItem(captured), out var buyBtnTxt);
+                UIKit.Place((RectTransform)buyBtn.transform, new Vector2(1f, 0f), new Vector2(-14f, 12f), new Vector2(118f, 40f));
 
                 shopRows.Add(new ShopRowView
                 {
                     item = item,
                     iconImg = iconImg,
                     iconFallback = iconFb,
-                    buyButton = buyBtn
+                    descLbl = descLbl,
+                    buyButton = buyBtn,
+                    buyButtonText = buyBtnTxt
                 });
             }
 
@@ -458,6 +463,12 @@ namespace DungeonEater.TranHuuHau.UI
             var inv = VillageInventory.Instance;
             if (wallet == null || inv == null || item == null) return;
 
+            if (item.requiredBossFloor > 0 && !UpgradeSystem.IsFloorCleared(item.requiredBossFloor))
+            {
+                ShowToast($"Chưa mở bán! Cần hạ Boss Tầng {item.requiredBossFloor} để mở khóa {item.displayName}.", UIKit.Bad);
+                return;
+            }
+
             if (wallet.Gold < item.buyPrice)
             {
                 ShowToast($"Không đủ vàng! Cần {UIKit.FormatNumber(item.buyPrice)} vàng (hiện có {UIKit.FormatNumber(wallet.Gold)}).", UIKit.Bad);
@@ -562,12 +573,25 @@ namespace DungeonEater.TranHuuHau.UI
                     r.iconFallback.text = r.item.icon == null ? r.item.displayName : "";
                 }
 
+                bool isUnlocked = r.item.requiredBossFloor <= 0 || UpgradeSystem.IsFloorCleared(r.item.requiredBossFloor);
+
+                if (r.descLbl != null)
+                {
+                    r.descLbl.text = isUnlocked
+                        ? r.item.description
+                        : $"<color=#{UIKit.Hex(UIKit.Bad)}>Chưa mở bán — Cần hạ Boss Tầng {r.item.requiredBossFloor}</color>";
+                }
+
                 if (r.buyButton != null)
                 {
-                    bool canBuy = wallet != null && inv != null
+                    bool canBuy = isUnlocked && wallet != null && inv != null
                         && wallet.Gold >= r.item.buyPrice
                         && inv.CanAddItem(r.item, 1);
                     r.buyButton.interactable = canBuy;
+                    if (r.buyButtonText != null)
+                    {
+                        r.buyButtonText.text = isUnlocked ? "MUA" : $"KHÓA (T{r.item.requiredBossFloor})";
+                    }
                 }
             }
         }

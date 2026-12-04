@@ -4,6 +4,7 @@ using DungeonEater.Shared;
 using DungeonEater.Tavern;
 using DungeonEater.TranHuuHau.Inventory;
 using DungeonEater.TranHuuHau.NPC;
+using DungeonEater.TranHuuHau.Upgrade;
 
 namespace DungeonEater.TranHuuHau.UI
 {
@@ -105,12 +106,12 @@ namespace DungeonEater.TranHuuHau.UI
 
             // 2. Góc trên phải: Nhắc phím tắt + 2 nút Hành trang / Tiệm Trưởng Làng
             var hint = UIKit.Label(hudRoot, "Hint",
-                "<b>[WASD]</b> Di chuyển   <b>[E]</b> Tương tác   <b>[I]</b> Hòm đồ   <b>[Esc]</b> Đóng",
+                "<b>[WASD]</b> Di chuyển   <b>[E]</b> Tương tác   <b>[I]</b> Hòm đồ   <b>[M]</b> Bản đồ   <b>[Esc]</b> Đóng",
                 19, UIKit.Text, TextAnchor.UpperRight);
-            UIKit.Place(hint.rectTransform, new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(640f, 28f));
+            UIKit.Place(hint.rectTransform, new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(900f, 28f));
 
             var actionPanel = UIKit.Panel(hudRoot, "TopRightActions", UIKit.Wood);
-            UIKit.Place(actionPanel.rectTransform, new Vector2(1f, 1f), new Vector2(-24f, -60f), new Vector2(410f, 64f));
+            UIKit.Place(actionPanel.rectTransform, new Vector2(1f, 1f), new Vector2(-24f, -60f), new Vector2(412f, 64f));
 
             var invBtn = UIKit.Button(actionPanel.transform, "InventoryBtn", "HÀNH TRANG [I]", 18, UIKit.ButtonBrown, () =>
             {
@@ -137,6 +138,9 @@ namespace DungeonEater.TranHuuHau.UI
             interactPromptText = UIKit.Label(interactPromptBox, "PromptText", "[E] Nói chuyện", 21, UIKit.Highlight, TextAnchor.MiddleCenter, FontStyle.Bold);
             UIKit.Stretch(interactPromptText.rectTransform, 14, 4, 14, 4);
             interactPromptBox.gameObject.SetActive(false);
+
+            // 5. Góc trên phải, dưới 2 nút: Bản đồ nhỏ của làng ([M] để phóng to)
+            VillageMinimap.Create(hudRoot);
         }
 
         private void Update()
@@ -150,13 +154,14 @@ namespace DungeonEater.TranHuuHau.UI
 
             if ((VillageShopUI.Instance != null && VillageShopUI.Instance.IsOpen) ||
                 (VillageDialogueUI.Instance != null && VillageDialogueUI.Instance.IsOpen) ||
-                (VillageInventoryUI.Instance != null && VillageInventoryUI.Instance.IsOpen))
+                (VillageInventoryUI.Instance != null && VillageInventoryUI.Instance.IsOpen) ||
+                (UpgradeWorkshopUI.Instance != null && UpgradeWorkshopUI.Instance.IsOpen))
             {
                 interactPromptBox.gameObject.SetActive(false);
                 return;
             }
 
-            var elderTrigger = FindObjectOfType<ElderHouseTrigger>();
+            var elderTrigger = ElderHouseTrigger.FindInRange();
             if (elderTrigger != null && elderTrigger.IsPlayerInRange)
             {
                 interactPromptText.text = $"<b>[E]</b> {elderTrigger.PromptText}";

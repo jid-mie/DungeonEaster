@@ -12,9 +12,9 @@ namespace DungeonEater.TranHuuHau.Inventory
     {
         public static VillageWallet Instance { get; private set; }
 
-        [Header("Mock Values theo yêu cầu")]
-        [SerializeField] private int initialGold = 10000;
-        [SerializeField] private int initialReputation = 1000;
+        [Header("Khởi tạo New Game (Trắng tinh)")]
+        [SerializeField] private int initialGold = 0;
+        [SerializeField] private int initialReputation = 0;
 
         private int gold;
         private int reputation;

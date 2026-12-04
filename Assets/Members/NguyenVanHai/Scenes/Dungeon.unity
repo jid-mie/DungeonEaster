@@ -288,6 +288,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -521,6 +522,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -663,6 +665,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -973,6 +976,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -1226,6 +1230,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -1476,6 +1481,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -1776,6 +1782,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &18703557
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2057,6 +2067,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -2290,6 +2301,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -2540,6 +2552,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -3119,6 +3132,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -3338,6 +3352,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -3591,6 +3606,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -3830,6 +3846,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -4166,6 +4183,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -4399,6 +4417,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -5021,6 +5040,7 @@ MonoBehaviour:
   - {fileID: 586699870}
   - {fileID: 348272116}
   - {fileID: 916426671}
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -5676,6 +5696,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &79171768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5898,6 +5922,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -6291,6 +6316,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &84644069
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6527,6 +6556,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -6699,6 +6729,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &86282741
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7106,6 +7140,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -7240,6 +7275,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -7467,6 +7503,7 @@ MonoBehaviour:
   - {fileID: 1422815748}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -36658,6 +36695,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -36908,6 +36946,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -37214,6 +37253,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -37467,6 +37507,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -37788,6 +37829,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -38112,6 +38154,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -38351,6 +38394,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -38483,6 +38527,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &141138470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38612,6 +38660,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &150648514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38997,6 +39049,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -39092,7 +39145,6 @@ GameObject:
   - component: {fileID: 161288919}
   - component: {fileID: 161288921}
   - component: {fileID: 161288920}
-  - component: {fileID: 750510003}
   m_Layer: 0
   m_Name: Spawnpoint
   m_TagString: Untagged
@@ -39357,6 +39409,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -39739,6 +39792,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -39917,6 +39971,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &168994093
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40219,6 +40277,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &173139889
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40455,6 +40517,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -40694,6 +40757,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -40927,6 +40991,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -41053,6 +41118,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &196655888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41184,6 +41253,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -41639,6 +41709,8 @@ GameObject:
   - component: {fileID: 223598605}
   - component: {fileID: 223598607}
   - component: {fileID: 223598606}
+  - component: {fileID: 223598609}
+  - component: {fileID: 223598608}
   m_Layer: 8
   m_Name: lavaboss
   m_TagString: Untagged
@@ -48710,6 +48782,71 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!19719996 &223598608
+TilemapCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 223598604}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_MaximumTileChangeCount: 1000
+  m_ExtrusionFactor: 0
+  m_UseDelaunayMesh: 0
+--- !u!114 &223598609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 223598604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7e0d32e6eed0934bb3011831b0ffa8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  type: 2
+  retractedSprite: {fileID: 0}
+  warningSprite: {fileID: 0}
+  activeSprite: {fileID: 0}
+  popUpAnimationFrames: []
+  animFrameRate: 0.06
+  spikeDamage: 15
+  spikeCycleTime: 2.5
+  spikeActiveTime: 1
+  standingTickInterval: 0.4
+  poisonDamagePerTick: 5
+  poisonTickInterval: 1.5
+  slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!1 &227025024
 GameObject:
   m_ObjectHideFlags: 0
@@ -48785,6 +48922,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -49002,6 +49140,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &227757111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49238,6 +49380,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -49477,6 +49620,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -49666,6 +49810,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &249120575
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49748,7 +49896,7 @@ GameObject:
   - component: {fileID: 249213324}
   - component: {fileID: 249213323}
   - component: {fileID: 249213322}
-  - component: {fileID: 750510014}
+  - component: {fileID: 249213325}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0
   m_TagString: Untagged
@@ -49886,6 +50034,47 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &249213325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 249213320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348b7c1c8698a4646b33e1cdac37e1a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  contentType: 1
+  chestId: chest_lore_07
+  recipeId: recipe_mushroom_soup
+  recipeDisplayName: "X\xFAp N\u1EA5m D\u1EA1 Quang"
+  recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  loreTitle: "L\u1EDDi Kh\u1EAFc Tr\u01B0\u1EDBc Ngai V\xE0ng Gwyn"
+  loreBody: "N\u1EBFu ng\u01B0\u01A1i \u0111\u1ECDc \u0111\u01B0\u1EE3c nh\u1EEFng
+    d\xF2ng n\xE0y, ngh\u0129a l\xE0 ng\u01B0\u01A1i \u0111\xE3 bi\u1EBFt m\xECnh
+    l\xE0 ai.\r\n\r\nNg\u01B0\u01A1i v\xE0 H\u1EA7m Ng\u1EE5c n\xE0y \u0111\u1EC1u
+    g\u1EAFn li\u1EC1n v\u1EDBi sinh m\u1EC7nh c\u1EE7a Gwyn. Khi l\u01B0\u1EE1i
+    ki\u1EBFm c\u1EE7a ng\u01B0\u01A1i h\u1EA1 g\u1EE5c v\u1ECB Th\u1EA7n S\xE1ng
+    T\u1EA1o, tr\u01B0\u1EDBc m\u1EB7t ng\u01B0\u01A1i ch\u1EC9 c\xF2n hai con \u0111\u01B0\u1EDDng:\r\n\r\n\u2022
+    TI\xCAU DI\u1EC6T GWYN: H\u1EA7m ng\u1EE5c s\u1EE5p \u0111\u1ED5, \xE1m kh\xED
+    tan bi\u1EBFn, tr\u1EA3 l\u1EA1i s\u1EF1 s\u1ED1ng cho Londo... nh\u01B0ng ng\u01B0\u01A1i
+    \u2014 t\u1EA1o v\u1EADt c\u1EE7a h\u1EAFn \u2014 c\u0169ng s\u1EBD tan bi\u1EBFn
+    v\u0129nh vi\u1EC5n theo h\u1EAFn.\r\n\r\n\u2022 PHONG \u1EA4N GWYN: Ng\u01B0\u01A1i
+    v\xE0 H\u1EA7m Ng\u1EE5c s\u1EBD ti\u1EBFp t\u1EE5c t\u1ED3n t\u1EA1i. Ng\u01B0\u01A1i
+    c\xF3 th\u1EC3 tr\u1EDF v\u1EC1 c\u0103n qu\xE1n nh\u1ECF, ti\u1EBFp t\u1EE5c
+    n\u1EA5u nh\u1EEFng m\xF3n ngon t\u1EEB ch\xEDnh n\u1ED7i \u0111au c\u1EE7a ng\xF4i
+    l\xE0ng, v\xE0 \u0111\u1EC3 d\xE2n l\xE0ng Londo m\xE3i m\xE3i tin r\u1EB1ng:
+    \"Ng\u01B0\u01A1i ch\xEDnh l\xE0 v\u1ECB c\u1EE9u tinh.\""
+  openAnimationFrames: []
+  closeAnimationFrames: []
+  animationFps: 10
+  normalizeFrameSize: 1
+  closedSprite: {fileID: 0}
+  openedSprite: {fileID: 0}
+  interactRadius: 1.5
+  interactKey: 102
 --- !u!1 &249975401
 GameObject:
   m_ObjectHideFlags: 0
@@ -50100,6 +50289,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -50278,6 +50468,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &262845683
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50348,6 +50542,83 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &271721313
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 271721314}
+  - component: {fileID: 271721315}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &271721314
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 271721313}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1, y: -22.49, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 640542418}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &271721315
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 271721313}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.5621152, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 5.067668, y: 1}
+  m_EdgeRadius: 0
 --- !u!1 &271959701
 GameObject:
   m_ObjectHideFlags: 0
@@ -50408,6 +50679,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &271959704
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50567,6 +50842,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   walkSprites:
   - {fileID: -1904840920, guid: 50176dacd72a0be4ab0a29ea1db7fb71, type: 3}
@@ -50748,11 +51024,11 @@ Transform:
   m_GameObject: {fileID: 272992826}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.55, y: 83.772316, z: 0}
+  m_LocalPosition: {x: -1.1714408, y: 50.284275, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1861357464}
+  m_Father: {fileID: 2092642724}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &281351599
 GameObject:
@@ -51177,6 +51453,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -51309,6 +51586,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &294370153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51545,6 +51826,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -51722,6 +52004,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -51961,6 +52244,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -52198,6 +52482,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &310682116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52373,6 +52661,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &312502432
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52487,6 +52779,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   weaponTransform: {fileID: 1113068073}
   partnerKnight: {fileID: 388603349}
@@ -52820,6 +53113,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -52968,6 +53262,7 @@ GameObject:
   - component: {fileID: 343747418}
   - component: {fileID: 343747417}
   - component: {fileID: 343747416}
+  - component: {fileID: 343747419}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -53043,12 +53338,66 @@ Transform:
   m_GameObject: {fileID: 343747415}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: 3.44, y: 63.5, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1959094103}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &343747419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343747415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b701ca7593dc26a4db86bf5b5a4b9ed4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 1959094103}
+  smoothTime: 0.12
+  forceBlackBackground: 1
+  boundsMode: 2
+  singleMap:
+    enabled: 1
+    minX: -10
+    maxX: 10
+    minY: -10
+    maxY: 10
+  startingFloor: 1
+  autoSwitchFloorByPosition: 0
+  floor1:
+    enabled: 1
+    minX: -42
+    maxX: 50.8
+    minY: -25.9
+    maxY: 53.6
+  floor2:
+    enabled: 1
+    minX: -38.2
+    maxX: 53.7
+    minY: -2.2
+    maxY: 90.6
+  floor3:
+    enabled: 1
+    minX: -36.2
+    maxX: 44
+    minY: -30.6
+    maxY: 82.7
+  floor4:
+    enabled: 1
+    minX: -50.3
+    maxX: 75.8
+    minY: -16.5
+    maxY: 87.6
+  floor5:
+    enabled: 1
+    minX: -2.24
+    maxX: 3.44
+    minY: -3.9
+    maxY: 69.6
 --- !u!1 &346722710
 GameObject:
   m_ObjectHideFlags: 0
@@ -73505,6 +73854,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -73651,6 +74001,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &350963620
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73781,6 +74135,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &354610631
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74635,6 +74993,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -74919,6 +75278,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -75061,6 +75421,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -75403,6 +75764,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -75606,6 +75968,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &368201748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -75828,6 +76194,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &381215970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -101734,6 +102104,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   weaponTransform: {fileID: 870904718}
   partnerKnight: {fileID: 323305667}
@@ -102055,6 +102426,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -102189,6 +102561,7 @@ MonoBehaviour:
   - {fileID: 553352872}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -102312,6 +102685,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -102636,6 +103010,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -102855,6 +103230,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -103267,6 +103643,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -103502,6 +103879,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &416003316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103724,6 +104105,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -103977,6 +104359,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -104227,6 +104610,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -104372,6 +104756,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -104655,6 +105040,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &436473747
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104830,6 +105219,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &441775987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -105239,6 +105632,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -105824,6 +106218,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -106355,6 +106750,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -106503,6 +106899,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -106756,6 +107153,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -107181,6 +107579,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &473388786
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107480,6 +107882,8 @@ GameObject:
   - component: {fileID: 474878430}
   - component: {fileID: 474878432}
   - component: {fileID: 474878431}
+  - component: {fileID: 474878434}
+  - component: {fileID: 474878433}
   m_Layer: 8
   m_Name: lava
   m_TagString: Untagged
@@ -111329,6 +111733,71 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!19719996 &474878433
+TilemapCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 474878429}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_MaximumTileChangeCount: 1000
+  m_ExtrusionFactor: 0
+  m_UseDelaunayMesh: 0
+--- !u!114 &474878434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 474878429}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7e0d32e6eed0934bb3011831b0ffa8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  type: 2
+  retractedSprite: {fileID: 0}
+  warningSprite: {fileID: 0}
+  activeSprite: {fileID: 0}
+  popUpAnimationFrames: []
+  animFrameRate: 0.06
+  spikeDamage: 15
+  spikeCycleTime: 2.5
+  spikeActiveTime: 1
+  standingTickInterval: 0.4
+  poisonDamagePerTick: 5
+  poisonTickInterval: 1.5
+  slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!1 &477395910
 GameObject:
   m_ObjectHideFlags: 0
@@ -111389,6 +111858,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &477395913
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111554,6 +112027,7 @@ MonoBehaviour:
   - {fileID: 52711695}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -111707,6 +112181,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &477935678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111788,7 +112266,6 @@ GameObject:
   - component: {fileID: 486294214}
   - component: {fileID: 486294216}
   - component: {fileID: 486294215}
-  - component: {fileID: 750510005}
   m_Layer: 0
   m_Name: Spawnpoint
   m_TagString: Untagged
@@ -112212,6 +112689,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -112370,6 +112848,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &497005816
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112719,6 +113201,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -112957,6 +113440,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &506230440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113132,6 +113619,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &507829094
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113479,6 +113970,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &517585033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113666,6 +114161,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &535161720
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113841,6 +114340,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &535172389
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -114108,6 +114611,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -114358,6 +114862,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -114516,6 +115021,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &543957998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -114691,6 +115200,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &544895846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115073,6 +115586,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -115590,6 +116104,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -115790,6 +116305,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &567359785
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -116071,6 +116590,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -116219,6 +116739,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -116543,6 +117064,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -116721,6 +117243,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &578876650
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -116842,6 +117368,7 @@ MonoBehaviour:
   - {fileID: 726431640}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -116965,6 +117492,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -117189,6 +117717,7 @@ MonoBehaviour:
   - {fileID: 776487184}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -117403,6 +117932,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -117530,6 +118060,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &591578927
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -117857,6 +118391,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -118093,6 +118628,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -118479,6 +119015,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -118878,6 +119415,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -120048,6 +120586,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -120565,6 +121104,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &627215645
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121265,6 +121808,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -121413,6 +121957,7 @@ MonoBehaviour:
   - {fileID: 503891192}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -121520,6 +122065,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &640188683
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121868,6 +122417,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &640400720
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121979,6 +122532,7 @@ Transform:
   - {fileID: 719607678}
   - {fileID: 1966644535}
   - {fileID: 1067989486}
+  - {fileID: 271721314}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &640542419
@@ -122170,6 +122724,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -122359,6 +122914,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &652360781
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122581,6 +123140,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -122845,6 +123405,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -123084,6 +123645,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -123323,6 +123885,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -123562,6 +124125,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -123706,6 +124270,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &667234154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123987,6 +124555,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -124165,6 +124734,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &670602953
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124401,6 +124974,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -124626,6 +125200,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -124879,6 +125454,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -125038,6 +125614,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -125379,6 +125956,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -125598,6 +126176,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -125851,6 +126430,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -126084,6 +126664,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -126317,6 +126898,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -126556,6 +127138,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -126944,6 +127527,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -127194,6 +127778,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -127427,6 +128012,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -127616,6 +128202,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &718288139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -127852,6 +128442,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -127930,7 +128521,6 @@ GameObject:
   - component: {fileID: 719607678}
   - component: {fileID: 719607680}
   - component: {fileID: 719607679}
-  - component: {fileID: 750510004}
   m_Layer: 0
   m_Name: Spawnpoint
   m_TagString: Untagged
@@ -128134,6 +128724,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &719675171
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -128419,6 +129013,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -128788,6 +129383,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &729237979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129151,6 +129750,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -129475,6 +130075,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -129708,6 +130309,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -129832,6 +130434,7 @@ MonoBehaviour:
   - {fileID: 933345021}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -129939,6 +130542,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &741039378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130175,6 +130782,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -130437,6 +131045,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -130583,6 +131192,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &760318940
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130712,6 +131325,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &760638847
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130948,6 +131565,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -131181,6 +131799,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -131308,6 +131927,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &765683324
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -131765,6 +132388,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -131913,6 +132537,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -132430,6 +133055,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -132771,6 +133397,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -133035,6 +133662,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -133447,6 +134075,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -133592,6 +134221,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -133845,6 +134475,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -134186,6 +134817,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -134302,6 +134934,7 @@ MonoBehaviour:
   - {fileID: 788765878}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -134689,6 +135322,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -134917,7 +135551,7 @@ GameObject:
   - component: {fileID: 804394500}
   - component: {fileID: 804394499}
   - component: {fileID: 804394498}
-  - component: {fileID: 750510011}
+  - component: {fileID: 804394501}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0 (2)
   m_TagString: Untagged
@@ -135055,6 +135689,45 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &804394501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804394496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348b7c1c8698a4646b33e1cdac37e1a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  contentType: 1
+  chestId: chest_lore_04
+  recipeId: recipe_mushroom_soup
+  recipeDisplayName: "X\xFAp N\u1EA5m D\u1EA1 Quang"
+  recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  loreTitle: "Bia \u0110\xE1 N\u1EE9t V\u1EE1 \u2014 Chi\u1EBFc V\xF2i H\xFAt Sinh
+    Kh\xED"
+  loreBody: "(Nh\u1EEFng d\xF2ng ch\u1EEF c\u1ED5 \u0111\u01B0\u1EE3c kh\u1EAFc s\xE2u
+    d\u01B0\u1EDBi ch\xE2n g\xE3 Ng\u01B0\u1EDDi \u0110\xE1 Kh\u1ED5ng L\u1ED3)\r\n\r\n\"H\u1EA7m
+    ng\u1EE5c n\xE0y kh\xF4ng ph\u1EA3i tai \u01B0\u01A1ng ng\u1EABu nhi\xEAn. N\xF3
+    l\xE0 m\u1ED9t c\xE1i mi\u1EC7ng kh\u1ED5ng l\u1ED3.\"\r\n\r\n\xC1m kh\xED tr\xE0n
+    ra ph\u1EE7 l\u1EA5y Londo th\u1EF1c ch\u1EA5t l\xE0 v\xF4 s\u1ED1 r\u1EC5 v\xF4
+    h\xECnh c\u1EAFm th\u1EB3ng v\xE0o \u0111\u1EA5t m\u1EB9, h\xFAt c\u1EA1n t\u1EEBng
+    gi\u1ECDt sinh kh\xED c\u1EE7a ru\u1ED9ng \u0111\u1ED3ng, c\xE2y tr\xE1i v\xE0
+    s\u1EF1 tr\xF9 ph\xFA c\u1EE7a ng\xF4i l\xE0ng, r\u1ED3i d\u1EABn to\xE0n b\u1ED9
+    xu\u1ED1ng \u0111\xE1y s\xE2u nh\u1EA5t c\u1EE7a t\u1EA7ng th\u1EE9 n\u0103m.\r\n\r\nT\u1EA5t
+    c\u1EA3 sinh m\u1EC7nh b\u1ECB \u0111\xE1nh c\u1EAFp kia ch\u1EC9 \u0111\u1EC3
+    nu\xF4i d\u01B0\u1EE1ng cho m\u1ED9t nghi th\u1EE9c duy nh\u1EA5t: Nghi th\u1EE9c
+    S\xE1ng T\u1EA1o."
+  openAnimationFrames: []
+  closeAnimationFrames: []
+  animationFps: 10
+  normalizeFrameSize: 1
+  closedSprite: {fileID: 0}
+  openedSprite: {fileID: 0}
+  interactRadius: 1.5
+  interactKey: 102
 --- !u!1 &808065059
 GameObject:
   m_ObjectHideFlags: 0
@@ -135066,7 +135739,6 @@ GameObject:
   - component: {fileID: 808065060}
   - component: {fileID: 808065062}
   - component: {fileID: 808065061}
-  - component: {fileID: 750510002}
   m_Layer: 0
   m_Name: Spawnpoint
   m_TagString: Untagged
@@ -135282,6 +135954,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &813709548
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135457,6 +136133,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &814068401
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135631,6 +136311,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &814190317
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135867,6 +136551,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -136276,6 +136961,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -136438,6 +137124,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -136671,6 +137358,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -137012,6 +137700,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -137231,6 +137920,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -137393,6 +138083,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -137563,6 +138254,7 @@ GameObject:
   - component: {fileID: 840943882}
   - component: {fileID: 840943881}
   - component: {fileID: 840943880}
+  - component: {fileID: 840943883}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0
   m_TagString: Untagged
@@ -137700,6 +138392,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &840943883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 840943878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348b7c1c8698a4646b33e1cdac37e1a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  contentType: 1
+  chestId: chest_lore_01
+  recipeId: recipe_mushroom_soup
+  recipeDisplayName: "X\xFAp N\u1EA5m D\u1EA1 Quang"
+  recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  loreTitle: "Ghi Ch\xE9p Th\u01B0\u01A1ng Nh\xE2n \u2014 Londo Ng\xE0y C\u0169"
+  loreBody: "Ng\xE0y 14, m\xF9a thu n\u0103m c\u0169.\r\n\r\n\u0110\u01B0\u1EDDng
+    v\xE0o Londo hi\u1EC3m tr\u1EDF \u0111\u1EBFn m\u1EE9c g\xE3y c\u1EA3 tr\u1EE5c
+    xe ng\u1EF1a, nh\u01B0ng h\u1EC5 v\u01B0\u1EE3t qua d\xE3y n\xFAi cao \u1EA5y,
+    ta lu\xF4n \u0111\u01B0\u1EE3c ch\xE0o \u0111\xF3n b\u1EDFi m\xF9i l\xFAa ch\xEDn
+    v\xE0 hoa tr\xE1i tr\u0129u c\xE0nh.\r\n\r\nNg\xF4i l\xE0ng nh\u1ECF b\xE9, t\xE1ch
+    bi\u1EC7t h\u1EB3n v\u1EDBi th\u1EBF gi\u1EDBi b\xEAn ngo\xE0i, ch\u1EB3ng gi\xE0u
+    c\xF3 g\xEC nh\u01B0ng ai n\u1EA5y \u0111\u1EC1u no \u0111\u1EE7. L\xE3o Godwin
+    c\u1EE9 c\u01B0\u1EDDi b\u1EA3o: \"\u0110\u1EA5t Londo hi\u1EC1n l\u1EAFm, c\u1EE9
+    gieo l\xE0 m\u1ECDc.\"\r\n\r\nTa kh\xF4ng ng\u1EDD \u0111\xF3 l\u1EA1i l\xE0
+    l\u1EA7n cu\u1ED1i c\xF9ng m\xECnh th\u1EA5y Londo c\xF3 m\xE0u v\xE0ng c\u1EE7a
+    m\xF9a g\u1EB7t..."
+  openAnimationFrames: []
+  closeAnimationFrames: []
+  animationFps: 10
+  normalizeFrameSize: 1
+  closedSprite: {fileID: 0}
+  openedSprite: {fileID: 0}
+  interactRadius: 1.5
+  interactKey: 102
 --- !u!1 &842360049
 GameObject:
   m_ObjectHideFlags: 0
@@ -137866,6 +138595,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -138238,6 +138968,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -138365,6 +139096,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &843476570
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138646,6 +139381,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -138769,6 +139505,7 @@ MonoBehaviour:
   - {fileID: 640223516}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -138983,6 +139720,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -139172,6 +139910,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &847603254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -139347,6 +140089,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &848889955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -139583,6 +140329,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -139716,6 +140463,7 @@ MonoBehaviour:
   - {fileID: 1925968592}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -140120,6 +140868,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -140353,6 +141102,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -140776,6 +141526,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -140918,6 +141669,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -141265,6 +142017,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &871734438
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -141396,6 +142152,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -141679,6 +142436,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &881768104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142061,6 +142822,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &905246081
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142297,6 +143062,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -142708,8 +143474,10 @@ MonoBehaviour:
   - {fileID: 2112139773}
   - {fileID: 1751047606}
   - {fileID: 619515026}
+  - {fileID: 1002488161}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -142910,6 +143678,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -143160,6 +143929,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -143679,6 +144449,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -143989,6 +144760,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -144181,6 +144953,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &925883353
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144310,6 +145086,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &928497154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144892,6 +145672,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -145296,6 +146077,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   weaponTransform: {fileID: 281351600}
   projectileSprites:
@@ -145652,7 +146434,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -2091076917
   m_SortingLayer: 4
-  m_SortingOrder: -89
+  m_SortingOrder: -3372
   m_Sprite: {fileID: 21300000, guid: c53e15c0ccb879365ab170728c7ef112, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -145677,12 +146459,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bossesToDefeat:
-  - {fileID: 272992827}
+  - {fileID: 1012491140}
   nextFloorSpawnPoint: {fileID: 161288919}
   nextFloorName: "T\u1EA7ng 3"
   nextFloorNumber: 3
-  requiredRestaurantLevel: 2
-  portalVisualObject: {fileID: 0}
+  switchFloorObjectsOnTeleport: 1
+  currentFloorObject: {fileID: 0}
+  nextFloorObject: {fileID: 0}
+  portalVisualObject: {fileID: 956170238}
   interactRadius: 1.6
   interactKey: 102
   teleportCooldown: 0.8
@@ -156328,6 +157112,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -156726,6 +157511,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -156905,6 +157691,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &976446693
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -157080,6 +157870,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &981014923
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -157389,6 +158183,7 @@ MonoBehaviour:
   - {fileID: 356384140}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -157542,6 +158337,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &990415584
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -157728,6 +158527,7 @@ MonoBehaviour:
   - {fileID: 1365130930}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -157825,6 +158625,7 @@ MonoBehaviour:
   - {fileID: 1711124622}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -158212,6 +159013,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -158326,11 +159128,11 @@ Transform:
   m_GameObject: {fileID: 1012491138}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.1714408, y: 50.284275, z: 0}
+  m_LocalPosition: {x: -9.55, y: 83.772316, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2092642724}
+  m_Father: {fileID: 1861357464}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1012491140
 MonoBehaviour:
@@ -158355,6 +159157,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   sporeAnimSprites:
   - {fileID: 21300000, guid: c25c80b1421f6d28cb5f8c96256e4b03, type: 3}
@@ -158521,6 +159324,8 @@ GameObject:
   - component: {fileID: 1013066360}
   - component: {fileID: 1013066362}
   - component: {fileID: 1013066361}
+  - component: {fileID: 1013066364}
+  - component: {fileID: 1013066363}
   m_Layer: 8
   m_Name: lavademo
   m_TagString: Untagged
@@ -159082,6 +159887,71 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!19719996 &1013066363
+TilemapCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1013066359}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_MaximumTileChangeCount: 1000
+  m_ExtrusionFactor: 0
+  m_UseDelaunayMesh: 0
+--- !u!114 &1013066364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1013066359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7e0d32e6eed0934bb3011831b0ffa8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  type: 2
+  retractedSprite: {fileID: 0}
+  warningSprite: {fileID: 0}
+  activeSprite: {fileID: 0}
+  popUpAnimationFrames: []
+  animFrameRate: 0.06
+  spikeDamage: 15
+  spikeCycleTime: 2.5
+  spikeActiveTime: 1
+  standingTickInterval: 0.4
+  poisonDamagePerTick: 5
+  poisonTickInterval: 1.5
+  slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!1 &1013813661
 GameObject:
   m_ObjectHideFlags: 0
@@ -159142,6 +160012,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1013813664
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -159269,6 +160143,7 @@ GameObject:
   - component: {fileID: 1015124137}
   - component: {fileID: 1015124136}
   - component: {fileID: 1015124135}
+  - component: {fileID: 1015124138}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0 (3)
   m_TagString: Untagged
@@ -159406,6 +160281,36 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1015124138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1015124133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348b7c1c8698a4646b33e1cdac37e1a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  contentType: 0
+  chestId: chest_f1_slime
+  recipeId: recipe_slime_jelly
+  recipeDisplayName: "Th\u1EA1ch Slime M\u1EC1m"
+  recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  loreTitle: "Nh\u1EADt K\xFD Th\u1EE3 S\u0103n \u2014 T\u1EA7ng 1"
+  loreBody: "Nh\u1EEFng k\u1EBB b\u01B0\u1EDBc v\xE0o h\u1EA7m ng\u1EE5c n\xE0y \u0111\u1EC1u
+    t\xECm ki\u1EBFm kho b\xE1u...\nNh\u01B0ng th\u1EE9 th\u1EF1c s\u1EF1 nu\xF4i
+    s\u1ED1ng th\u1ECB tr\u1EA5n l\u1EA1i n\u1EB1m trong n\u1ED3i s\xFAp c\u1EE7a
+    k\u1EBB s\u1ED1ng s\xF3t."
+  openAnimationFrames: []
+  closeAnimationFrames: []
+  animationFps: 10
+  normalizeFrameSize: 1
+  closedSprite: {fileID: 0}
+  openedSprite: {fileID: 0}
+  interactRadius: 1.5
+  interactKey: 102
 --- !u!1 &1020494058
 GameObject:
   m_ObjectHideFlags: 0
@@ -159572,6 +160477,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -159811,6 +160717,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -160044,6 +160951,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -160233,6 +161141,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1032637842
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -160549,6 +161461,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -160861,6 +161774,83 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1040030313
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1040030314}
+  - component: {fileID: 1040030315}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1040030314
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1040030313}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.15, y: -7.53, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1169030889}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &1040030315
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1040030313}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.7276387, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 2.4552774, y: 1}
+  m_EdgeRadius: 0
 --- !u!1 &1042716999
 GameObject:
   m_ObjectHideFlags: 0
@@ -160921,6 +161911,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1042717002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -161096,6 +162090,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1043367522
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -161262,6 +162260,7 @@ MonoBehaviour:
   - {fileID: 1303580698}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -161825,6 +162824,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -161984,6 +162984,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -162328,6 +163329,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -162517,6 +163519,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1057418065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162753,6 +163759,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -162986,6 +163993,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -163318,6 +164326,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -178544,6 +179553,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1089059363
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178811,6 +179824,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -178973,6 +179987,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -179375,6 +180390,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1105003730
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -179589,6 +180608,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1114828067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -179886,6 +180909,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1128421079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180106,6 +181133,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1130501085
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180226,7 +181257,7 @@ GameObject:
   - component: {fileID: 1134811466}
   - component: {fileID: 1134811465}
   - component: {fileID: 1134811464}
-  - component: {fileID: 750510012}
+  - component: {fileID: 1134811467}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0
   m_TagString: Untagged
@@ -180364,6 +181395,42 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1134811467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1134811462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348b7c1c8698a4646b33e1cdac37e1a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  contentType: 1
+  chestId: chest_lore_05
+  recipeId: recipe_mushroom_soup
+  recipeDisplayName: "X\xFAp N\u1EA5m D\u1EA1 Quang"
+  recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  loreTitle: "Di Th\u01B0 C\u1EE7a \u0110\xF4i Hi\u1EC7p S\u0129 Canh C\u1ED5ng"
+  loreBody: "Ch\xFAng ta l\xE0 Ki\u1EBFm v\xE0 Th\u01B0\u01A1ng, nh\u1EEFng k\u1EBB
+    th\u1EC1 canh gi\u1EEF c\xE1nh c\u1EEDa cu\u1ED1i c\xF9ng tr\u01B0\u1EDBc ngai
+    v\xE0ng c\u1EE7a Ng\xE0i \u2014 Gwyn, Th\u1EA7n S\xE1ng T\u1EA1o.\r\n\r\nNg\xE0i
+    \u0111\xE3 gom g\xF3p to\xE0n b\u1ED9 ngu\u1ED3n s\u1ED1ng c\u1EE7a ng\xF4i l\xE0ng
+    ph\xEDa tr\xEAn \u0111\u1EC3 nh\xE0o n\u1EB7n n\xEAn T\u1EA1o V\u1EADt Ho\xE0n
+    M\u1EF9 nh\u1EA5t, mang h\xECnh h\xE0i con ng\u01B0\u1EDDi v\xE0 s\u1EE9c m\u1EA1nh
+    v\u01B0\u1EE3t xa ph\xE0m nh\xE2n.\r\n\r\nK\u1EBB n\xE0o d\xE1m b\u01B0\u1EDBc
+    qua c\xE1nh c\u1EEDa n\xE0y s\u1EBD ph\u1EA3i \u0111\u1ED1i m\u1EB7t v\u1EDBi
+    s\u1EF1 ph\u1EABn n\u1ED9 c\u1EE7a c\u1EA3 hai ch\xFAng ta... tr\u1EEB khi, ng\u01B0\u01A1i
+    ch\xEDnh l\xE0 th\u1EE9 m\xE0 Ng\xE0i \u0111ang t\xECm ki\u1EBFm."
+  openAnimationFrames: []
+  closeAnimationFrames: []
+  animationFps: 10
+  normalizeFrameSize: 1
+  closedSprite: {fileID: 0}
+  openedSprite: {fileID: 0}
+  interactRadius: 1.5
+  interactKey: 102
 --- !u!1 &1135861507
 GameObject:
   m_ObjectHideFlags: 0
@@ -180425,6 +181492,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -180652,6 +181720,7 @@ MonoBehaviour:
   - {fileID: 1375252590}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -180852,6 +181921,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -181055,6 +182125,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1142124236
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -181200,6 +182274,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -181541,6 +182616,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -181993,6 +183069,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -182246,6 +183323,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -182352,6 +183430,7 @@ Transform:
   - {fileID: 99619171}
   - {fileID: 1086600328}
   - {fileID: 1633978483}
+  - {fileID: 1040030314}
   m_Father: {fileID: 1861357464}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!156049354 &1169030890
@@ -182532,6 +183611,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -182765,6 +183845,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -183015,6 +184096,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -183137,6 +184219,7 @@ MonoBehaviour:
   - {fileID: 18013674}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -183383,6 +184466,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -183622,6 +184706,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -183861,6 +184946,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -184146,6 +185232,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -184410,6 +185497,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -184649,6 +185737,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -184888,6 +185977,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -185124,6 +186214,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -185262,6 +186353,7 @@ MonoBehaviour:
   - {fileID: 1942617944}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -185370,6 +186462,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1226015163
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185545,6 +186641,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1228638365
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185812,6 +186912,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -186065,6 +187166,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -186197,6 +187299,7 @@ MonoBehaviour:
   roomDoors: []
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -186320,6 +187423,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -186661,6 +187765,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -186850,6 +187955,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1243991456
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187025,6 +188134,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1245956871
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187095,6 +188208,83 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1246282350
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1246282351}
+  - component: {fileID: 1246282352}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1246282351
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1246282350}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.3, y: -9.38, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1972645438}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &1246282352
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1246282350}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 2.201644, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 5.403288, y: 1}
+  m_EdgeRadius: 0
 --- !u!1 &1248428168
 GameObject:
   m_ObjectHideFlags: 0
@@ -187247,6 +188437,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -187500,6 +188691,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -187733,6 +188925,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -187966,6 +189159,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -188199,6 +189393,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -188377,6 +189572,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1262103477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188507,6 +189706,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1264752903
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188681,6 +189884,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1268081144
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188917,6 +190124,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -189167,6 +190375,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -189300,6 +190509,7 @@ MonoBehaviour:
   - {fileID: 207936334}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -189453,6 +190663,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1272807192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189689,6 +190903,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -189939,6 +191154,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -190290,6 +191506,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1277648369
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190526,6 +191746,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -190765,6 +191986,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -190998,6 +192220,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -191248,6 +192471,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -208454,6 +209678,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!61 &1287969334
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -208559,6 +209787,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1288040623
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208749,6 +209981,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -209185,6 +210418,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1295413353
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209360,6 +210597,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1299758670
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209596,6 +210837,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -209738,12 +210980,6 @@ MonoBehaviour:
   hud: {fileID: 1300733529}
   inventoryUI: {fileID: 1300733528}
   endScreens: {fileID: 1300733527}
-  floorRoots:
-  - {fileID: 2092642723}
-  - {fileID: 1861357463}
-  - {fileID: 2041112997}
-  - {fileID: 640542417}
-  - {fileID: 1972645437}
 --- !u!4 &1300733531
 Transform:
   m_ObjectHideFlags: 0
@@ -209925,6 +211161,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -210242,6 +211479,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1306931999
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210523,6 +211764,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -210712,6 +211954,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1320822730
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210832,6 +212078,7 @@ MonoBehaviour:
   - {fileID: 1669735099}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -211079,6 +212326,7 @@ MonoBehaviour:
   - {fileID: 491552342}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -211279,6 +212527,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -211484,6 +212733,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -211937,6 +213187,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1346731526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212067,6 +213321,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1349249920
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212348,6 +213606,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -212464,6 +213723,7 @@ MonoBehaviour:
   - {fileID: 1161498204}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -212572,6 +213832,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1355188051
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212747,6 +214011,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1355827535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212923,6 +214191,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -213206,6 +214475,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1361615984
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213601,6 +214874,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -213854,6 +215128,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -214073,6 +215348,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -214235,6 +215511,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -214595,6 +215872,7 @@ GameObject:
   - component: {fileID: 1375539927}
   - component: {fileID: 1375539926}
   - component: {fileID: 1375539925}
+  - component: {fileID: 1375539928}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0 (1)
   m_TagString: Untagged
@@ -214732,6 +216010,36 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1375539928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1375539923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348b7c1c8698a4646b33e1cdac37e1a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  contentType: 0
+  chestId: chest_f1_soup
+  recipeId: recipe_mushroom_soup
+  recipeDisplayName: "X\xFAp N\u1EA5m D\u1EA1 Quang"
+  recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  loreTitle: "Nh\u1EADt K\xFD Th\u1EE3 S\u0103n \u2014 T\u1EA7ng 1"
+  loreBody: "Nh\u1EEFng k\u1EBB b\u01B0\u1EDBc v\xE0o h\u1EA7m ng\u1EE5c n\xE0y \u0111\u1EC1u
+    t\xECm ki\u1EBFm kho b\xE1u...\nNh\u01B0ng th\u1EE9 th\u1EF1c s\u1EF1 nu\xF4i
+    s\u1ED1ng th\u1ECB tr\u1EA5n l\u1EA1i n\u1EB1m trong n\u1ED3i s\xFAp c\u1EE7a
+    k\u1EBB s\u1ED1ng s\xF3t."
+  openAnimationFrames: []
+  closeAnimationFrames: []
+  animationFps: 10
+  normalizeFrameSize: 1
+  closedSprite: {fileID: 0}
+  openedSprite: {fileID: 0}
+  interactRadius: 1.5
+  interactKey: 102
 --- !u!1 &1378137856
 GameObject:
   m_ObjectHideFlags: 0
@@ -214884,6 +216192,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -215087,6 +216396,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1379952496
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215431,6 +216744,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -215580,6 +216894,7 @@ MonoBehaviour:
   - {fileID: 1732381683}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -215814,6 +217129,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -216039,7 +217355,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -2091076917
   m_SortingLayer: 4
-  m_SortingOrder: -89
+  m_SortingOrder: -2640
   m_Sprite: {fileID: 21300000, guid: c53e15c0ccb879365ab170728c7ef112, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -216068,8 +217384,10 @@ MonoBehaviour:
   nextFloorSpawnPoint: {fileID: 719607678}
   nextFloorName: "T\u1EA7ng 4"
   nextFloorNumber: 4
-  requiredRestaurantLevel: 2
-  portalVisualObject: {fileID: 0}
+  switchFloorObjectsOnTeleport: 1
+  currentFloorObject: {fileID: 0}
+  nextFloorObject: {fileID: 0}
+  portalVisualObject: {fileID: 1416675982}
   interactRadius: 1.6
   interactKey: 102
   teleportCooldown: 0.8
@@ -216478,6 +217796,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1429654437
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216714,6 +218036,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -216892,6 +218215,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1442290413
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217128,6 +218455,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -217367,6 +218695,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -217773,6 +219102,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -218079,6 +219409,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1453384841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -218346,6 +219680,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -218648,6 +219983,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -218898,6 +220234,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -219260,6 +220597,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1476942340
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219391,6 +220732,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -219769,6 +221111,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -219848,6 +221191,7 @@ GameObject:
   - component: {fileID: 1513309080}
   - component: {fileID: 1513309079}
   - component: {fileID: 1513309078}
+  - component: {fileID: 1513309081}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0 (2)
   m_TagString: Untagged
@@ -219985,6 +221329,36 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1513309081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1513309076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348b7c1c8698a4646b33e1cdac37e1a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  contentType: 0
+  chestId: chest_f3_ice
+  recipeId: recipe_ice_cream
+  recipeDisplayName: "Kem \u0110\xE1 Pha L\xEA B\u0103ng"
+  recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  loreTitle: "Nh\u1EADt K\xFD Th\u1EE3 S\u0103n \u2014 T\u1EA7ng 1"
+  loreBody: "Nh\u1EEFng k\u1EBB b\u01B0\u1EDBc v\xE0o h\u1EA7m ng\u1EE5c n\xE0y \u0111\u1EC1u
+    t\xECm ki\u1EBFm kho b\xE1u...\nNh\u01B0ng th\u1EE9 th\u1EF1c s\u1EF1 nu\xF4i
+    s\u1ED1ng th\u1ECB tr\u1EA5n l\u1EA1i n\u1EB1m trong n\u1ED3i s\xFAp c\u1EE7a
+    k\u1EBB s\u1ED1ng s\xF3t."
+  openAnimationFrames: []
+  closeAnimationFrames: []
+  animationFps: 10
+  normalizeFrameSize: 1
+  closedSprite: {fileID: 0}
+  openedSprite: {fileID: 0}
+  interactRadius: 1.5
+  interactKey: 102
 --- !u!1 &1513722838
 GameObject:
   m_ObjectHideFlags: 0
@@ -220244,6 +221618,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1514281348
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220466,6 +221844,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -220615,6 +221994,7 @@ MonoBehaviour:
   - {fileID: 958627777}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -220755,6 +222135,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -221289,6 +222670,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -221416,6 +222798,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1534448546
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221636,6 +223022,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1537183211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221872,6 +223262,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -222111,6 +223502,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -222253,6 +223645,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -222423,7 +223816,7 @@ GameObject:
   - component: {fileID: 1549542315}
   - component: {fileID: 1549542314}
   - component: {fileID: 1549542313}
-  - component: {fileID: 750510013}
+  - component: {fileID: 1549542316}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0 (1)
   m_TagString: Untagged
@@ -222561,6 +223954,45 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1549542316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1549542311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348b7c1c8698a4646b33e1cdac37e1a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  contentType: 1
+  chestId: chest_lore_06
+  recipeId: recipe_mushroom_soup
+  recipeDisplayName: "X\xFAp N\u1EA5m D\u1EA1 Quang"
+  recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  loreTitle: "Trang Ghi Ch\xE9p B\u1ECB X\xE9 \u2014 T\u1EA1o V\u1EADt Th\u1EA5t
+    L\u1EA1c"
+  loreBody: "C\u1EA2NH B\xC1O \u2014 NGHI TH\u1EE8C GI\xC1N \u0110O\u1EA0N.\r\n\r\nT\u1EA1o
+    v\u1EADt \u0111\u01B0\u1EE3c k\u1EBFt tinh t\u1EEB to\xE0n b\u1ED9 sinh kh\xED
+    c\u1EE7a l\xE0ng Londo \u0111\xE3 t\u1EC9nh d\u1EADy s\u1EDBm h\u01A1n d\u1EF1
+    \u0111\u1ECBnh. H\u1EAFn ho\xE0n to\xE0n m\u1EA5t h\u1EBFt k\xFD \u1EE9c, mang
+    theo thanh Ki\u1EBFm v\xE0 c\xE2y Cung t\u1EADp s\u1EF1, r\u1ED3i tr\u1ED1n tho\xE1t
+    l\xEAn t\u1EA7ng tr\xEAn c\xF9ng... h\u01B0\u1EDBng v\u1EC1 ph\xEDa m\u1EB7t
+    \u0111\u1EA5t.\r\n\r\n\u0110\u1EEBng \u0111\u1EC3 b\u1ECB \u0111\xE1nh l\u1EEBa
+    b\u1EDFi v\u1EBB ngo\xE0i nh\xE2n h\u1EADu c\u1EE7a h\u1EAFn. H\u01A1i th\u1EDF
+    c\u1EE7a h\u1EAFn ch\xEDnh l\xE0 m\xF9a m\xE0ng \u0111\xE3 ch\u1EBFt c\u1EE7a
+    Londo. S\u1EF1 t\u1ED3n t\u1EA1i c\u1EE7a h\u1EAFn ch\xEDnh l\xE0 c\u0103n nguy\xEAn
+    khi\u1EBFn ng\xF4i l\xE0ng kia r\u01A1i v\xE0o c\u1EA3nh ngh\xE8o \u0111\xF3i,
+    x\u01A1 x\xE1c."
+  openAnimationFrames: []
+  closeAnimationFrames: []
+  animationFps: 10
+  normalizeFrameSize: 1
+  closedSprite: {fileID: 0}
+  openedSprite: {fileID: 0}
+  interactRadius: 1.5
+  interactKey: 102
 --- !u!1 &1550050569
 GameObject:
   m_ObjectHideFlags: 0
@@ -222666,6 +224098,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1550050573
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222936,6 +224372,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -223169,6 +224606,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -223328,6 +224766,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -223608,6 +225047,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1566161305
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223830,6 +225273,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -224195,6 +225639,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1584312924
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -224370,6 +225818,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1586008376
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -224716,6 +226168,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -224894,6 +226347,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1602256268
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -224994,7 +226451,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 6.75, y: 34.91, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_LocalScale: {x: 3, y: 3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 547468776}
@@ -225167,6 +226624,7 @@ MonoBehaviour:
   - {fileID: 2069340600}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -225463,6 +226921,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -225713,6 +227172,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -225948,6 +227408,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1617234506
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226402,6 +227866,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -226561,6 +228026,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -226902,6 +228368,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -227029,6 +228496,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1632695535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227155,6 +228626,8 @@ GameObject:
   - component: {fileID: 1633978483}
   - component: {fileID: 1633978485}
   - component: {fileID: 1633978484}
+  - component: {fileID: 1633978487}
+  - component: {fileID: 1633978486}
   m_Layer: 8
   m_Name: Poison
   m_TagString: Untagged
@@ -231834,6 +233307,71 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!19719996 &1633978486
+TilemapCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1633978482}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_MaximumTileChangeCount: 1000
+  m_ExtrusionFactor: 0
+  m_UseDelaunayMesh: 0
+--- !u!114 &1633978487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1633978482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7e0d32e6eed0934bb3011831b0ffa8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  type: 1
+  retractedSprite: {fileID: 0}
+  warningSprite: {fileID: 0}
+  activeSprite: {fileID: 0}
+  popUpAnimationFrames: []
+  animFrameRate: 0.06
+  spikeDamage: 15
+  spikeCycleTime: 2.5
+  spikeActiveTime: 1
+  standingTickInterval: 0.4
+  poisonDamagePerTick: 5
+  poisonTickInterval: 1.5
+  slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!1 &1643196703
 GameObject:
   m_ObjectHideFlags: 0
@@ -283073,12 +284611,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bossesToDefeat:
-  - {fileID: 1012491140}
+  - {fileID: 272992827}
   nextFloorSpawnPoint: {fileID: 808065060}
   nextFloorName: "T\u1EA7ng 2"
   nextFloorNumber: 2
-  requiredRestaurantLevel: 1
-  portalVisualObject: {fileID: 0}
+  switchFloorObjectsOnTeleport: 1
+  currentFloorObject: {fileID: 0}
+  nextFloorObject: {fileID: 0}
+  portalVisualObject: {fileID: 1646057498}
   interactRadius: 1.6
   interactKey: 102
   teleportCooldown: 0.8
@@ -283234,6 +284774,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -283455,6 +284996,7 @@ GameObject:
   - component: {fileID: 1652247938}
   - component: {fileID: 1652247937}
   - component: {fileID: 1652247936}
+  - component: {fileID: 1652247939}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0 (2)
   m_TagString: Untagged
@@ -283592,6 +285134,36 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1652247939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1652247934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348b7c1c8698a4646b33e1cdac37e1a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  contentType: 0
+  chestId: chest_f2_smoked
+  recipeId: recipe_smoked_meat
+  recipeDisplayName: "Th\u1ECBt X\xF4ng Kh\xF3i Tro T\xE0n"
+  recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  loreTitle: "Nh\u1EADt K\xFD Th\u1EE3 S\u0103n \u2014 T\u1EA7ng 1"
+  loreBody: "Nh\u1EEFng k\u1EBB b\u01B0\u1EDBc v\xE0o h\u1EA7m ng\u1EE5c n\xE0y \u0111\u1EC1u
+    t\xECm ki\u1EBFm kho b\xE1u...\nNh\u01B0ng th\u1EE9 th\u1EF1c s\u1EF1 nu\xF4i
+    s\u1ED1ng th\u1ECB tr\u1EA5n l\u1EA1i n\u1EB1m trong n\u1ED3i s\xFAp c\u1EE7a
+    k\u1EBB s\u1ED1ng s\xF3t."
+  openAnimationFrames: []
+  closeAnimationFrames: []
+  animationFps: 10
+  normalizeFrameSize: 1
+  closedSprite: {fileID: 0}
+  openedSprite: {fileID: 0}
+  interactRadius: 1.5
+  interactKey: 102
 --- !u!1 &1652944353
 GameObject:
   m_ObjectHideFlags: 0
@@ -283931,6 +285503,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -284109,6 +285682,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1659420016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -284460,6 +286037,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1669880262
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -284680,6 +286261,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1669906570
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -284916,6 +286501,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -285149,6 +286735,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -285455,6 +287042,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1674740820
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -286031,6 +287622,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -286346,6 +287938,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -286687,6 +288280,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -286906,6 +288500,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -287159,6 +288754,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -287392,6 +288988,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -287697,6 +289294,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawSlashSprites:
   - {fileID: 21300000, guid: a84faa0900c14a3f9824f663f356c1fa, type: 3}
@@ -288022,6 +289620,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -288101,6 +289700,7 @@ GameObject:
   - component: {fileID: 1736478766}
   - component: {fileID: 1736478765}
   - component: {fileID: 1736478764}
+  - component: {fileID: 1736478767}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0 (4)
   m_TagString: Untagged
@@ -288238,6 +289838,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1736478767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1736478762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348b7c1c8698a4646b33e1cdac37e1a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  contentType: 1
+  chestId: chest_lore_03
+  recipeId: recipe_mushroom_soup
+  recipeDisplayName: "X\xFAp N\u1EA5m D\u1EA1 Quang"
+  recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  loreTitle: "S\u1ED5 Tay K\u1EBB L\u1EA1c L\u1ED1i \u2014 V\u1ECB Ngon K\u1EF3 L\u1EA1"
+  loreBody: "Ta \u0111\xE3 \u0111i s\xE2u xu\u1ED1ng t\u1EADn t\u1EA7ng th\u1EE9
+    hai, l\u01B0\u01A1ng th\u1EF1c mang theo \u0111\xE3 c\u1EA1n s\u1EA1ch t\u1EEB
+    h\xF4m qua.\r\n\r\nTrong c\u01A1n \u0111\xF3i l\u1EA3, ta \u0111\xE0nh n\u01B0\u1EDBng
+    t\u1EA1m mi\u1EBFng th\u1ECBt r\u01A1i ra t\u1EEB l\u0169 qu\xE1i v\u1EADt trong
+    h\u1EA7m ng\u1EE5c. \u0110i\u1EC1u khi\u1EBFn ta r\xF9ng m\xECnh kh\xF4ng ph\u1EA3i
+    l\xE0 \u0111\u1ED9c t\u1ED1... m\xE0 l\xE0 h\u01B0\u01A1ng v\u1ECB c\u1EE7a n\xF3.\r\n\r\nN\xF3
+    ng\u1ECDt l\u1ECBm, \u0111\u1EADm \u0111\xE0 v\xE0 \u1EA5m \xE1p \u0111\u1EBFn
+    l\u1EA1 th\u01B0\u1EDDng \u2014 h\u1EC7t nh\u01B0 tinh hoa c\u1EE7a nh\u1EEFng
+    m\xF9a m\xE0ng m\xE0u m\u1EE1 nh\u1EA5t t\u1EEBng t\u1ED3n t\u1EA1i tr\xEAn m\u1EB7t
+    \u0111\u1EA5t. T\u1EA1i sao qu\xE1i v\u1EADt sinh ra t\u1EEB \xE1m kh\xED l\u1EA1i
+    mang trong m\xECnh ngu\u1ED3n s\u1ED1ng tinh khi\u1EBFt \u0111\u1EBFn th\u1EBF?"
+  openAnimationFrames: []
+  closeAnimationFrames: []
+  animationFps: 10
+  normalizeFrameSize: 1
+  closedSprite: {fileID: 0}
+  openedSprite: {fileID: 0}
+  interactRadius: 1.5
+  interactKey: 102
 --- !u!1 &1736982537
 GameObject:
   m_ObjectHideFlags: 0
@@ -288404,6 +290041,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -288643,6 +290281,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -288876,6 +290515,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -289048,6 +290688,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1742147967
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -289284,6 +290928,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -289456,6 +291101,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1750196026
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -289865,6 +291514,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -315450,6 +317100,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1763854412
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -315672,6 +317326,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -315922,6 +317577,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -316111,6 +317767,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1782254098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -325309,6 +326969,7 @@ MonoBehaviour:
   - {fileID: 27851372}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -325590,6 +327251,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1798350807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -325871,6 +327536,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -326096,6 +327762,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -326531,6 +328198,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -326720,6 +328388,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1809095762
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -327085,6 +328757,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1814476376
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -327533,6 +329209,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -327711,6 +329388,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1819108210
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -327947,6 +329628,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -328074,6 +329756,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1823958735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -328355,6 +330041,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -328605,6 +330292,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -328777,6 +330465,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1827512994
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -329013,6 +330705,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -329252,6 +330945,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -329545,6 +331239,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -329624,6 +331319,7 @@ GameObject:
   - component: {fileID: 1845512969}
   - component: {fileID: 1845512968}
   - component: {fileID: 1845512967}
+  - component: {fileID: 1845512970}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0 (2)
   m_TagString: Untagged
@@ -329761,6 +331457,44 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1845512970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1845512965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348b7c1c8698a4646b33e1cdac37e1a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  contentType: 1
+  chestId: chest_lore_02
+  recipeId: recipe_mushroom_soup
+  recipeDisplayName: "X\xFAp N\u1EA5m D\u1EA1 Quang"
+  recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  loreTitle: "M\u1EA3nh Nh\u1EADt K\xFD C\u1EE7a D\xE2n L\xE0ng \u2014 M\xE0u Xanh
+    Ch\u1EBFt Ch\xF3c"
+  loreBody: "K\u1EC3 t\u1EEB \u0111\xEAm c\xE1i h\u1EA7m ng\u1EE5c \u1EA5y m\u1ECDc
+    l\xEAn gi\u1EEFa khu r\u1EEBng, kh\xF4ng c\xF2n ai d\xE1m ng\u1EE7 y\xEAn.\r\n\r\nM\u1ED9t
+    th\u1EE9 \xE1m kh\xED l\xE0nh l\u1EA1nh tr\xE0n ra ph\u1EE7 k\xEDn c\u1EA3 thung
+    l\u0169ng. Ch\u1EC9 sau v\xE0i tu\u1EA7n, to\xE0n b\u1ED9 ru\u1ED9ng l\xFAa v\xE0
+    v\u01B0\u1EDDn c\xE2y \u0103n qu\u1EA3 \u0111\u1EC1u th\u1ED1i r\u1EEFa, ch\u1EBFt
+    kh\xF4 t\u1EADn r\u1EC5.\r\n\r\nC\u1EA3 ng\xF4i l\xE0ng v\u1EABn xanh... nh\u01B0ng
+    \u0111\xF3 kh\xF4ng ph\u1EA3i m\xE0u xanh c\u1EE7a s\u1EF1 s\u1ED1ng. \u0110\xF3
+    l\xE0 m\xE0u xanh r\u1EE3n ng\u01B0\u1EDDi c\u1EE7a c\u1ECF d\u1EA1i. Ch\xFAng
+    m\u1ECDc \u0111i\xEAn cu\u1ED3ng, b\xF3p ngh\u1EB9t t\u1EEBng th\u1EEDa ru\u1ED9ng,
+    bi\u1EBFn Londo th\xE0nh m\u1ED9t ng\xF4i l\xE0ng x\u01A1 x\xE1c v\xE0 \u0111\xF3i
+    kh\xE1t."
+  openAnimationFrames: []
+  closeAnimationFrames: []
+  animationFps: 10
+  normalizeFrameSize: 1
+  closedSprite: {fileID: 0}
+  openedSprite: {fileID: 0}
+  interactRadius: 1.5
+  interactKey: 102
 --- !u!1 &1847669956
 GameObject:
   m_ObjectHideFlags: 0
@@ -330015,6 +331749,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1849376535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -330251,6 +331989,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -330429,6 +332168,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1858064606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -330710,7 +332453,7 @@ Transform:
   - {fileID: 904264511}
   - {fileID: 339252309}
   - {fileID: 130319439}
-  - {fileID: 272992832}
+  - {fileID: 1012491139}
   - {fileID: 956170239}
   - {fileID: 1814995125}
   m_Father: {fileID: 0}
@@ -330886,6 +332629,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -335402,6 +337146,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1870410591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -335521,6 +337269,7 @@ MonoBehaviour:
   - {fileID: 1451003283}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -335556,7 +337305,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -3.8300047, y: -1.9388611}
+  m_Offset: {x: -3.6512232, y: -1.9388611}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -335567,7 +337316,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 10.269602, y: 5.196283}
+  m_Size: {x: 9.912039, y: 5.196283}
   m_EdgeRadius: 0
 --- !u!1 &1875495026
 GameObject:
@@ -335735,6 +337484,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -335924,6 +337674,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1881855753
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -336053,6 +337807,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1891920170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -336465,6 +338223,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -336674,6 +338433,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1905007692
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -336910,6 +338673,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -337052,6 +338816,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -337270,6 +339035,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1914995846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -337435,6 +339204,7 @@ MonoBehaviour:
   - {fileID: 909915538}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -337533,19 +339303,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sfxSource: {fileID: 0}
   bgmSource: {fileID: 0}
-  swordSlashClip: {fileID: 8300000, guid: 000adc7addb241ea9ad226bed1367945, type: 3}
-  swordHeavyClip: {fileID: 8300000, guid: af35cbacb671b61569095b9e18116cf8, type: 3}
-  bowShootClip: {fileID: 8300000, guid: 1daebe556fbad19d4b8c30dd63f9f975, type: 3}
-  hitClip: {fileID: 8300000, guid: 4c9a35af81eed8d49b2911b6be91e798, type: 3}
-  dashClip: {fileID: 8300000, guid: ccc6ee2f16a95c986ba115825b91e93b, type: 3}
-  explosionClip: {fileID: 8300000, guid: 60b879237a904279f9732073bf3d2147, type: 3}
-  pickupClip: {fileID: 8300000, guid: 98c940eef725bdcc7839ebb2a1666725, type: 3}
-  coinClip: {fileID: 8300000, guid: 67a482d5e381e59698f3fdaab0362110, type: 3}
-  cookClip: {fileID: 8300000, guid: 5a2e67e1db690778da4d604dddffe964, type: 3}
-  serveSuccessClip: {fileID: 8300000, guid: 9085c5897d9a20e8bb33df158e9ca50b, type: 3}
-  customerAngryClip: {fileID: 8300000, guid: 16e545fe848f29ceb8cf5de0b1a840fb, type: 3}
-  dungeonBgm: {fileID: 8300000, guid: 0b5750b4aaf9a8622acba5592908af52, type: 3}
-  restaurantBgm: {fileID: 8300000, guid: 869d2354ba96737338a7ec778fa91c68, type: 3}
+  swordSlashClip: {fileID: 0}
+  swordHeavyClip: {fileID: 0}
+  bowShootClip: {fileID: 0}
+  hitClip: {fileID: 0}
+  dashClip: {fileID: 0}
+  explosionClip: {fileID: 0}
+  pickupClip: {fileID: 0}
+  coinClip: {fileID: 0}
+  cookClip: {fileID: 0}
+  serveSuccessClip: {fileID: 0}
+  customerAngryClip: {fileID: 0}
+  dungeonBgm: {fileID: 0}
+  restaurantBgm: {fileID: 0}
 --- !u!114 &1915958879
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -337758,6 +339528,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -338800,6 +340571,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1929311088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -339036,6 +340811,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -339269,6 +341045,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -339584,6 +341361,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -339908,6 +341686,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -340213,6 +341992,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1946400183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -340333,6 +342116,7 @@ MonoBehaviour:
   - {fileID: 1792025664}
   detectEnemiesInsideBox: 1
   explicitEnemies: []
+  sleepEnemiesUntilPlayerEnters: 1
   openDoorsOnClear: 1
   roomDisplayName: 
   showStatusToast: 1
@@ -340486,6 +342270,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1951140536
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -340720,7 +342508,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -2091076917
   m_SortingLayer: 4
-  m_SortingOrder: 5360
+  m_SortingOrder: 7665
   m_Sprite: {fileID: -2931386236869399594, guid: 25bb286d978567c4e977a30d85bb08d3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -340741,11 +342529,10 @@ Transform:
   m_GameObject: {fileID: 1959094097}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.4, y: -3.6, z: 0}
+  m_LocalPosition: {x: 1.56, y: -26.65, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 343747418}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1959094104
@@ -340773,7 +342560,7 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 64
-  swordAttackRange: 1.13
+  swordAttackRange: 1.71
   swordArcAngle: 180
   swordLightDamage: 20
   swordHeavyDamage: 40
@@ -340784,8 +342571,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 2fad5d864ff824bbf99e577f35f5c0bb, type: 3}
   - {fileID: 21300000, guid: a8008cd78ed1a52ddab2f3a8e7b00135, type: 3}
   - {fileID: 21300000, guid: 6cd91ee6fa8765c6b84574f16a7efdcc, type: 3}
-  normalBowSprite: {fileID: 21300000, guid: b9178ba93aa98084187b8263123e1df1, type: 3}
-  drawnBowSprite: {fileID: 21300000, guid: a2e2e5762753a2f4da74a7615d9ece22, type: 3}
+  normalBowSprite: {fileID: 0}
+  drawnBowSprite: {fileID: 0}
   normalArrowSprite: {fileID: 21300000, guid: 87f25416f44541ef2becdeb802253b30, type: 3}
   magicArrowSprite: {fileID: 21300000, guid: bbec9a8d6a9838386b9b148743bff07f, type: 3}
   normalArrowPrefab: {fileID: 0}
@@ -340959,6 +342746,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1959902874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -341197,8 +342988,10 @@ MonoBehaviour:
   nextFloorSpawnPoint: {fileID: 486294214}
   nextFloorName: "T\u1EA7ng 5"
   nextFloorNumber: 5
-  requiredRestaurantLevel: 3
-  portalVisualObject: {fileID: 0}
+  switchFloorObjectsOnTeleport: 1
+  currentFloorObject: {fileID: 0}
+  nextFloorObject: {fileID: 0}
+  portalVisualObject: {fileID: 1966644534}
   interactRadius: 1.6
   interactKey: 102
   teleportCooldown: 0.8
@@ -341375,7 +343168,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1969560237
 Transform:
   m_ObjectHideFlags: 0
@@ -341494,7 +343287,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -2091076917
   m_SortingLayer: 4
-  m_SortingOrder: -89
+  m_SortingOrder: -1320
   m_Sprite: {fileID: 21300000, guid: c53e15c0ccb879365ab170728c7ef112, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -341513,16 +343306,18 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1969560236}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 12b3f5731f314744b9990c685904fa20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bossesToDefeat:
-  - {fileID: 951922233}
+  bossesToDefeat: []
   nextFloorSpawnPoint: {fileID: 0}
   nextFloorName: "T\u1EA7ng 2"
-  opensEnding: 1
+  nextFloorNumber: 0
+  switchFloorObjectsOnTeleport: 1
+  currentFloorObject: {fileID: 0}
+  nextFloorObject: {fileID: 0}
   portalVisualObject: {fileID: 0}
   interactRadius: 1.6
   interactKey: 102
@@ -341563,6 +343358,7 @@ Transform:
   - {fileID: 1969560237}
   - {fileID: 486294214}
   - {fileID: 1863151741}
+  - {fileID: 1246282351}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1977549221
@@ -341670,6 +343466,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1977549225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -341906,6 +343706,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -342264,6 +344065,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -342514,6 +344316,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -342783,6 +344586,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1986012044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -343003,6 +344810,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1986350301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -343133,6 +344944,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &1999429801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -343414,6 +345229,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -343653,6 +345469,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -343892,6 +345709,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -344145,6 +345963,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -344293,6 +346112,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -344810,6 +346630,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -344952,6 +346773,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -345232,6 +347054,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &2039738293
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -345378,7 +347204,6 @@ Transform:
   - {fileID: 1416675983}
   - {fileID: 214475884}
   - {fileID: 1781975985}
-  - {fileID: 750510027}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2041112999
@@ -345637,6 +347462,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &2043311912
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -345782,6 +347611,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -346123,6 +347953,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -346295,6 +348126,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &2061249530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -346704,6 +348539,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -346954,6 +348790,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -347187,6 +349024,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -347593,6 +349431,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -347689,7 +349528,7 @@ GameObject:
   - component: {fileID: 2087725854}
   - component: {fileID: 2087725853}
   - component: {fileID: 2087725852}
-  - component: {fileID: 750510015}
+  - component: {fileID: 2087725855}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0 (1)
   m_TagString: Untagged
@@ -347827,6 +349666,36 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &2087725855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087725850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348b7c1c8698a4646b33e1cdac37e1a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  contentType: 0
+  chestId: chest_f4_flame
+  recipeId: recipe_flame_steak
+  recipeDisplayName: "Th\u1ECBt T\xE1i B\u1ED1c L\u1EEDa        "
+  recipeSubtitle: "\u0110\xE3 ghi v\xE0o S\u1ED5 C\xF4ng Th\u1EE9c Qu\xE1n \u0102n!"
+  loreTitle: "Nh\u1EADt K\xFD Th\u1EE3 S\u0103n \u2014 T\u1EA7ng 1"
+  loreBody: "Nh\u1EEFng k\u1EBB b\u01B0\u1EDBc v\xE0o h\u1EA7m ng\u1EE5c n\xE0y \u0111\u1EC1u
+    t\xECm ki\u1EBFm kho b\xE1u...\nNh\u01B0ng th\u1EE9 th\u1EF1c s\u1EF1 nu\xF4i
+    s\u1ED1ng th\u1ECB tr\u1EA5n l\u1EA1i n\u1EB1m trong n\u1ED3i s\xFAp c\u1EE7a
+    k\u1EBB s\u1ED1ng s\xF3t."
+  openAnimationFrames: []
+  closeAnimationFrames: []
+  animationFps: 10
+  normalizeFrameSize: 1
+  closedSprite: {fileID: 0}
+  openedSprite: {fileID: 0}
+  interactRadius: 1.5
+  interactKey: 102
 --- !u!1 &2088140594
 GameObject:
   m_ObjectHideFlags: 0
@@ -347932,6 +349801,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &2088140598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -348061,6 +349934,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &2090551959
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -348168,7 +350045,7 @@ Transform:
   - {fileID: 628025264}
   - {fileID: 567305982}
   - {fileID: 359644059}
-  - {fileID: 1012491139}
+  - {fileID: 272992832}
   - {fileID: 58092846}
   - {fileID: 1646057499}
   - {fileID: 1133150905}
@@ -348345,6 +350222,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -348598,6 +350476,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -348848,6 +350727,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -348981,6 +350861,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &2111801017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -349344,6 +351228,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   lungeSpeed: 7.5
   lungeDuration: 0.25
@@ -349562,6 +351447,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &2115825740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -349736,6 +351625,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &2115961111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -349911,6 +351804,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &2117176533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -350040,6 +351937,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &2119127437
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -350262,6 +352163,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -350512,6 +352414,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -350776,6 +352679,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -350921,6 +352825,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.2
   clawArcAngle: 180
@@ -351159,6 +353064,10 @@ MonoBehaviour:
   poisonDamagePerTick: 5
   poisonTickInterval: 2
   slowMultiplier: 0.5
+  poisonDamageOnEnter: 1
+  lavaDamagePerTick: 12
+  lavaTickInterval: 0.6
+  lavaSlowMultiplier: 0.75
 --- !u!114 &2131822688
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -351440,6 +353349,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -351679,6 +353589,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   clawAttackRange: 1.3
   clawArcAngle: 180
@@ -351918,6 +353829,7 @@ MonoBehaviour:
   dropItemName: "Ch\u1EA5t nh\u1EA7y d\u1EBBo"
   dropCount: 1
   dropIcon: {fileID: 0}
+  floorOverride: 0
   currentState: 0
   minKeepDistance: 4
   maxShootDistance: 8
@@ -352043,6 +353955,7 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 343747418}
   - {fileID: 1959094103}
   - {fileID: 2092642724}
   - {fileID: 1861357464}
@@ -352052,271 +353965,3 @@ SceneRoots:
   - {fileID: 1300733531}
   - {fileID: 1662590765}
   - {fileID: 1915958881}
---- !u!114 &750510002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 808065059}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3e9d2f7674561e4280a1ad2d26a52f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  spawnId: Floor2_Start
---- !u!114 &750510003
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 161288918}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3e9d2f7674561e4280a1ad2d26a52f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  spawnId: Floor3_Start
---- !u!114 &750510004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 719607677}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3e9d2f7674561e4280a1ad2d26a52f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  spawnId: Floor4_Start
---- !u!114 &750510005
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 486294213}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3e9d2f7674561e4280a1ad2d26a52f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  spawnId: Floor5_Start
---- !u!114 &750510011
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 804394496}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9048c820280946e09a156e90c1bc1af2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  recipeIds:
-  - recipe_snake_grill
---- !u!114 &750510012
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1134811462}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9048c820280946e09a156e90c1bc1af2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  recipeIds:
-  - recipe_smoked_meat
---- !u!114 &750510013
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1549542311}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9048c820280946e09a156e90c1bc1af2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  recipeIds:
-  - recipe_boar_stew
---- !u!114 &750510014
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 249213320}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9048c820280946e09a156e90c1bc1af2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  recipeIds:
-  - recipe_flame_steak
---- !u!114 &750510015
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2087725850}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9048c820280946e09a156e90c1bc1af2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  recipeIds:
-  - recipe_royal_feast
---- !u!1 &750510026
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 750510027}
-  - component: {fileID: 750510028}
-  - component: {fileID: 750510029}
-  - component: {fileID: 750510030}
-  m_Layer: 9
-  m_Name: RecipeChest_Ice
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &750510027
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 750510026}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.2, y: 76, z: 0}
-  m_LocalScale: {x: 10, y: 8, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2041112998}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &750510028
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 750510026}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -2091076917
-  m_SortingLayer: 4
-  m_SortingOrder: 2223
-  m_Sprite: {fileID: 21300000, guid: 8f7e12eb5c2772d4e9d68ad073bf4182, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 0.16, y: 0.16}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
---- !u!61 &750510029
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 750510026}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.03645829}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.16, y: 0.16}
-    newSize: {x: 0.16, y: 0.16}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.16, y: 0.087083414}
-  m_EdgeRadius: 0
---- !u!114 &750510030
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 750510026}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9048c820280946e09a156e90c1bc1af2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  recipeIds:
-  - recipe_ice_cream
-  - recipe_golem_marrow

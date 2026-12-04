@@ -1,0 +1,576 @@
+fileFormatVersion: 2
+guid: 7dd01bb5d1da68a6c82cb883b32452ff
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.01531}
+  spritePixelsToUnits: 52.91
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Down_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 392
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33c7e8bf05bf51c8a7b49c7eded6e78d
+      internalID: 2328092589085816631
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Down_1
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 392
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc7e134b2feb864fd9d76f936ff3691e
+      internalID: 1416259157711071057
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Down_2
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 392
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39c1a2568a32b3d76fccaef3d11f2a06
+      internalID: 603231872813282346
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Down_3
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 392
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43aafdcffde50d510b373746711e6a0b
+      internalID: -5667980575144520120
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Down_4
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 392
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d46849f770a9e2dc454290403b59c331
+      internalID: 3911992496990968866
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Down_5
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 392
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa127689245adc4dc3e3e4877af0117
+      internalID: 8650745275923346720
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Down_6
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 392
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d421bcfa68a644757a963c53a397f47
+      internalID: -4988875158568083158
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Up_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 196
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 061a17ad4f66629d0f9574c29324aef0
+      internalID: -5730974778780433995
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Up_1
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 196
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 799ac6f27e18be11cd20dce6e2dd1449
+      internalID: 4705956949262726265
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Up_2
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 196
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80d62d186305cb540c718c03ee93e79d
+      internalID: 5934898392523142583
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Up_3
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 196
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c43bdbfb6fd568449feb94e3a7d67085
+      internalID: -8093613769778705177
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Up_4
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 196
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b4c7df2e33937544e9fb80beaae252e
+      internalID: 9041113516410634306
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Up_5
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 196
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec83b208f97cd91df1b5213c4141c2a5
+      internalID: 2709214024119766894
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Up_6
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 196
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20848439786940ccf9023de6e492a68f
+      internalID: -7972330348671542336
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Side_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59bcc03b947a1405151f0de167e8e38e
+      internalID: 5345802339285664934
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Side_1
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 0
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc5309739d60a0cd840e009b39fcceb0
+      internalID: -5767642764857722888
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Side_2
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 0
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60f67264478489311f0e2fa993e6841b
+      internalID: 8046993229636817270
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Side_3
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 0
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6d5d145ffe10ecaf06f8418d3946c61
+      internalID: -1433342102099091432
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Side_4
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 0
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8b6653c211cf198fa5e44387d31295
+      internalID: -2630907167186352147
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Side_5
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 0
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecbd5e5bf8a0f33c9df18b5492cb02c9
+      internalID: -3183698483857491076
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Farmer_Walk_Side_6
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 0
+        width: 98
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01531}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaf0c58010a1a29b31cb1fd3a61f328f
+      internalID: 8925287704445441848
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      NPC_Farmer_Walk_Down_0: 2328092589085816631
+      NPC_Farmer_Walk_Down_1: 1416259157711071057
+      NPC_Farmer_Walk_Down_2: 603231872813282346
+      NPC_Farmer_Walk_Down_3: -5667980575144520120
+      NPC_Farmer_Walk_Down_4: 3911992496990968866
+      NPC_Farmer_Walk_Down_5: 8650745275923346720
+      NPC_Farmer_Walk_Down_6: -4988875158568083158
+      NPC_Farmer_Walk_Up_0: -5730974778780433995
+      NPC_Farmer_Walk_Up_1: 4705956949262726265
+      NPC_Farmer_Walk_Up_2: 5934898392523142583
+      NPC_Farmer_Walk_Up_3: -8093613769778705177
+      NPC_Farmer_Walk_Up_4: 9041113516410634306
+      NPC_Farmer_Walk_Up_5: 2709214024119766894
+      NPC_Farmer_Walk_Up_6: -7972330348671542336
+      NPC_Farmer_Walk_Side_0: 5345802339285664934
+      NPC_Farmer_Walk_Side_1: -5767642764857722888
+      NPC_Farmer_Walk_Side_2: 8046993229636817270
+      NPC_Farmer_Walk_Side_3: -1433342102099091432
+      NPC_Farmer_Walk_Side_4: -2630907167186352147
+      NPC_Farmer_Walk_Side_5: -3183698483857491076
+      NPC_Farmer_Walk_Side_6: 8925287704445441848
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

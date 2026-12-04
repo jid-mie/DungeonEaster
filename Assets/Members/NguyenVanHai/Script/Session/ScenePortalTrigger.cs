@@ -39,15 +39,10 @@ namespace DungeonEater.Session
         private Transform cachedPlayer;
         private bool isPlayerNearby = false;
         private bool isTransitioning = false;
-        private int selectedDungeonFloor;
-
-        private bool IsDungeonEntrance => targetSceneName == "Dungeon";
-        private int MaxDungeonFloor => Mathf.Clamp(GameSessionManager.Instance?.Data.unlockedFloor ?? 1, 1, 5);
 
         private void Update()
         {
-            if (isTransitioning || Time.timeScale == 0f ||
-                (SceneTransitionManager.Instance != null && SceneTransitionManager.Instance.IsTransitioning)) return;
+            if (isTransitioning) return;
 
             if (cachedPlayer == null || !cachedPlayer.gameObject.activeInHierarchy)
             {
@@ -57,16 +52,8 @@ namespace DungeonEater.Session
 
             float dist = Vector2.Distance(transform.position, cachedPlayer.position);
             isPlayerNearby = dist <= interactRadius;
-            if (!isPlayerNearby) return;
 
-            if (IsDungeonEntrance)
-            {
-                int maxFloor = MaxDungeonFloor;
-                if (selectedDungeonFloor == 0) selectedDungeonFloor = maxFloor;
-                if (Input.GetKeyDown(KeyCode.R)) selectedDungeonFloor = selectedDungeonFloor % maxFloor + 1;
-            }
-
-            if (Input.GetKeyDown(interactKey))
+            if (isPlayerNearby && Input.GetKeyDown(interactKey))
             {
                 TryTriggerTransition();
             }
@@ -81,11 +68,6 @@ namespace DungeonEater.Session
             }
 
             var session = GameSessionManager.Instance;
-            if (IsDungeonEntrance && session?.Data.ending == "destroyed")
-            {
-                DungeonBannerToast.Show("Hầm ngục đã sụp đổ cùng Gwyn.", UIKit.Highlight, 2.8f);
-                return;
-            }
             if (blockDuringRestaurantShift && TavernShift.Instance != null && TavernShift.Instance.IsRunning)
             {
                 DungeonBannerToast.Show("Quán đang mở cửa đón khách! Hãy đóng cửa tại Quầy thanh toán trước khi ra ngoài.", UIKit.Bad, 2.8f);
@@ -104,8 +86,10 @@ namespace DungeonEater.Session
             if (session != null)
             {
                 GameDayPhase? next = changePhaseOnEnter ? nextPhaseOnEnter : (GameDayPhase?)null;
-                string spawn = IsDungeonEntrance ? $"Floor{Mathf.Clamp(selectedDungeonFloor, 1, MaxDungeonFloor)}_Start" : targetSpawnId;
-                session.TransitionToScene(targetSceneName, spawn, next);
+                if (!session.TransitionToScene(targetSceneName, targetSpawnId, next))
+                {
+                    isTransitioning = false; // đang có chuyển cảnh khác: cho phép bấm lại thay vì kẹt cổng
+                }
             }
             else if (SceneTransitionManager.Instance != null)
             {
@@ -131,14 +115,12 @@ namespace DungeonEater.Session
 
         private void OnGUI()
         {
-            if (!isPlayerNearby || isTransitioning || Time.timeScale == 0f || Camera.main == null) return;
+            if (!isPlayerNearby || isTransitioning || Camera.main == null) return;
 
             Vector3 screenPos = Camera.main.WorldToScreenPoint(transform.position + Vector3.up * 1.1f);
             if (screenPos.z <= 0f) return;
 
             string label = $"Nhấn [{interactKey}] {promptText}";
-            if (IsDungeonEntrance && MaxDungeonFloor > 1)
-                label = $"{label} · Tầng {selectedDungeonFloor}   [R] Đổi tầng";
             float width = Mathf.Max(190f, label.Length * 8.5f);
             GUI.backgroundColor = new Color(0.12f, 0.08f, 0.05f, 0.92f);
             GUI.contentColor = new Color(1f, 0.88f, 0.42f, 1f);

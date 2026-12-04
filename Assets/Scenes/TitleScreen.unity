@@ -211,8 +211,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   iconCatalog: {fileID: 11400000, guid: e92135d4c7517104cad3b5f979f70727, type: 2}
-  startingGold: 10000
-  startingReputation: 1000
+  startingGold: 0
+  startingReputation: 0
   autoLoadSaveOnStart: 1
   showDayPhaseBadge: 1
 --- !u!114 &384304277

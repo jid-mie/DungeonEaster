@@ -1,0 +1,576 @@
+fileFormatVersion: 2
+guid: d56a2ba199423557d89e6a3f10d96cf7
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.01775}
+  spritePixelsToUnits: 51.11
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Down_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 338
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e87b870255870a0ef28831e8f94c8ef
+      internalID: -8497611696327111407
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Down_1
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 338
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 338b84a717f6b645a53a390cec4274da
+      internalID: -4573122359452597502
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Down_2
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 338
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7ab2ee054de19a842be11bd96754192
+      internalID: -2622142710564518380
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Down_3
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 338
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7202c7ea9443f4b6fa25546687c360a4
+      internalID: -4113677351878535760
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Down_4
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 338
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b6c48e2151548c867452d2f088a1670
+      internalID: 4727109574621700879
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Down_5
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 338
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5e6af8069a12b5da405d77df005cac5
+      internalID: -3029455361031364351
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Down_6
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 338
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e1f813e1c4080002655db9bac68a54d
+      internalID: -2717629190363915223
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Up_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 169
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dab6688cebc4eef524ce49189887598d
+      internalID: 2497808770396546793
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Up_1
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 169
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6db49f5eeb48da0172dc41ab4024fc78
+      internalID: -1995519278561988546
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Up_2
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 169
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41fa03f79dcdc32b0354e1302637edb1
+      internalID: 2349365262142152970
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Up_3
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 169
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e0f08bfa0da734d2a052d3751c975f
+      internalID: -3533540668011844406
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Up_4
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 169
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a1c4b8cadcbdb8f463852718065622f
+      internalID: -6384080846083307822
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Up_5
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 169
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3030d51ef74c2c460a4788da8554c87
+      internalID: 3015723951084967694
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Up_6
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 169
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57f7708b4bc12efe44836398ff2bdfe8
+      internalID: 2575506490221165703
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Side_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba90bcef4b495e278542949ecfea446a
+      internalID: -2775150396246905582
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Side_1
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 0
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eb6b1f2b819bb3bb76cafa65225eba1
+      internalID: -9162139441073419341
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Side_2
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 0
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 901e0ce03cd3f6ff02aba2e420258cfb
+      internalID: -3573990525370263755
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Side_3
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 0
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1c7765a6164a2ed5e3c41dd2d6a8179
+      internalID: 8473102477628077696
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Side_4
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 0
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec9427bce42a920bda92b3379c26a88
+      internalID: -5634832622234721950
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Side_5
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 0
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a53f2086fdf893889bccb23a95fabb8
+      internalID: 2247962356725526920
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Villager_Walk_Side_6
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 0
+        width: 92
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ee08cd3b8a2795cefc3312930279bf4
+      internalID: -547350377510641346
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      NPC_Villager_Walk_Down_0: -8497611696327111407
+      NPC_Villager_Walk_Down_1: -4573122359452597502
+      NPC_Villager_Walk_Down_2: -2622142710564518380
+      NPC_Villager_Walk_Down_3: -4113677351878535760
+      NPC_Villager_Walk_Down_4: 4727109574621700879
+      NPC_Villager_Walk_Down_5: -3029455361031364351
+      NPC_Villager_Walk_Down_6: -2717629190363915223
+      NPC_Villager_Walk_Up_0: 2497808770396546793
+      NPC_Villager_Walk_Up_1: -1995519278561988546
+      NPC_Villager_Walk_Up_2: 2349365262142152970
+      NPC_Villager_Walk_Up_3: -3533540668011844406
+      NPC_Villager_Walk_Up_4: -6384080846083307822
+      NPC_Villager_Walk_Up_5: 3015723951084967694
+      NPC_Villager_Walk_Up_6: 2575506490221165703
+      NPC_Villager_Walk_Side_0: -2775150396246905582
+      NPC_Villager_Walk_Side_1: -9162139441073419341
+      NPC_Villager_Walk_Side_2: -3573990525370263755
+      NPC_Villager_Walk_Side_3: 8473102477628077696
+      NPC_Villager_Walk_Side_4: -5634832622234721950
+      NPC_Villager_Walk_Side_5: 2247962356725526920
+      NPC_Villager_Walk_Side_6: -547350377510641346
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

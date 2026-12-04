@@ -1,5 +1,4 @@
-using System.Collections.Generic;
-using NguyenVanHai.Enemies;
+using System.Collections;
 using UnityEngine;
 
 namespace NguyenVanHai.Combat
@@ -20,16 +19,12 @@ namespace NguyenVanHai.Combat
 
         private Vector2 moveDirection;
         private Rigidbody2D rb;
-        private bool finished;
-        private readonly List<RaycastHit2D> contacts = new List<RaycastHit2D>(8);
-        private readonly HashSet<EnemyBase> hitEnemies = new HashSet<EnemyBase>();
-        private readonly ContactFilter2D contactFilter = new ContactFilter2D { useTriggers = true };
+        private bool hasHit = false;
 
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
             rb.gravityScale = 0f;
-            rb.freezeRotation = true;
             rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
 
             var col = GetComponent<Collider2D>();
@@ -51,77 +46,37 @@ namespace NguyenVanHai.Combat
             Destroy(gameObject, lifeTime);
         }
 
-        private void FixedUpdate()
-        {
-            if (finished || moveDirection.sqrMagnitude <= 0.001f) return;
-
-            rb.Cast(moveDirection, contactFilter, contacts, speed * Time.fixedDeltaTime);
-            contacts.Sort(CompareContacts);
-            foreach (var contact in contacts)
-            {
-                if (!ResolveContact(contact.collider)) continue;
-                rb.position += moveDirection * contact.distance;
-                break;
-            }
-        }
-
-        private static int CompareContacts(RaycastHit2D first, RaycastHit2D second)
-        {
-            int order = first.distance.CompareTo(second.distance);
-            if (order != 0) return order;
-            return IsBarrier(second.collider).CompareTo(IsBarrier(first.collider));
-        }
-
         private void OnTriggerEnter2D(Collider2D other)
         {
-            ResolveContact(other);
-        }
-
-        // Returns true when the arrow cannot travel beyond this contact.
-        private bool ResolveContact(Collider2D other)
-        {
-            if (finished || other == null) return false;
-
-            var enemy = other.GetComponentInParent<EnemyBase>();
-            if (enemy != null)
+            // Bỏ qua va chạm với Player (cả Tag Player lẫn component HunterPlayer) hoặc đạn khác
+            if (other.CompareTag("Player") 
+                || other.GetComponentInParent<HunterPlayer>() != null 
+                || other.GetComponent<ArrowProjectile>() != null)
             {
-                if (!enemy.IsAlive || !hitEnemies.Add(enemy)) return false;
-                HunterPlayer.ApplyCombatHit(enemy, damage, moveDirection * knockbackForce);
+                return;
+            }
+
+            // Gây sát thương cho quái vật
+            var enemy = other.GetComponentInParent<NguyenVanHai.Enemies.EnemyBase>();
+            if (enemy != null && enemy.IsAlive)
+            {
+                enemy.TakeDamage(damage, moveDirection * knockbackForce);
+
                 if (!isPiercing)
                 {
-                    finished = true;
-                    rb.velocity = Vector2.zero;
+                    hasHit = true;
                     Destroy(gameObject);
-                    return true;
                 }
-                return false;
+                return;
             }
 
-            if (IsBarrier(other))
+            // Va chạm với vật cản / tường
+            if (!other.isTrigger && !hasHit)
             {
-                finished = true;
+                hasHit = true;
                 rb.velocity = Vector2.zero;
-                Destroy(gameObject, 0.12f);
-                return true;
+                Destroy(gameObject, 0.05f);
             }
-
-            return false;
-        }
-
-        internal static bool HasBarrierBetween(Vector2 start, Vector2 end)
-        {
-            if ((start - end).sqrMagnitude <= 0.0001f) return false;
-            foreach (var hit in Physics2D.LinecastAll(start, end))
-                if (IsBarrier(hit.collider)) return true;
-            return false;
-        }
-
-        private static bool IsBarrier(Collider2D collider)
-        {
-            return collider != null && !collider.isTrigger
-                && collider.GetComponentInParent<HunterPlayer>() == null
-                && collider.GetComponentInParent<EnemyBase>() == null
-                && collider.GetComponentInParent<ArrowProjectile>() == null;
         }
     }
 }

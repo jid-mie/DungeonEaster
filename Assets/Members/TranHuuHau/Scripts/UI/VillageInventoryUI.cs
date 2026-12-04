@@ -227,6 +227,7 @@ namespace DungeonEater.TranHuuHau.UI
                     $"Đang chọn <b>{it.displayName}</b>\n<color=#{UIKit.Hex(UIKit.TextDim)}>Bấm vào 1 ô Quick Item [1-4] bên dưới để gán nhanh.</color>");
                 windowView.SetInfo(
                     $"<b>{it.displayName}</b>  <color=#{UIKit.Hex(UIKit.Rep)}>[{it.category}]</color>  ·  <color=#{UIKit.Hex(UIKit.Gold)}>Bán: {it.sellPrice} Vàng</color>\n{it.description}");
+                windowView.SetDiscardActions(true, () => DiscardSelected(inv, false), () => DiscardSelected(inv, true));
             }
             else
             {
@@ -234,6 +235,22 @@ namespace DungeonEater.TranHuuHau.UI
                     "<b>Hành trang trong Làng</b>\n<color=#" + UIKit.Hex(UIKit.TextDim) + ">Bấm vào 1 ô túi để xem chi tiết hoặc gán xuống Quick Item. Bấm ô Quick để tháo.</color>");
                 windowView.SetInfo(
                     "Ghé thăm Tiệm Trưởng Làng để mua thêm Bình máu, Lựu đạn hoặc bán lại nguyên liệu thu thập từ hầm ngục.");
+                windowView.SetDiscardActions(false);
+            }
+        }
+
+        private void DiscardSelected(VillageInventory inv, bool dropAll)
+        {
+            if (inv == null || selectedBagIndex < 0 || selectedBagIndex >= VillageInventory.DefaultSlotCount) return;
+            var slot = inv.Slots[selectedBagIndex];
+            if (slot == null || slot.IsEmpty) return;
+
+            int amount = dropAll ? slot.count : 1;
+            if (inv.RemoveItem(selectedBagIndex, amount))
+            {
+                if (inv.Slots[selectedBagIndex].IsEmpty) selectedBagIndex = -1;
+                DungeonEater.Core.SoundManager.Instance?.PlayPickup();
+                RefreshUI();
             }
         }
     }
