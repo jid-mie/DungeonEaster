@@ -135,6 +135,7 @@ public class HunterPlayer : MonoBehaviour
     // Movement & Facing
     private Vector2 moveInput;
     private Vector2 lastFacingDirection = Vector2.down;
+    private Vector2 animationFacing = Vector2.down;
     private Vector2 dashDirection;
 
     // Combo system
@@ -143,6 +144,7 @@ public class HunterPlayer : MonoBehaviour
 
     // Bow charging
     private float currentChargeTime = 0f;
+    private float bowReleaseEndTime;
 
     // Component references
     private Rigidbody2D rb;
@@ -158,6 +160,8 @@ public class HunterPlayer : MonoBehaviour
     private int hashIsAttack;
     private int hashDash;
     private int hashWeaponType;
+    private int hashIsChargingBow;
+    private int hashTeleport;
 
     private bool hasParamMoveX;
     private bool hasParamMoveY;
@@ -166,6 +170,8 @@ public class HunterPlayer : MonoBehaviour
     private bool hasParamIsAttack;
     private bool hasParamDash;
     private bool hasParamWeaponType;
+    private bool hasParamIsChargingBow;
+    private bool hasParamTeleport;
 
     private float poisonMarshTimer = 0f;
     private float slowTimer = 0f;
@@ -231,6 +237,7 @@ public class HunterPlayer : MonoBehaviour
         originalMoveSpeed = moveSpeed;
 
         InitializeAnimatorHashes();
+        if (hasParamWeaponType) animator.SetInteger(hashWeaponType, (int)currentWeapon);
         InitializeBowVisual();
     }
 
@@ -333,9 +340,6 @@ public class HunterPlayer : MonoBehaviour
             lastFacingDirection = moveInput.normalized;
         }
 
-        bool isMoving = moveInput.sqrMagnitude > 0.01f && combatState == HunterCombatState.Normal;
-        UpdateAnimator(moveInput, isMoving);
-
         // 2. Dash (Phím Space)
         if (Input.GetKeyDown(KeyCode.Space))
         {
@@ -362,6 +366,12 @@ public class HunterPlayer : MonoBehaviour
 
         // 6. Tấn công (Combat Inputs)
         HandleCombatActions();
+
+        if (combatState == HunterCombatState.ChargingBow
+            || (combatState == HunterCombatState.Normal && currentWeapon == WeaponType.Bow && moveInput.sqrMagnitude <= 0.01f))
+            lastFacingDirection = GetMouseAimDirection();
+
+        UpdateAnimator(moveInput, moveInput.sqrMagnitude > 0.01f && combatState == HunterCombatState.Normal);
     }
 
     private void HandleCombatActions()
@@ -407,7 +417,6 @@ public class HunterPlayer : MonoBehaviour
                 {
                     PerformBowChargedShot(currentChargeTime);
                     currentChargeTime = 0f;
-                    combatState = HunterCombatState.Normal;
                 }
             }
         }
@@ -641,7 +650,7 @@ public class HunterPlayer : MonoBehaviour
             mouseScreen.z = Mathf.Abs(Camera.main.transform.position.z);
             Vector3 mouseWorld = Camera.main.ScreenToWorldPoint(mouseScreen);
             mouseWorld.z = 0f;
-            Vector2 dir = ((Vector2)mouseWorld - (Vector2)transform.position).normalized;
+            Vector2 dir = ((Vector2)mouseWorld - GetBowMuzzlePosition()).normalized;
             if (dir.sqrMagnitude > 0.001f) return dir;
         }
         return lastFacingDirection != Vector2.zero ? lastFacingDirection : Vector2.down;
@@ -652,13 +661,14 @@ public class HunterPlayer : MonoBehaviour
         combatState = HunterCombatState.Attacking;
         Vector2 shootDir = GetMouseAimDirection();
         lastFacingDirection = shootDir;
-        UpdateAnimator(shootDir, false); // Quay người theo hướng ngắm chuột, không vung kiếm
+        UpdateAnimator(shootDir, false);
+        bowReleaseEndTime = Time.time + 0.22f;
+        TriggerAttackAnimation();
 
         var cfg = NguyenVanHai.Data.DungeonCombatDatabase.GetPlayerConfig();
         float quickDmg = (cfg != null ? cfg.bowQuickDamage : 15f) * DungeonEater.TranHuuHau.Upgrade.UpgradeSystem.BowLightMultiplier;
 
-        SpawnArrow(shootDir, arrowSpeed, quickDmg, false);
-        DungeonEater.Polish.GameJuice.PlayerShoot(false);
+        StartCoroutine(ReleaseArrowAfterPose(shootDir, arrowSpeed, quickDmg, false));
         StartCoroutine(ResetAttackState(0.3f));
     }
 
@@ -667,7 +677,9 @@ public class HunterPlayer : MonoBehaviour
         combatState = HunterCombatState.Attacking;
         Vector2 shootDir = GetMouseAimDirection();
         lastFacingDirection = shootDir;
-        UpdateAnimator(shootDir, false); // Quay người theo hướng ngắm chuột, không vung kiếm
+        UpdateAnimator(shootDir, false);
+        bowReleaseEndTime = Time.time + 0.22f;
+        TriggerAttackAnimation();
 
         var cfg = NguyenVanHai.Data.DungeonCombatDatabase.GetPlayerConfig();
         float minChargeDmg = cfg != null ? cfg.bowChargeMinDamage : 20f;
@@ -677,8 +689,7 @@ public class HunterPlayer : MonoBehaviour
         float damage = Mathf.Lerp(minChargeDmg, maxChargeDmg, chargeRatio) * DungeonEater.TranHuuHau.Upgrade.UpgradeSystem.BowChargeMultiplier;
         float speed = Mathf.Lerp(arrowSpeed, arrowSpeed * 1.5f, chargeRatio);
 
-        SpawnArrow(shootDir, speed, damage, chargeRatio >= 0.8f);
-        DungeonEater.Polish.GameJuice.PlayerShoot(chargeRatio >= 0.8f);
+        StartCoroutine(ReleaseArrowAfterPose(shootDir, speed, damage, chargeRatio >= 0.8f));
         StartCoroutine(ResetAttackState(0.35f));
     }
 
@@ -687,14 +698,15 @@ public class HunterPlayer : MonoBehaviour
         combatState = HunterCombatState.Attacking;
         Vector2 shootDir = GetMouseAimDirection();
         lastFacingDirection = shootDir;
-        UpdateAnimator(shootDir, false); // Quay người theo hướng ngắm chuột, không vung kiếm
+        UpdateAnimator(shootDir, false);
+        bowReleaseEndTime = Time.time + 0.22f;
+        TriggerAttackAnimation();
 
         var cfg = NguyenVanHai.Data.DungeonCombatDatabase.GetPlayerConfig();
         float skillDmg = (cfg != null ? cfg.bowSkillDamage : 40f) * DungeonEater.TranHuuHau.Upgrade.UpgradeSystem.BowSkillMultiplier;
 
         // Mũi tên phép xuyên thấu
-        SpawnArrow(shootDir, arrowSpeed * 1.4f, skillDmg, true);
-        DungeonEater.Polish.GameJuice.PlayerShoot(true);
+        StartCoroutine(ReleaseArrowAfterPose(shootDir, arrowSpeed * 1.4f, skillDmg, true));
         StartCoroutine(ResetAttackState(0.4f));
     }
 
@@ -790,11 +802,64 @@ public class HunterPlayer : MonoBehaviour
         targetCollider.SendMessage("TakeDamage", damage, SendMessageOptions.DontRequireReceiver);
     }
 
-    private void SpawnArrow(Vector2 direction, float speed, float damage, bool isPiercing)
+    private Vector2 GetBowMuzzlePosition()
+    {
+        if (firePoint != null) return firePoint.position;
+        if (spriteRenderer == null || spriteRenderer.sprite == null)
+            return transform.TransformPoint(new Vector3(0f, 0.52f, 0f));
+
+        Sprite sprite = spriteRenderer.sprite;
+        Vector2 bowAnchor;
+        // Bow/arrow intersection in each cell of HunterBowDraw_4Dir, measured in sprite UVs.
+        // Convert through the sprite pivot and PPU so the muzzle follows player scale as well.
+        switch (sprite.name)
+        {
+            case "HunterBowDraw_Down": bowAnchor = new Vector2(0.65f, 0.57f); break;
+            case "HunterBowDraw_Up": bowAnchor = new Vector2(0.70f, 0.63f); break;
+            case "HunterBowDraw_Left": bowAnchor = new Vector2(0.26f, 0.59f); break;
+            case "HunterBowDraw_Right": bowAnchor = new Vector2(0.72f, 0.59f); break;
+            default: return spriteRenderer.bounds.center;
+        }
+        Vector2 local = (Vector2.Scale(sprite.rect.size, bowAnchor) - sprite.pivot) / sprite.pixelsPerUnit;
+        if (spriteRenderer.flipX) local.x = -local.x;
+        if (spriteRenderer.flipY) local.y = -local.y;
+        return spriteRenderer.transform.TransformPoint(local);
+    }
+
+    private IEnumerator ReleaseArrowAfterPose(Vector2 direction, float speed, float damage, bool isPiercing)
+    {
+        // Lock the aim at the input frame, but spawn from the pose shown at release.
+        Vector2 target = GetBowMuzzlePosition() + direction * 100f;
+        Camera camera = Camera.main;
+        if (camera != null)
+        {
+            Vector3 mouse = Input.mousePosition;
+            mouse.z = Mathf.Abs(camera.transform.position.z - transform.position.z);
+            target = camera.ScreenToWorldPoint(mouse);
+        }
+
+        // BowShoot holds its drawn pose for two 0.075s frames before returning to idle.
+        yield return new WaitForSeconds(0.075f);
+        if (combatState != HunterCombatState.Attacking || currentWeapon != WeaponType.Bow)
+            yield break;
+
+        Vector3 muzzleLocal = transform.InverseTransformPoint(GetBowMuzzlePosition());
+        // At 0.15s the clip removes the drawn arrow; release the projectile on that frame.
+        yield return new WaitForSeconds(0.075f);
+        if (combatState != HunterCombatState.Attacking || currentWeapon != WeaponType.Bow)
+            yield break;
+
+        Vector2 origin = firePoint != null ? (Vector2)firePoint.position : (Vector2)transform.TransformPoint(muzzleLocal);
+        Vector2 aim = target - origin;
+        if (aim.sqrMagnitude > 0.001f) direction = aim.normalized;
+        SpawnArrow(origin, direction, speed, damage, isPiercing);
+        DungeonEater.Polish.GameJuice.PlayerShoot(isPiercing);
+    }
+
+    private void SpawnArrow(Vector2 origin, Vector2 direction, float speed, float damage, bool isPiercing)
     {
         if (CheatOneHitKillEnabled) damage = CheatOneHitDamage;
-        // Vị trí xuất phát dịch ra ngoài tâm nhân vật 0.6m theo hướng bắn để không bị kẹt
-        Vector3 spawnPos = firePoint != null ? firePoint.position : transform.position + (Vector3)(direction * 0.6f);
+        Vector3 spawnPos = new Vector3(origin.x, origin.y, transform.position.z);
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         Quaternion rot = Quaternion.Euler(0, 0, angle);
 
@@ -932,7 +997,11 @@ public class HunterPlayer : MonoBehaviour
     {
         if (bowHolder == null) return;
 
-        bool isBowActive = (currentWeapon == WeaponType.Bow && combatState != HunterCombatState.Dead);
+        // The new character clips already contain the bow while drawing and releasing.
+        bool characterShowsBow = hasParamIsChargingBow
+            && (combatState == HunterCombatState.ChargingBow || Time.time < bowReleaseEndTime);
+        bool isBowActive = currentWeapon == WeaponType.Bow
+            && combatState != HunterCombatState.Dead && !characterShowsBow;
         if (bowHolder.gameObject.activeSelf != isBowActive)
         {
             bowHolder.gameObject.SetActive(isBowActive);
@@ -1106,25 +1175,38 @@ public class HunterPlayer : MonoBehaviour
     {
         if (animator == null) return;
 
+        float absX = Mathf.Abs(lastFacingDirection.x);
+        float absY = Mathf.Abs(lastFacingDirection.y);
+        bool horizontal = absX > absY || (Mathf.Approximately(absX, absY) && animationFacing.x != 0f);
+        animationFacing = horizontal ? new Vector2(Mathf.Sign(lastFacingDirection.x), 0f)
+            : new Vector2(0f, Mathf.Sign(lastFacingDirection.y));
+
         if (hasParamMoveX)
         {
-            animator.SetFloat(hashMoveX, isMoving ? direction.x : lastFacingDirection.x);
+            animator.SetFloat(hashMoveX, animationFacing.x);
         }
 
         if (hasParamMoveY)
         {
-            animator.SetFloat(hashMoveY, isMoving ? direction.y : lastFacingDirection.y);
+            animator.SetFloat(hashMoveY, animationFacing.y);
         }
 
         if (hasParamIsMoving)
         {
             animator.SetBool(hashIsMoving, isMoving);
         }
+
+        if (hasParamIsChargingBow)
+            animator.SetBool(hashIsChargingBow, combatState == HunterCombatState.ChargingBow);
+
+        // Every side-view clip now contains the actual facing; mirroring would make movement look backward.
+        if (spriteRenderer != null) spriteRenderer.flipX = false;
     }
 
     private void TriggerAttackAnimation()
     {
         if (animator == null) return;
+        if (hasParamIsChargingBow) animator.SetBool(hashIsChargingBow, false);
 
         if (hasParamIsAttack)
         {
@@ -1157,6 +1239,8 @@ public class HunterPlayer : MonoBehaviour
         hashIsAttack = Animator.StringToHash(isAttackParam);
         hashDash = Animator.StringToHash(dashTrigger);
         hashWeaponType = Animator.StringToHash(weaponTypeParam);
+        hashIsChargingBow = Animator.StringToHash("IsChargingBow");
+        hashTeleport = Animator.StringToHash("Teleport");
 
         foreach (var param in animator.parameters)
         {
@@ -1167,7 +1251,15 @@ public class HunterPlayer : MonoBehaviour
             else if (param.name == isAttackParam) hasParamIsAttack = true;
             else if (param.name == dashTrigger) hasParamDash = true;
             else if (param.name == weaponTypeParam) hasParamWeaponType = true;
+            else if (param.name == "IsChargingBow") hasParamIsChargingBow = true;
+            else if (param.name == "Teleport") hasParamTeleport = true;
         }
+    }
+
+    public void PlayTeleportAnimation()
+    {
+        if (animator != null && hasParamTeleport)
+            animator.SetTrigger(hashTeleport);
     }
 
     private void OnDrawGizmosSelected()

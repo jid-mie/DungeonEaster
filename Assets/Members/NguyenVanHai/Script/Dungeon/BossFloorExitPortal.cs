@@ -248,6 +248,7 @@ namespace NguyenVanHai.Dungeon
                 rb.position = new Vector2(targetPos.x, targetPos.y);
             }
 
+            hunter.PlayTeleportAnimation();
             hunter.transform.position = targetPos;
             Physics2D.SyncTransforms();
 

@@ -192,6 +192,7 @@ namespace NguyenVanHai.Dungeon
                 rb.position = new Vector2(finalPos.x, finalPos.y);
             }
 
+            player.PlayTeleportAnimation();
             player.transform.position = finalPos;
             Physics2D.SyncTransforms();
         }
