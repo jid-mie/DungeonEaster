@@ -51,9 +51,13 @@ namespace NguyenVanHai.Enemies
         protected bool isAttacking = false;
         protected bool isDead = false;
         protected bool isBoss = false;
+        protected bool roomDormant;
         protected Color baseTintColor = Color.white;
+        private float grenadeMovementUntil;
+        private float grenadeMovementScale = 1f;
 
         public bool IsAlive => !isDead && currentHealth > 0;
+        public bool IsDefeated => isDead;
         public float HealthPercent => Mathf.Clamp01(currentHealth / maxHealth);
         public event Action<EnemyBase> OnDeath;
 
@@ -154,7 +158,15 @@ namespace NguyenVanHai.Enemies
 
         protected virtual void Update()
         {
-            if (isDead) return;
+            if (isDead || roomDormant) return;
+
+            bool grenadeSlowing = Time.time < grenadeMovementUntil;
+            if (grenadeSlowing && grenadeMovementScale == 0f)
+            {
+                if (rb != null) rb.velocity = Vector2.zero;
+                UpdateAnimator();
+                return;
+            }
 
             if (targetPlayer == null || !targetPlayer.isActiveAndEnabled)
             {
@@ -174,7 +186,16 @@ namespace NguyenVanHai.Enemies
             float dist = Vector2.Distance(transform.position, targetPlayer.transform.position);
 
             UpdateAI(dist);
+            if (grenadeSlowing && rb != null) rb.velocity *= grenadeMovementScale;
             UpdateAnimator();
+        }
+
+        public void ApplyGrenadeMovement(float scale, float duration)
+        {
+            if (!IsAlive || (Time.time < grenadeMovementUntil && scale > grenadeMovementScale)) return;
+            grenadeMovementScale = scale;
+            grenadeMovementUntil = Time.time + (isBoss && scale == 0f ? Mathf.Min(duration, 1f) : duration);
+            if (scale == 0f && rb != null) rb.velocity = Vector2.zero;
         }
 
         protected void FindPlayer()
@@ -183,6 +204,14 @@ namespace NguyenVanHai.Enemies
         }
 
         protected abstract void UpdateAI(float distanceToPlayer);
+
+        public void SetRoomDormant(bool dormant)
+        {
+            if (isDead) return;
+            roomDormant = dormant;
+            SetPhysicsLocked(dormant);
+            if (dormant) UpdateAnimator();
+        }
 
         /// <summary>
         /// Khóa/Mở vị trí vật lý Rigidbody2D:
@@ -288,7 +317,7 @@ namespace NguyenVanHai.Enemies
 
         public virtual void TakeDamage(float dmg, Vector2 knockback = default)
         {
-            if (isDead) return;
+            if (isDead || roomDormant) return;
 
             currentHealth -= dmg;
             if (flash != null) flash.Flash();

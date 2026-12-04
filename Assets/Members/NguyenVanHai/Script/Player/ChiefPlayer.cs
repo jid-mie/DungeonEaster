@@ -57,6 +57,7 @@ public class ChiefPlayer : MonoBehaviour
     // Movement & Facing state
     private Vector2 moveInput;
     private Vector2 lastFacingDirection = Vector2.down; // Mặc định quay mặt xuống dưới (Down)
+    private Vector2 animationFacing = Vector2.down;
     private bool isMoving;
     private bool canMove = true;
 
@@ -180,15 +181,20 @@ public class ChiefPlayer : MonoBehaviour
 
         isMoving = direction.sqrMagnitude > 0.01f;
 
-        // Cập nhật MoveX, MoveY (cho 2D Simple Directional Blend Tree)
+        float absX = Mathf.Abs(lastFacingDirection.x);
+        float absY = Mathf.Abs(lastFacingDirection.y);
+        bool horizontal = absX > absY || (Mathf.Approximately(absX, absY) && animationFacing.x != 0f);
+        animationFacing = horizontal ? new Vector2(Mathf.Sign(lastFacingDirection.x), 0f)
+            : new Vector2(0f, Mathf.Sign(lastFacingDirection.y));
+
         if (hasParamMoveX)
         {
-            animator.SetFloat(hashMoveX, isMoving ? direction.x : lastFacingDirection.x);
+            animator.SetFloat(hashMoveX, animationFacing.x);
         }
 
         if (hasParamMoveY)
         {
-            animator.SetFloat(hashMoveY, isMoving ? direction.y : lastFacingDirection.y);
+            animator.SetFloat(hashMoveY, animationFacing.y);
         }
 
         // Cập nhật IsMoving & Speed nếu Animator Controller có khai báo
@@ -205,12 +211,12 @@ public class ChiefPlayer : MonoBehaviour
         // Cập nhật LastMoveX, LastMoveY (dành cho Idle Blend Tree 4 hướng nếu mở rộng)
         if (hasParamLastMoveX)
         {
-            animator.SetFloat(hashLastMoveX, lastFacingDirection.x);
+            animator.SetFloat(hashLastMoveX, animationFacing.x);
         }
 
         if (hasParamLastMoveY)
         {
-            animator.SetFloat(hashLastMoveY, lastFacingDirection.y);
+            animator.SetFloat(hashLastMoveY, animationFacing.y);
         }
     }
 

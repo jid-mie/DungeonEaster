@@ -59,6 +59,14 @@ namespace NguyenVanHai.Dungeon
             TryStartCombatEncounter(other);
         }
 
+        private void Start()
+        {
+            if (isCombatActive || isCleared) return;
+
+            CollectAliveEnemiesInRoom();
+            foreach (var enemy in trackedEnemies) enemy.SetRoomDormant(true);
+        }
+
         private void OnTriggerStay2D(Collider2D other)
         {
             // Bảo đảm kích hoạt cả trong trường hợp Player dịch chuyển (Teleport) thẳng vào giữa vùng Trigger
@@ -85,9 +93,11 @@ namespace NguyenVanHai.Dungeon
             if (isCombatActive || isCleared) return;
 
             var player = other.GetComponent<HunterPlayer>() ?? other.GetComponentInParent<HunterPlayer>();
-            if (player == null || !player.isActiveAndEnabled) return;
+            if (player == null || !player.isActiveAndEnabled || player.CurrentHealth <= 0f ||
+                !zoneCollider.OverlapPoint(player.transform.position)) return;
 
-            CollectAliveEnemiesInRoom();
+            if (trackedEnemies.Count == 0) CollectAliveEnemiesInRoom();
+            trackedEnemies.RemoveAll(enemy => enemy == null || !enemy.IsAlive);
 
             if (trackedEnemies.Count == 0)
             {
@@ -100,6 +110,7 @@ namespace NguyenVanHai.Dungeon
 
             for (int i = 0; i < trackedEnemies.Count; i++)
             {
+                trackedEnemies[i].SetRoomDormant(false);
                 trackedEnemies[i].OnDeath += HandleTrackedEnemyDeath;
             }
 
@@ -148,7 +159,7 @@ namespace NguyenVanHai.Dungeon
                 {
                     if (hits[i] == null || hits[i] == zoneCollider) continue;
                     var enemy = hits[i].GetComponent<EnemyBase>() ?? hits[i].GetComponentInParent<EnemyBase>();
-                    AddEnemyIfAlive(enemy);
+                    if (enemy != null && zoneCollider.OverlapPoint(enemy.transform.position)) AddEnemyIfAlive(enemy);
                 }
             }
         }

@@ -1,4 +1,6 @@
+using System.Collections;
 using System.Collections.Generic;
+using DungeonEater.Session;
 using UnityEngine;
 using NguyenVanHai.Enemies;
 
@@ -22,6 +24,9 @@ namespace NguyenVanHai.Dungeon
         [Tooltip("Kéo 1 Empty GameObject đánh dấu vị trí bắt đầu ở Tầng kế tiếp")]
         [SerializeField] private Transform nextFloorSpawnPoint;
         [SerializeField] private string nextFloorName = "Tầng 2";
+        [SerializeField, Range(2, 5)] private int nextFloorNumber = 2;
+        [SerializeField, Min(1)] private int requiredRestaurantLevel = 1;
+        [SerializeField] private bool opensEnding;
 
         [Header("--- Hiển thị Cổng (Tùy chọn) ---")]
         [Tooltip("Nếu hình cánh cửa/cổng nằm ở GameObject con thì kéo vào đây. Nếu để trống sẽ tự ẩn/hiện SpriteRenderer trên chính object này.")]
@@ -35,18 +40,19 @@ namespace NguyenVanHai.Dungeon
         private SpriteRenderer[] ownRenderers;
         private Collider2D[] ownColliders;
         private HunterPlayer hunter;
+        private readonly HashSet<EnemyBase> remainingBosses = new HashSet<EnemyBase>();
 
         private bool isPortalUnlocked = false;
         private bool isPlayerNearby = false;
-        private float nextPollTime = 0f;
         private float nextAllowedUseTime = -99f;
 
         public bool IsPortalUnlocked => isPortalUnlocked;
 
         private void Awake()
         {
-            if (portalVisualObject == null)
+            if (portalVisualObject == null || portalVisualObject == gameObject)
             {
+                portalVisualObject = null;
                 ownRenderers = GetComponentsInChildren<SpriteRenderer>(true);
                 ownColliders = GetComponentsInChildren<Collider2D>(true);
             }
@@ -56,47 +62,30 @@ namespace NguyenVanHai.Dungeon
         {
             SetPortalVisible(false);
 
-            int aliveCount = 0;
-            for (int i = 0; i < bossesToDefeat.Count; i++)
+            if (bossesToDefeat.Count == 0 || bossesToDefeat.Exists(boss => boss == null))
             {
-                var boss = bossesToDefeat[i];
-                if (boss != null && boss.IsAlive)
-                {
-                    boss.OnDeath += HandleBossDeath;
-                    aliveCount++;
-                }
+                Debug.LogError($"[BossFloorExitPortal] '{name}' chưa được gán đầy đủ boss.");
+                return;
             }
 
-            // Nếu người dùng không kéo Boss nào hoặc tất cả đã chết sẵn -> mở luôn tránh soft-lock
-            if (bossesToDefeat.Count > 0 && aliveCount == 0)
+            foreach (var boss in bossesToDefeat)
             {
-                UnlockPortal(false);
+                // Máu bằng 0 trước khi Awake chạy chưa phải là trạng thái đã chết.
+                if (!boss.IsDefeated && remainingBosses.Add(boss)) boss.OnDeath += HandleBossDeath;
             }
+
+            if (remainingBosses.Count == 0) UnlockPortal(false);
         }
 
         private void OnDestroy()
         {
-            for (int i = 0; i < bossesToDefeat.Count; i++)
-            {
-                if (bossesToDefeat[i] != null)
-                {
-                    bossesToDefeat[i].OnDeath -= HandleBossDeath;
-                }
-            }
+            foreach (var boss in remainingBosses)
+                if (boss != null) boss.OnDeath -= HandleBossDeath;
         }
 
         private void Update()
         {
-            // 1. Khi cổng chưa mở: kiểm tra dự phòng mỗi 0.3s phòng trường hợp Boss bị Destroy đột ngột
-            if (!isPortalUnlocked)
-            {
-                if (bossesToDefeat.Count > 0 && Time.time >= nextPollTime)
-                {
-                    nextPollTime = Time.time + 0.3f;
-                    CheckAllBossesDefeated();
-                }
-                return;
-            }
+            if (Time.timeScale == 0f || !isPortalUnlocked) return;
 
             // 2. Khi cổng đã mở: kiểm tra Player lại gần nhấn [F]
             if (Time.time < nextAllowedUseTime)
@@ -122,27 +111,8 @@ namespace NguyenVanHai.Dungeon
 
         private void HandleBossDeath(EnemyBase deadBoss)
         {
-            if (deadBoss != null)
-            {
-                deadBoss.OnDeath -= HandleBossDeath;
-            }
-            CheckAllBossesDefeated();
-        }
-
-        private void CheckAllBossesDefeated()
-        {
-            if (isPortalUnlocked) return;
-
-            for (int i = 0; i < bossesToDefeat.Count; i++)
-            {
-                var boss = bossesToDefeat[i];
-                if (boss != null && boss.gameObject.activeInHierarchy && boss.IsAlive)
-                {
-                    return; // Vẫn còn ít nhất 1 Boss sống
-                }
-            }
-
-            UnlockPortal(true);
+            deadBoss.OnDeath -= HandleBossDeath;
+            if (remainingBosses.Remove(deadBoss) && remainingBosses.Count == 0) UnlockPortal(true);
         }
 
         private void UnlockPortal(bool showToast)
@@ -154,7 +124,9 @@ namespace NguyenVanHai.Dungeon
             if (showToast)
             {
                 DungeonBannerToast.Show(
-                    $"Đã tiêu diệt Boss! Cổng tiến sang {nextFloorName} đã xuất hiện!",
+                    opensEnding
+                        ? "Đã hạ Gwyn! Hãy nhặt chiến lợi phẩm trước khi tới cổng để chọn kết cục."
+                        : $"Đã tiêu diệt Boss! Cổng tiến sang {nextFloorName} đã xuất hiện!",
                     new Color(0.45f, 1f, 0.7f, 1f),
                     3.5f
                 );
@@ -163,13 +135,32 @@ namespace NguyenVanHai.Dungeon
 
         private void TeleportToNextFloor()
         {
-            if (hunter == null) return;
+            if (!isPortalUnlocked || hunter == null || hunter.CurrentHealth <= 0f) return;
+            if (opensEnding)
+            {
+                DungeonGameManager.Instance?.EndScreens?.ShowVictoryScreen();
+                return;
+            }
             if (nextFloorSpawnPoint == null)
             {
                 Debug.LogWarning($"[BossFloorExitPortal] '{name}' chưa gán Next Floor Spawn Point trong Inspector!");
                 return;
             }
 
+            var session = GameSessionManager.Instance;
+            if (session != null && session.Data.restaurantLevel < requiredRestaurantLevel)
+            {
+                DungeonBannerToast.Show($"Cần nhà hàng cấp {requiredRestaurantLevel} để tiến sang {nextFloorName}.",
+                    new Color(1f, 0.75f, 0.35f), 3f);
+                return;
+            }
+
+            var dungeon = DungeonGameManager.Instance;
+            if (dungeon == null || !dungeon.CanActivateFloor(nextFloorNumber))
+            {
+                Debug.LogError($"[BossFloorExitPortal] Không tìm thấy cấu hình cho {nextFloorName}.");
+                return;
+            }
             nextAllowedUseTime = Time.time + teleportCooldown;
             isPlayerNearby = false;
 
@@ -179,17 +170,19 @@ namespace NguyenVanHai.Dungeon
                 hunter.transform.position.z
             );
 
-            var rb = hunter.GetComponent<Rigidbody2D>();
-            if (rb != null)
+            // The old floor root disables this portal, so the Hunter owns the coroutine.
+            hunter.StartCoroutine(TeleportRoutine(targetPos, dungeon, session));
+        }
+
+        private IEnumerator TeleportRoutine(Vector3 targetPos, DungeonGameManager dungeon, GameSessionManager session)
+        {
+            yield return hunter.TeleportTo(targetPos, () =>
             {
-                rb.velocity = Vector2.zero;
-                rb.position = new Vector2(targetPos.x, targetPos.y);
-            }
-
-            hunter.transform.position = targetPos;
-            Physics2D.SyncTransforms();
-
-            DungeonBannerToast.FlashTeleport(new Color(0.45f, 0.9f, 1f, 0.8f), 0.35f);
+                dungeon.ActivateFloor(nextFloorNumber);
+                session?.UnlockDungeonFloor(nextFloorNumber);
+            });
+            if (hunter == null || hunter.CurrentHealth <= 0f) yield break;
+            DungeonBannerToast.FlashTeleport(new Color(0.45f, 0.9f, 1f, 0.35f), 0.12f);
             DungeonBannerToast.Show($"Đã tiến vào {nextFloorName}!", new Color(1f, 0.9f, 0.45f, 1f), 3.0f);
         }
 
@@ -225,7 +218,9 @@ namespace NguyenVanHai.Dungeon
             Vector3 screenPos = Camera.main.WorldToScreenPoint(transform.position + Vector3.up * 1.0f);
             if (screenPos.z <= 0f) return;
 
-            string label = $"Nhấn [F] Sang {nextFloorName}";
+            string label = opensEnding ? "[F] Chọn kết cục" : $"[F] Sang {nextFloorName}";
+            if (!opensEnding && GameSessionManager.Instance?.Data.restaurantLevel < requiredRestaurantLevel)
+                label = $"{label} · Cần nhà hàng cấp {requiredRestaurantLevel}";
             float width = Mathf.Max(190f, label.Length * 8.5f);
             GUI.backgroundColor = new Color(0.06f, 0.14f, 0.12f, 0.92f);
             GUI.contentColor = new Color(0.45f, 1f, 0.72f, 1f);

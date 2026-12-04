@@ -301,7 +301,8 @@ namespace NguyenVanHai.Enemies
             float warnTime = throwTelegraphTime;
 
             // 1. Hiện đường cảnh báo đỏ dưới đất + Thân Hiệp sĩ hóa ĐỎ RỰC trong 1.10s
-            BossTelegraphVFX.SpawnLine(transform.position, throwDir, actualDist, throwLineWidth, warnTime);
+            Vector2 spearStartPos = rb.position;
+            BossTelegraphVFX.SpawnLine(spearStartPos, throwDir, actualDist, throwLineWidth, warnTime);
 
             SetPhysicsLocked(true);
             if (flash != null)
@@ -336,11 +337,11 @@ namespace NguyenVanHai.Enemies
             if (flash != null) flash.IsWarningActive = false;
 
             // 2. Phóng cây thương rời tay bay dọc theo đường cảnh báo đỏ
-            Vector2 spearStartPos = transform.position;
             Vector2 spearEndPos = spearStartPos + throwDir * actualDist;
             float safeFlySpeed = spearFlySpeed;
             float flyDuration = Mathf.Max(0.18f, actualDist / Mathf.Max(1f, safeFlySpeed));
             float flyElapsed = 0f;
+            float previousTravel = 0f;
             bool hasHitPlayer = false;
 
             while (flyElapsed < flyDuration && IsAlive)
@@ -357,12 +358,14 @@ namespace NguyenVanHai.Enemies
 
                 if (!hasHitPlayer && targetPlayer != null)
                 {
-                    float distToSpear = Vector2.Distance(curSpearPos, targetPlayer.transform.position);
-                    if (distToSpear <= throwLineWidth * 0.75f)
+                    float traveled = Vector2.Dot(curSpearPos - spearStartPos, throwDir);
+                    if (BossTelegraphVFX.ContainsSweptLinePoint(targetPlayer.transform.position, spearStartPos, throwDir,
+                        actualDist, throwLineWidth, previousTravel, traveled))
                     {
                         hasHitPlayer = true;
                         targetPlayer.TakeDamage(throwDamage, throwDir);
                     }
+                    previousTravel = traveled;
                 }
 
                 yield return null;
@@ -487,7 +490,7 @@ namespace NguyenVanHai.Enemies
             {
                 if (h.collider != null && !h.collider.isTrigger && h.collider.gameObject != gameObject && h.collider.GetComponent<HunterPlayer>() == null)
                 {
-                    return Mathf.Max(2.0f, h.distance - 0.4f);
+                    return Mathf.Max(0f, h.distance - 0.4f);
                 }
             }
             return maxDist;

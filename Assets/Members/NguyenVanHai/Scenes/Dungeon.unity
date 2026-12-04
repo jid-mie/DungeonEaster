@@ -39092,6 +39092,7 @@ GameObject:
   - component: {fileID: 161288919}
   - component: {fileID: 161288921}
   - component: {fileID: 161288920}
+  - component: {fileID: 750510003}
   m_Layer: 0
   m_Name: Spawnpoint
   m_TagString: Untagged
@@ -49747,6 +49748,7 @@ GameObject:
   - component: {fileID: 249213324}
   - component: {fileID: 249213323}
   - component: {fileID: 249213322}
+  - component: {fileID: 750510014}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0
   m_TagString: Untagged
@@ -50746,11 +50748,11 @@ Transform:
   m_GameObject: {fileID: 272992826}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.1714408, y: 50.284275, z: 0}
+  m_LocalPosition: {x: -9.55, y: 83.772316, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2092642724}
+  m_Father: {fileID: 1861357464}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &281351599
 GameObject:
@@ -52966,7 +52968,6 @@ GameObject:
   - component: {fileID: 343747418}
   - component: {fileID: 343747417}
   - component: {fileID: 343747416}
-  - component: {fileID: 343747419}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -53048,18 +53049,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1959094103}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &343747419
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 343747415}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &346722710
 GameObject:
   m_ObjectHideFlags: 0
@@ -111799,6 +111788,7 @@ GameObject:
   - component: {fileID: 486294214}
   - component: {fileID: 486294216}
   - component: {fileID: 486294215}
+  - component: {fileID: 750510005}
   m_Layer: 0
   m_Name: Spawnpoint
   m_TagString: Untagged
@@ -127940,6 +127930,7 @@ GameObject:
   - component: {fileID: 719607678}
   - component: {fileID: 719607680}
   - component: {fileID: 719607679}
+  - component: {fileID: 750510004}
   m_Layer: 0
   m_Name: Spawnpoint
   m_TagString: Untagged
@@ -134926,6 +134917,7 @@ GameObject:
   - component: {fileID: 804394500}
   - component: {fileID: 804394499}
   - component: {fileID: 804394498}
+  - component: {fileID: 750510011}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0 (2)
   m_TagString: Untagged
@@ -135074,6 +135066,7 @@ GameObject:
   - component: {fileID: 808065060}
   - component: {fileID: 808065062}
   - component: {fileID: 808065061}
+  - component: {fileID: 750510002}
   m_Layer: 0
   m_Name: Spawnpoint
   m_TagString: Untagged
@@ -145540,7 +145533,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &956170239
 Transform:
   m_ObjectHideFlags: 0
@@ -145684,10 +145677,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bossesToDefeat:
-  - {fileID: 1012491140}
+  - {fileID: 272992827}
   nextFloorSpawnPoint: {fileID: 161288919}
   nextFloorName: "T\u1EA7ng 3"
-  portalVisualObject: {fileID: 956170238}
+  nextFloorNumber: 3
+  requiredRestaurantLevel: 2
+  portalVisualObject: {fileID: 0}
   interactRadius: 1.6
   interactKey: 102
   teleportCooldown: 0.8
@@ -158331,11 +158326,11 @@ Transform:
   m_GameObject: {fileID: 1012491138}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.55, y: 83.772316, z: 0}
+  m_LocalPosition: {x: -1.1714408, y: 50.284275, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1861357464}
+  m_Father: {fileID: 2092642724}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1012491140
 MonoBehaviour:
@@ -180231,6 +180226,7 @@ GameObject:
   - component: {fileID: 1134811466}
   - component: {fileID: 1134811465}
   - component: {fileID: 1134811464}
+  - component: {fileID: 750510012}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0
   m_TagString: Untagged
@@ -209742,6 +209738,12 @@ MonoBehaviour:
   hud: {fileID: 1300733529}
   inventoryUI: {fileID: 1300733528}
   endScreens: {fileID: 1300733527}
+  floorRoots:
+  - {fileID: 2092642723}
+  - {fileID: 1861357463}
+  - {fileID: 2041112997}
+  - {fileID: 640542417}
+  - {fileID: 1972645437}
 --- !u!4 &1300733531
 Transform:
   m_ObjectHideFlags: 0
@@ -215918,7 +215920,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1416675983
 Transform:
   m_ObjectHideFlags: 0
@@ -216065,7 +216067,9 @@ MonoBehaviour:
   - {fileID: 1732623806}
   nextFloorSpawnPoint: {fileID: 719607678}
   nextFloorName: "T\u1EA7ng 4"
-  portalVisualObject: {fileID: 1416675982}
+  nextFloorNumber: 4
+  requiredRestaurantLevel: 2
+  portalVisualObject: {fileID: 0}
   interactRadius: 1.6
   interactKey: 102
   teleportCooldown: 0.8
@@ -222419,6 +222423,7 @@ GameObject:
   - component: {fileID: 1549542315}
   - component: {fileID: 1549542314}
   - component: {fileID: 1549542313}
+  - component: {fileID: 750510013}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0 (1)
   m_TagString: Untagged
@@ -282924,7 +282929,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1646057499
 Transform:
   m_ObjectHideFlags: 0
@@ -283068,10 +283073,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bossesToDefeat:
-  - {fileID: 272992827}
+  - {fileID: 1012491140}
   nextFloorSpawnPoint: {fileID: 808065060}
   nextFloorName: "T\u1EA7ng 2"
-  portalVisualObject: {fileID: 1646057498}
+  nextFloorNumber: 2
+  requiredRestaurantLevel: 1
+  portalVisualObject: {fileID: 0}
   interactRadius: 1.6
   interactKey: 102
   teleportCooldown: 0.8
@@ -330703,7 +330710,7 @@ Transform:
   - {fileID: 904264511}
   - {fileID: 339252309}
   - {fileID: 130319439}
-  - {fileID: 1012491139}
+  - {fileID: 272992832}
   - {fileID: 956170239}
   - {fileID: 1814995125}
   m_Father: {fileID: 0}
@@ -337526,19 +337533,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sfxSource: {fileID: 0}
   bgmSource: {fileID: 0}
-  swordSlashClip: {fileID: 0}
-  swordHeavyClip: {fileID: 0}
-  bowShootClip: {fileID: 0}
-  hitClip: {fileID: 0}
-  dashClip: {fileID: 0}
-  explosionClip: {fileID: 0}
-  pickupClip: {fileID: 0}
-  coinClip: {fileID: 0}
-  cookClip: {fileID: 0}
-  serveSuccessClip: {fileID: 0}
-  customerAngryClip: {fileID: 0}
-  dungeonBgm: {fileID: 0}
-  restaurantBgm: {fileID: 0}
+  swordSlashClip: {fileID: 8300000, guid: 000adc7addb241ea9ad226bed1367945, type: 3}
+  swordHeavyClip: {fileID: 8300000, guid: af35cbacb671b61569095b9e18116cf8, type: 3}
+  bowShootClip: {fileID: 8300000, guid: 1daebe556fbad19d4b8c30dd63f9f975, type: 3}
+  hitClip: {fileID: 8300000, guid: 4c9a35af81eed8d49b2911b6be91e798, type: 3}
+  dashClip: {fileID: 8300000, guid: ccc6ee2f16a95c986ba115825b91e93b, type: 3}
+  explosionClip: {fileID: 8300000, guid: 60b879237a904279f9732073bf3d2147, type: 3}
+  pickupClip: {fileID: 8300000, guid: 98c940eef725bdcc7839ebb2a1666725, type: 3}
+  coinClip: {fileID: 8300000, guid: 67a482d5e381e59698f3fdaab0362110, type: 3}
+  cookClip: {fileID: 8300000, guid: 5a2e67e1db690778da4d604dddffe964, type: 3}
+  serveSuccessClip: {fileID: 8300000, guid: 9085c5897d9a20e8bb33df158e9ca50b, type: 3}
+  customerAngryClip: {fileID: 8300000, guid: 16e545fe848f29ceb8cf5de0b1a840fb, type: 3}
+  dungeonBgm: {fileID: 8300000, guid: 0b5750b4aaf9a8622acba5592908af52, type: 3}
+  restaurantBgm: {fileID: 8300000, guid: 869d2354ba96737338a7ec778fa91c68, type: 3}
 --- !u!114 &1915958879
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -340777,8 +340784,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 2fad5d864ff824bbf99e577f35f5c0bb, type: 3}
   - {fileID: 21300000, guid: a8008cd78ed1a52ddab2f3a8e7b00135, type: 3}
   - {fileID: 21300000, guid: 6cd91ee6fa8765c6b84574f16a7efdcc, type: 3}
-  normalBowSprite: {fileID: 0}
-  drawnBowSprite: {fileID: 0}
+  normalBowSprite: {fileID: 21300000, guid: b9178ba93aa98084187b8263123e1df1, type: 3}
+  drawnBowSprite: {fileID: 21300000, guid: a2e2e5762753a2f4da74a7615d9ece22, type: 3}
   normalArrowSprite: {fileID: 21300000, guid: 87f25416f44541ef2becdeb802253b30, type: 3}
   magicArrowSprite: {fileID: 21300000, guid: bbec9a8d6a9838386b9b148743bff07f, type: 3}
   normalArrowPrefab: {fileID: 0}
@@ -341041,7 +341048,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1966644535
 Transform:
   m_ObjectHideFlags: 0
@@ -341189,7 +341196,9 @@ MonoBehaviour:
   - {fileID: 388603349}
   nextFloorSpawnPoint: {fileID: 486294214}
   nextFloorName: "T\u1EA7ng 5"
-  portalVisualObject: {fileID: 1966644534}
+  nextFloorNumber: 5
+  requiredRestaurantLevel: 3
+  portalVisualObject: {fileID: 0}
   interactRadius: 1.6
   interactKey: 102
   teleportCooldown: 0.8
@@ -341366,7 +341375,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1969560237
 Transform:
   m_ObjectHideFlags: 0
@@ -341504,14 +341513,16 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1969560236}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 12b3f5731f314744b9990c685904fa20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bossesToDefeat: []
+  bossesToDefeat:
+  - {fileID: 951922233}
   nextFloorSpawnPoint: {fileID: 0}
   nextFloorName: "T\u1EA7ng 2"
+  opensEnding: 1
   portalVisualObject: {fileID: 0}
   interactRadius: 1.6
   interactKey: 102
@@ -345367,6 +345378,7 @@ Transform:
   - {fileID: 1416675983}
   - {fileID: 214475884}
   - {fileID: 1781975985}
+  - {fileID: 750510027}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2041112999
@@ -347677,6 +347689,7 @@ GameObject:
   - component: {fileID: 2087725854}
   - component: {fileID: 2087725853}
   - component: {fileID: 2087725852}
+  - component: {fileID: 750510015}
   m_Layer: 9
   m_Name: chest_empty_open_anim_f0 (1)
   m_TagString: Untagged
@@ -348155,7 +348168,7 @@ Transform:
   - {fileID: 628025264}
   - {fileID: 567305982}
   - {fileID: 359644059}
-  - {fileID: 272992832}
+  - {fileID: 1012491139}
   - {fileID: 58092846}
   - {fileID: 1646057499}
   - {fileID: 1133150905}
@@ -352039,3 +352052,271 @@ SceneRoots:
   - {fileID: 1300733531}
   - {fileID: 1662590765}
   - {fileID: 1915958881}
+--- !u!114 &750510002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 808065059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3e9d2f7674561e4280a1ad2d26a52f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnId: Floor2_Start
+--- !u!114 &750510003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 161288918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3e9d2f7674561e4280a1ad2d26a52f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnId: Floor3_Start
+--- !u!114 &750510004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 719607677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3e9d2f7674561e4280a1ad2d26a52f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnId: Floor4_Start
+--- !u!114 &750510005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 486294213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3e9d2f7674561e4280a1ad2d26a52f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnId: Floor5_Start
+--- !u!114 &750510011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804394496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9048c820280946e09a156e90c1bc1af2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  recipeIds:
+  - recipe_snake_grill
+--- !u!114 &750510012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1134811462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9048c820280946e09a156e90c1bc1af2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  recipeIds:
+  - recipe_smoked_meat
+--- !u!114 &750510013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1549542311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9048c820280946e09a156e90c1bc1af2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  recipeIds:
+  - recipe_boar_stew
+--- !u!114 &750510014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 249213320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9048c820280946e09a156e90c1bc1af2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  recipeIds:
+  - recipe_flame_steak
+--- !u!114 &750510015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087725850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9048c820280946e09a156e90c1bc1af2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  recipeIds:
+  - recipe_royal_feast
+--- !u!1 &750510026
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 750510027}
+  - component: {fileID: 750510028}
+  - component: {fileID: 750510029}
+  - component: {fileID: 750510030}
+  m_Layer: 9
+  m_Name: RecipeChest_Ice
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &750510027
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750510026}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 3.2, y: 76, z: 0}
+  m_LocalScale: {x: 10, y: 8, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2041112998}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &750510028
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750510026}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: -2091076917
+  m_SortingLayer: 4
+  m_SortingOrder: 2223
+  m_Sprite: {fileID: 21300000, guid: 8f7e12eb5c2772d4e9d68ad073bf4182, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 0.16, y: 0.16}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!61 &750510029
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750510026}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: -0.03645829}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.16, y: 0.16}
+    newSize: {x: 0.16, y: 0.16}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.16, y: 0.087083414}
+  m_EdgeRadius: 0
+--- !u!114 &750510030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750510026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9048c820280946e09a156e90c1bc1af2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  recipeIds:
+  - recipe_ice_cream
+  - recipe_golem_marrow

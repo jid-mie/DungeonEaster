@@ -17,7 +17,7 @@ namespace DungeonEater.Core
         [SerializeField] private Color fadeColor = Color.black;
 
         private float currentAlpha = 0f;
-        private bool isTransitioning = false;
+        public bool IsTransitioning { get; private set; }
         private Texture2D fadeTexture;
 
         private void Awake()
@@ -47,14 +47,14 @@ namespace DungeonEater.Core
         /// </summary>
         public void LoadScene(string sceneName, float duration = -1f)
         {
-            if (isTransitioning) return;
+            if (IsTransitioning) return;
             float dur = duration > 0 ? duration : defaultFadeDuration;
             StartCoroutine(TransitionRoutine(sceneName, dur));
         }
 
         private IEnumerator TransitionRoutine(string sceneName, float duration)
         {
-            isTransitioning = true;
+            IsTransitioning = true;
 
             // 1. Fade out to Black
             yield return StartCoroutine(FadeCoroutine(0f, 1f, duration, null));
@@ -69,7 +69,7 @@ namespace DungeonEater.Core
             // 3. Fade in from Black
             yield return StartCoroutine(FadeCoroutine(1f, 0f, duration, null));
 
-            isTransitioning = false;
+            IsTransitioning = false;
         }
 
         private IEnumerator FadeCoroutine(float startAlpha, float targetAlpha, float duration, System.Action onComplete)

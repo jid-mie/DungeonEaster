@@ -23,6 +23,16 @@ namespace NguyenVanHai.Combat
         private Transform fillTransform;
         private SpriteRenderer fillRenderer;
 
+        public static bool ContainsSweptLinePoint(Vector2 point, Vector2 origin, Vector2 direction,
+            float length, float width, float previousDistance, float currentDistance)
+        {
+            Vector2 delta = point - origin;
+            float along = Vector2.Dot(delta, direction);
+            float across = Mathf.Abs(delta.x * direction.y - delta.y * direction.x);
+            return length > 0f && across <= width * 0.5f &&
+                along >= Mathf.Max(0f, previousDistance) && along <= Mathf.Min(length, currentDistance);
+        }
+
         /// <summary>
         /// Tạo vùng cảnh báo VÒNG TRÒN đỏ mờ dưới mặt đất (dùng cho Nhảy dậm, Chém 360 độ, Kiếm rơi, Mưa đạn).
         /// </summary>
