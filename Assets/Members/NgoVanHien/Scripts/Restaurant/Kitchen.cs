@@ -203,6 +203,52 @@ namespace DungeonEater.Tavern
         }
 
         /// <summary>
+        /// Số suất món này người chơi có thể giao = món đã nấu sẵn trong hòm đồ + số suất nấu thêm được từ nguyên liệu hiện có.
+        /// Chỉ tính theo nguyên liệu (không xét chỗ trống hòm đồ) và tính riêng từng recipe, nên với các món dùng chung
+        /// nguyên liệu đây là ước lượng lạc quan.
+        /// </summary>
+        public int ServingsAvailable(RecipeData recipe)
+        {
+            var inventory = PlayerInventory.Instance;
+            if (recipe == null || recipe.dish == null || !recipe.unlocked || inventory == null) return 0;
+
+            int byIngredients = int.MaxValue;
+            foreach (var ing in recipe.ingredients)
+            {
+                if (ing.item == null || ing.amount <= 0) continue;
+                byIngredients = Mathf.Min(byIngredients, inventory.Count(ing.item) / ing.amount);
+            }
+            // Recipe không cần nguyên liệu -> coi như nấu thoải mái
+            if (byIngredients == int.MaxValue) byIngredients = 99;
+
+            return inventory.Count(recipe.dish) + byIngredients * Mathf.Max(1, recipe.outputAmount);
+        }
+
+        /// <summary>
+        /// Thực đơn khách được phép gọi lúc này: recipe đã mở khóa mà số suất còn giao được (ServingsAvailable)
+        /// lớn hơn số khách đang chờ món đó (<paramref name="pendingOrders"/>). Tránh khách gọi món người chơi không thể làm.
+        /// </summary>
+        public List<RecipeData> GetServableRecipes(IEnumerable<RecipeData> pendingOrders = null)
+        {
+            var pending = new Dictionary<RecipeData, int>();
+            if (pendingOrders != null)
+            {
+                foreach (var r in pendingOrders)
+                {
+                    if (r == null) continue;
+                    pending.TryGetValue(r, out int n);
+                    pending[r] = n + 1;
+                }
+            }
+
+            return GetUnlockedRecipes().FindAll(r =>
+            {
+                pending.TryGetValue(r, out int waiting);
+                return ServingsAvailable(r) > waiting;
+            });
+        }
+
+        /// <summary>
         /// Kiểm tra có nấu được <paramref name="quantity"/> lần recipe không, theo thứ tự:
         /// dữ liệu hợp lệ -> đã mở khóa -> số lượng > 0 -> đủ nguyên liệu -> hòm đồ còn chỗ cho món ra.
         /// Không thay đổi gì, chỉ đọc, nên UI có thể gọi liên tục để bật/tắt nút "Nấu".

@@ -108,8 +108,21 @@ namespace DungeonEater.Session
                 }
             }
 
+            // 3. Không còn món nào giao được (hết nguyên liệu + không có món nấu sẵn) -> cảnh báo, bấm lần nữa để vẫn mở
+            //    (quán sẽ tự đóng ngay vì không đón được khách, chuyển sang Buổi Tối)
+            if (!shift.HasServableMenu() && Time.unscaledTime - emptyStockWarnTime > EmptyStockConfirmWindow)
+            {
+                emptyStockWarnTime = Time.unscaledTime;
+                ShowFeedback("Không đủ nguyên liệu nấu món nào! Hãy vào Hầm Ngục / Làng kiếm nguyên liệu. Bấm [F] lần nữa nếu vẫn muốn mở quán.", UIKit.Bad);
+                return;
+            }
+            emptyStockWarnTime = -999f;
+
             shift.StartShift();
         }
+
+        private const float EmptyStockConfirmWindow = 4f;
+        private float emptyStockWarnTime = -999f;
 
         private static void ShowFeedback(string msg, Color color)
         {
