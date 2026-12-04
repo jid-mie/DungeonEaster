@@ -93,6 +93,7 @@ namespace DungeonEater.Tavern
             timeLeft = config.durationSeconds;
             spawnTimer = config.firstCustomerDelay;
             SpawnedCount = ServedCount = AngryCount = EarnedGold = EarnedReputation = 0;
+            outOfStockWarned = false;
             if (DungeonEater.Session.GameSessionManager.Instance != null)
             {
                 DungeonEater.Session.GameSessionManager.Instance.SetPhase(DungeonEater.Session.GameDayPhase.RestaurantShift);
@@ -146,12 +147,68 @@ namespace DungeonEater.Tavern
 
             if (TrySpawnCustomer())
             {
+                outOfStockWarned = false;
                 // Khoảng cách ngẫu nhiên giữa 2 khách (config: 6..12 giây) để nhịp quán tự nhiên, không đều như máy
                 spawnTimer = UnityEngine.Random.Range(config.spawnIntervalMin, config.spawnIntervalMax);
             }
             else
             {
                 spawnTimer = config.retrySpawnDelay; // hết bàn trống / chưa có recipe -> thử lại sau
+                if (IsOutOfStock()) HandleOutOfStock();
+            }
+        }
+
+        // Đã báo "hết nguyên liệu" chưa (chỉ báo 1 lần cho tới khi lại đón được khách)
+        private bool outOfStockWarned;
+
+        /// <summary>Order của các khách chưa được giao món (đang đi vào hoặc đang chờ ở bàn).</summary>
+        private List<RecipeData> PendingOrders()
+        {
+            var list = new List<RecipeData>();
+            foreach (var c in activeCustomers)
+            {
+                if (c == null) continue;
+                if (c.State == CustomerState.Entering || c.State == CustomerState.Waiting) list.Add(c.Order);
+            }
+            return list;
+        }
+
+        /// <summary>Còn ít nhất 1 món trong thực đơn mà người chơi giao được (món sẵn trong hòm đồ hoặc đủ nguyên liệu nấu).</summary>
+        public bool HasServableMenu()
+        {
+            return Kitchen.Instance != null && Kitchen.Instance.GetServableRecipes(PendingOrders()).Count > 0;
+        }
+
+        /// <summary>Có thực đơn (recipe đã mở) nhưng không còn món nào giao thêm được cho khách mới.</summary>
+        private bool IsOutOfStock()
+        {
+            return Kitchen.Instance != null && Kitchen.Instance.GetUnlockedRecipes().Count > 0 && !HasServableMenu();
+        }
+
+        /// <summary>
+        /// Hết nguyên liệu: ngừng đón khách mới và báo cho người chơi. Khi không còn khách nào đang chờ món
+        /// thì tự đóng quán (chuyển sang Buổi Tối) để người chơi không bị kẹt trong ca không làm được gì.
+        /// </summary>
+        private void HandleOutOfStock()
+        {
+            bool anyoneWaiting = PendingOrders().Count > 0;
+            if (!anyoneWaiting)
+            {
+                if (TavernUI.Instance != null)
+                {
+                    TavernUI.Instance.ShowToast("Hết nguyên liệu và món ăn! Quán tự đóng cửa. Ngày mai vào Hầm Ngục kiếm thêm nguyên liệu nhé.",
+                        TavernUI.ColorBad, 5f);
+                }
+                EndShift();
+                return;
+            }
+
+            if (outOfStockWarned) return;
+            outOfStockWarned = true;
+            if (TavernUI.Instance != null)
+            {
+                TavernUI.Instance.ShowToast("Sắp hết nguyên liệu! Quán ngừng đón khách mới — phục vụ nốt khách đang chờ.",
+                    TavernUI.ColorBad, 5f);
             }
         }
 
@@ -167,7 +224,8 @@ namespace DungeonEater.Tavern
             var freeTables = tables.FindAll(t => t != null && t.IsFree);
             if (freeTables.Count == 0 || profiles.Count == 0 || Kitchen.Instance == null) return false;
 
-            var menu = Kitchen.Instance.GetUnlockedRecipes();
+            // Chỉ gọi món người chơi còn giao được (món sẵn trong hòm đồ hoặc đủ nguyên liệu nấu), trừ phần khách khác đang chờ
+            var menu = Kitchen.Instance.GetServableRecipes(PendingOrders());
             if (menu.Count == 0) return false;
 
             // Random.Range(int, int) không lấy cận trên -> chỉ số luôn hợp lệ
