@@ -384,6 +384,11 @@ namespace NguyenVanHai.Enemies
 
             var dropGo = new GameObject($"Loot_{dropItemId}");
             dropGo.transform.position = transform.position;
+            Transform floorRoot = transform.root;
+            if (floorRoot != null && floorRoot != transform)
+            {
+                dropGo.transform.SetParent(floorRoot, true);
+            }
             var loot = dropGo.AddComponent<LootDrop>();
             loot.Setup(dropItemId, dropItemName, dropCount, resolvedIcon);
 
