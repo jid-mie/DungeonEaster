@@ -108,7 +108,7 @@ namespace NguyenVanHai.Enemies
         }
 
         /// <summary>
-        /// Tự gán đúng nguyên liệu rơi theo từng tầng Dungeon1..5 (đúng Bảng 7.1 Dungeon Eater.md)
+        /// Tự gán đúng nguyên liệu rơi (Bảng 7.1) và chỉ số HP / ATK (Bảng 7.3) theo từng tầng Dungeon1..5
         /// cho 3 loài quái thường (Slime, Nấm, Bọ) mà không cần chỉnh tay hàng chục con quái.
         /// </summary>
         private void ApplyFloorSpecificCommonDrop()
@@ -119,30 +119,58 @@ namespace NguyenVanHai.Enemies
             bool isSlime = this is SlimeAI;
             bool isSpore = this is SporeShooterAI;
             bool isBeetle = this is BeetleMeleeAI;
+            if (!isSlime && !isSpore && !isBeetle) return;
+
+            int idx = Mathf.Clamp(floor - 1, 0, 4);
+
+            // Bảng 7.3 Dungeon Eater.md: HP & ATK tăng ~1.5x qua mỗi tầng (1..5)
+            float[] slimeHp   = { 40f, 60f, 90f, 135f, 200f };
+            float[] slimeAtk  = { 8f,  12f, 18f, 26f,  38f };
+            float[] sporeHp   = { 30f, 45f, 70f, 105f, 160f };
+            float[] sporeAtk  = { 10f, 15f, 22f, 32f,  45f };
+            float[] beetleHp  = { 60f, 90f, 135f, 200f, 300f };
+            float[] beetleAtk = { 12f, 18f, 26f,  38f,  55f };
+
+            if (isSlime)
+            {
+                maxHealth = slimeHp[idx];
+                attackDamage = slimeAtk[idx];
+            }
+            else if (isSpore)
+            {
+                maxHealth = sporeHp[idx];
+                attackDamage = sporeAtk[idx];
+            }
+            else
+            {
+                maxHealth = beetleHp[idx];
+                attackDamage = beetleAtk[idx];
+            }
+            currentHealth = maxHealth;
 
             switch (floor)
             {
                 case 1:
                     if (isSpore) { dropItemId = "cave_mushroom"; dropItemName = "Nấm hang phát quang"; }
                     else if (isSlime) { dropItemId = "slime_gel"; dropItemName = "Chất nhầy dẻo"; }
-                    else if (isBeetle) { dropItemId = "bone_fragment"; dropItemName = "Mẩu xương vụn"; }
+                    else { dropItemId = "bone_fragment"; dropItemName = "Mẩu xương vụn"; }
                     break;
 
                 case 2:
                     if (isSlime) { dropItemId = "poison_moss"; dropItemName = "Củ rêu lọc độc"; }
                     else if (isBeetle) { dropItemId = "dried_meat"; dropItemName = "Thớ thịt khô"; }
-                    else if (isSpore) { dropItemId = "bone_fragment"; dropItemName = "Mẩu xương vụn"; }
+                    else { dropItemId = "bone_fragment"; dropItemName = "Mẩu xương vụn"; }
                     break;
 
                 case 3:
                     if (isSlime) { dropItemId = "frozen_slime"; dropItemName = "Dịch Slime đông lạnh"; }
-                    else if (isSpore || isBeetle) { dropItemId = "snow_crystal"; dropItemName = "Tinh thể tuyết vụn"; }
+                    else { dropItemId = "snow_crystal"; dropItemName = "Tinh thể tuyết vụn"; }
                     break;
 
                 case 4:
                 case 5:
                     if (isBeetle) { dropItemId = "dried_meat"; dropItemName = "Thớ thịt khô"; }
-                    else if (isSlime || isSpore) { dropItemId = "fire_shard"; dropItemName = "Hỏa thạch vụn"; }
+                    else { dropItemId = "fire_shard"; dropItemName = "Hỏa thạch vụn"; }
                     break;
             }
         }
